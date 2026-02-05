@@ -7,7 +7,7 @@ import (
 	pb "github.com/agambondan/design-pattern/pkg"
 )
 
-func (s *PatternLabServiceHandler) RunFacade(ctx context.Context, req *pb.RunFacadeRequest) (*pb.RunFacadeResponse, error) {
+func (s *PatternLabServiceHandler) RunFacade(ctx context.Context, req *pb.RunPatternRequest) (*pb.RunPatternResponse, error) {
 	if err := req.Validate(); err != nil {
 		return nil, apperrors.ToStatus(err)
 	}

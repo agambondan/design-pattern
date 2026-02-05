@@ -47,28 +47,28 @@ const (
 //
 // For semantics around ctx use and closing/ending streaming RPCs, please refer to https://pkg.go.dev/google.golang.org/grpc/?tab=doc#ClientConn.NewStream.
 type PatternLabServiceClient interface {
-	RunAbstractFactory(ctx context.Context, in *RunAbstractFactoryRequest, opts ...grpc.CallOption) (*RunAbstractFactoryResponse, error)
-	RunBuilder(ctx context.Context, in *RunBuilderRequest, opts ...grpc.CallOption) (*RunBuilderResponse, error)
-	RunFactoryMethod(ctx context.Context, in *RunFactoryMethodRequest, opts ...grpc.CallOption) (*RunFactoryMethodResponse, error)
-	RunPrototype(ctx context.Context, in *RunPrototypeRequest, opts ...grpc.CallOption) (*RunPrototypeResponse, error)
-	RunSingleton(ctx context.Context, in *RunSingletonRequest, opts ...grpc.CallOption) (*RunSingletonResponse, error)
-	RunAdapter(ctx context.Context, in *RunAdapterRequest, opts ...grpc.CallOption) (*RunAdapterResponse, error)
-	RunBridge(ctx context.Context, in *RunBridgeRequest, opts ...grpc.CallOption) (*RunBridgeResponse, error)
-	RunComposite(ctx context.Context, in *RunCompositeRequest, opts ...grpc.CallOption) (*RunCompositeResponse, error)
-	RunDecorator(ctx context.Context, in *RunDecoratorRequest, opts ...grpc.CallOption) (*RunDecoratorResponse, error)
-	RunFacade(ctx context.Context, in *RunFacadeRequest, opts ...grpc.CallOption) (*RunFacadeResponse, error)
-	RunFlyweight(ctx context.Context, in *RunFlyweightRequest, opts ...grpc.CallOption) (*RunFlyweightResponse, error)
-	RunProxy(ctx context.Context, in *RunProxyRequest, opts ...grpc.CallOption) (*RunProxyResponse, error)
-	RunChainOfResponsibility(ctx context.Context, in *RunChainOfResponsibilityRequest, opts ...grpc.CallOption) (*RunChainOfResponsibilityResponse, error)
-	RunCommand(ctx context.Context, in *RunCommandRequest, opts ...grpc.CallOption) (*RunCommandResponse, error)
-	RunIterator(ctx context.Context, in *RunIteratorRequest, opts ...grpc.CallOption) (*RunIteratorResponse, error)
-	RunMediator(ctx context.Context, in *RunMediatorRequest, opts ...grpc.CallOption) (*RunMediatorResponse, error)
-	RunMemento(ctx context.Context, in *RunMementoRequest, opts ...grpc.CallOption) (*RunMementoResponse, error)
-	RunObserver(ctx context.Context, in *RunObserverRequest, opts ...grpc.CallOption) (*RunObserverResponse, error)
-	RunState(ctx context.Context, in *RunStateRequest, opts ...grpc.CallOption) (*RunStateResponse, error)
-	RunStrategy(ctx context.Context, in *RunStrategyRequest, opts ...grpc.CallOption) (*RunStrategyResponse, error)
-	RunTemplateMethod(ctx context.Context, in *RunTemplateMethodRequest, opts ...grpc.CallOption) (*RunTemplateMethodResponse, error)
-	RunVisitor(ctx context.Context, in *RunVisitorRequest, opts ...grpc.CallOption) (*RunVisitorResponse, error)
+	RunAbstractFactory(ctx context.Context, in *RunPatternRequest, opts ...grpc.CallOption) (*RunPatternResponse, error)
+	RunBuilder(ctx context.Context, in *RunPatternRequest, opts ...grpc.CallOption) (*RunPatternResponse, error)
+	RunFactoryMethod(ctx context.Context, in *RunPatternRequest, opts ...grpc.CallOption) (*RunPatternResponse, error)
+	RunPrototype(ctx context.Context, in *RunPatternRequest, opts ...grpc.CallOption) (*RunPatternResponse, error)
+	RunSingleton(ctx context.Context, in *RunPatternRequest, opts ...grpc.CallOption) (*RunPatternResponse, error)
+	RunAdapter(ctx context.Context, in *RunPatternRequest, opts ...grpc.CallOption) (*RunPatternResponse, error)
+	RunBridge(ctx context.Context, in *RunPatternRequest, opts ...grpc.CallOption) (*RunPatternResponse, error)
+	RunComposite(ctx context.Context, in *RunPatternRequest, opts ...grpc.CallOption) (*RunPatternResponse, error)
+	RunDecorator(ctx context.Context, in *RunPatternRequest, opts ...grpc.CallOption) (*RunPatternResponse, error)
+	RunFacade(ctx context.Context, in *RunPatternRequest, opts ...grpc.CallOption) (*RunPatternResponse, error)
+	RunFlyweight(ctx context.Context, in *RunPatternRequest, opts ...grpc.CallOption) (*RunPatternResponse, error)
+	RunProxy(ctx context.Context, in *RunPatternRequest, opts ...grpc.CallOption) (*RunPatternResponse, error)
+	RunChainOfResponsibility(ctx context.Context, in *RunPatternRequest, opts ...grpc.CallOption) (*RunPatternResponse, error)
+	RunCommand(ctx context.Context, in *RunPatternRequest, opts ...grpc.CallOption) (*RunPatternResponse, error)
+	RunIterator(ctx context.Context, in *RunPatternRequest, opts ...grpc.CallOption) (*RunPatternResponse, error)
+	RunMediator(ctx context.Context, in *RunPatternRequest, opts ...grpc.CallOption) (*RunPatternResponse, error)
+	RunMemento(ctx context.Context, in *RunPatternRequest, opts ...grpc.CallOption) (*RunPatternResponse, error)
+	RunObserver(ctx context.Context, in *RunPatternRequest, opts ...grpc.CallOption) (*RunPatternResponse, error)
+	RunState(ctx context.Context, in *RunPatternRequest, opts ...grpc.CallOption) (*RunPatternResponse, error)
+	RunStrategy(ctx context.Context, in *RunPatternRequest, opts ...grpc.CallOption) (*RunPatternResponse, error)
+	RunTemplateMethod(ctx context.Context, in *RunPatternRequest, opts ...grpc.CallOption) (*RunPatternResponse, error)
+	RunVisitor(ctx context.Context, in *RunPatternRequest, opts ...grpc.CallOption) (*RunPatternResponse, error)
 }
 
 type patternLabServiceClient struct {
@@ -79,9 +79,9 @@ func NewPatternLabServiceClient(cc grpc.ClientConnInterface) PatternLabServiceCl
 	return &patternLabServiceClient{cc}
 }
 
-func (c *patternLabServiceClient) RunAbstractFactory(ctx context.Context, in *RunAbstractFactoryRequest, opts ...grpc.CallOption) (*RunAbstractFactoryResponse, error) {
+func (c *patternLabServiceClient) RunAbstractFactory(ctx context.Context, in *RunPatternRequest, opts ...grpc.CallOption) (*RunPatternResponse, error) {
 	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
-	out := new(RunAbstractFactoryResponse)
+	out := new(RunPatternResponse)
 	err := c.cc.Invoke(ctx, PatternLabService_RunAbstractFactory_FullMethodName, in, out, cOpts...)
 	if err != nil {
 		return nil, err
@@ -89,9 +89,9 @@ func (c *patternLabServiceClient) RunAbstractFactory(ctx context.Context, in *Ru
 	return out, nil
 }
 
-func (c *patternLabServiceClient) RunBuilder(ctx context.Context, in *RunBuilderRequest, opts ...grpc.CallOption) (*RunBuilderResponse, error) {
+func (c *patternLabServiceClient) RunBuilder(ctx context.Context, in *RunPatternRequest, opts ...grpc.CallOption) (*RunPatternResponse, error) {
 	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
-	out := new(RunBuilderResponse)
+	out := new(RunPatternResponse)
 	err := c.cc.Invoke(ctx, PatternLabService_RunBuilder_FullMethodName, in, out, cOpts...)
 	if err != nil {
 		return nil, err
@@ -99,9 +99,9 @@ func (c *patternLabServiceClient) RunBuilder(ctx context.Context, in *RunBuilder
 	return out, nil
 }
 
-func (c *patternLabServiceClient) RunFactoryMethod(ctx context.Context, in *RunFactoryMethodRequest, opts ...grpc.CallOption) (*RunFactoryMethodResponse, error) {
+func (c *patternLabServiceClient) RunFactoryMethod(ctx context.Context, in *RunPatternRequest, opts ...grpc.CallOption) (*RunPatternResponse, error) {
 	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
-	out := new(RunFactoryMethodResponse)
+	out := new(RunPatternResponse)
 	err := c.cc.Invoke(ctx, PatternLabService_RunFactoryMethod_FullMethodName, in, out, cOpts...)
 	if err != nil {
 		return nil, err
@@ -109,9 +109,9 @@ func (c *patternLabServiceClient) RunFactoryMethod(ctx context.Context, in *RunF
 	return out, nil
 }
 
-func (c *patternLabServiceClient) RunPrototype(ctx context.Context, in *RunPrototypeRequest, opts ...grpc.CallOption) (*RunPrototypeResponse, error) {
+func (c *patternLabServiceClient) RunPrototype(ctx context.Context, in *RunPatternRequest, opts ...grpc.CallOption) (*RunPatternResponse, error) {
 	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
-	out := new(RunPrototypeResponse)
+	out := new(RunPatternResponse)
 	err := c.cc.Invoke(ctx, PatternLabService_RunPrototype_FullMethodName, in, out, cOpts...)
 	if err != nil {
 		return nil, err
@@ -119,9 +119,9 @@ func (c *patternLabServiceClient) RunPrototype(ctx context.Context, in *RunProto
 	return out, nil
 }
 
-func (c *patternLabServiceClient) RunSingleton(ctx context.Context, in *RunSingletonRequest, opts ...grpc.CallOption) (*RunSingletonResponse, error) {
+func (c *patternLabServiceClient) RunSingleton(ctx context.Context, in *RunPatternRequest, opts ...grpc.CallOption) (*RunPatternResponse, error) {
 	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
-	out := new(RunSingletonResponse)
+	out := new(RunPatternResponse)
 	err := c.cc.Invoke(ctx, PatternLabService_RunSingleton_FullMethodName, in, out, cOpts...)
 	if err != nil {
 		return nil, err
@@ -129,9 +129,9 @@ func (c *patternLabServiceClient) RunSingleton(ctx context.Context, in *RunSingl
 	return out, nil
 }
 
-func (c *patternLabServiceClient) RunAdapter(ctx context.Context, in *RunAdapterRequest, opts ...grpc.CallOption) (*RunAdapterResponse, error) {
+func (c *patternLabServiceClient) RunAdapter(ctx context.Context, in *RunPatternRequest, opts ...grpc.CallOption) (*RunPatternResponse, error) {
 	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
-	out := new(RunAdapterResponse)
+	out := new(RunPatternResponse)
 	err := c.cc.Invoke(ctx, PatternLabService_RunAdapter_FullMethodName, in, out, cOpts...)
 	if err != nil {
 		return nil, err
@@ -139,9 +139,9 @@ func (c *patternLabServiceClient) RunAdapter(ctx context.Context, in *RunAdapter
 	return out, nil
 }
 
-func (c *patternLabServiceClient) RunBridge(ctx context.Context, in *RunBridgeRequest, opts ...grpc.CallOption) (*RunBridgeResponse, error) {
+func (c *patternLabServiceClient) RunBridge(ctx context.Context, in *RunPatternRequest, opts ...grpc.CallOption) (*RunPatternResponse, error) {
 	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
-	out := new(RunBridgeResponse)
+	out := new(RunPatternResponse)
 	err := c.cc.Invoke(ctx, PatternLabService_RunBridge_FullMethodName, in, out, cOpts...)
 	if err != nil {
 		return nil, err
@@ -149,9 +149,9 @@ func (c *patternLabServiceClient) RunBridge(ctx context.Context, in *RunBridgeRe
 	return out, nil
 }
 
-func (c *patternLabServiceClient) RunComposite(ctx context.Context, in *RunCompositeRequest, opts ...grpc.CallOption) (*RunCompositeResponse, error) {
+func (c *patternLabServiceClient) RunComposite(ctx context.Context, in *RunPatternRequest, opts ...grpc.CallOption) (*RunPatternResponse, error) {
 	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
-	out := new(RunCompositeResponse)
+	out := new(RunPatternResponse)
 	err := c.cc.Invoke(ctx, PatternLabService_RunComposite_FullMethodName, in, out, cOpts...)
 	if err != nil {
 		return nil, err
@@ -159,9 +159,9 @@ func (c *patternLabServiceClient) RunComposite(ctx context.Context, in *RunCompo
 	return out, nil
 }
 
-func (c *patternLabServiceClient) RunDecorator(ctx context.Context, in *RunDecoratorRequest, opts ...grpc.CallOption) (*RunDecoratorResponse, error) {
+func (c *patternLabServiceClient) RunDecorator(ctx context.Context, in *RunPatternRequest, opts ...grpc.CallOption) (*RunPatternResponse, error) {
 	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
-	out := new(RunDecoratorResponse)
+	out := new(RunPatternResponse)
 	err := c.cc.Invoke(ctx, PatternLabService_RunDecorator_FullMethodName, in, out, cOpts...)
 	if err != nil {
 		return nil, err
@@ -169,9 +169,9 @@ func (c *patternLabServiceClient) RunDecorator(ctx context.Context, in *RunDecor
 	return out, nil
 }
 
-func (c *patternLabServiceClient) RunFacade(ctx context.Context, in *RunFacadeRequest, opts ...grpc.CallOption) (*RunFacadeResponse, error) {
+func (c *patternLabServiceClient) RunFacade(ctx context.Context, in *RunPatternRequest, opts ...grpc.CallOption) (*RunPatternResponse, error) {
 	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
-	out := new(RunFacadeResponse)
+	out := new(RunPatternResponse)
 	err := c.cc.Invoke(ctx, PatternLabService_RunFacade_FullMethodName, in, out, cOpts...)
 	if err != nil {
 		return nil, err
@@ -179,9 +179,9 @@ func (c *patternLabServiceClient) RunFacade(ctx context.Context, in *RunFacadeRe
 	return out, nil
 }
 
-func (c *patternLabServiceClient) RunFlyweight(ctx context.Context, in *RunFlyweightRequest, opts ...grpc.CallOption) (*RunFlyweightResponse, error) {
+func (c *patternLabServiceClient) RunFlyweight(ctx context.Context, in *RunPatternRequest, opts ...grpc.CallOption) (*RunPatternResponse, error) {
 	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
-	out := new(RunFlyweightResponse)
+	out := new(RunPatternResponse)
 	err := c.cc.Invoke(ctx, PatternLabService_RunFlyweight_FullMethodName, in, out, cOpts...)
 	if err != nil {
 		return nil, err
@@ -189,9 +189,9 @@ func (c *patternLabServiceClient) RunFlyweight(ctx context.Context, in *RunFlywe
 	return out, nil
 }
 
-func (c *patternLabServiceClient) RunProxy(ctx context.Context, in *RunProxyRequest, opts ...grpc.CallOption) (*RunProxyResponse, error) {
+func (c *patternLabServiceClient) RunProxy(ctx context.Context, in *RunPatternRequest, opts ...grpc.CallOption) (*RunPatternResponse, error) {
 	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
-	out := new(RunProxyResponse)
+	out := new(RunPatternResponse)
 	err := c.cc.Invoke(ctx, PatternLabService_RunProxy_FullMethodName, in, out, cOpts...)
 	if err != nil {
 		return nil, err
@@ -199,9 +199,9 @@ func (c *patternLabServiceClient) RunProxy(ctx context.Context, in *RunProxyRequ
 	return out, nil
 }
 
-func (c *patternLabServiceClient) RunChainOfResponsibility(ctx context.Context, in *RunChainOfResponsibilityRequest, opts ...grpc.CallOption) (*RunChainOfResponsibilityResponse, error) {
+func (c *patternLabServiceClient) RunChainOfResponsibility(ctx context.Context, in *RunPatternRequest, opts ...grpc.CallOption) (*RunPatternResponse, error) {
 	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
-	out := new(RunChainOfResponsibilityResponse)
+	out := new(RunPatternResponse)
 	err := c.cc.Invoke(ctx, PatternLabService_RunChainOfResponsibility_FullMethodName, in, out, cOpts...)
 	if err != nil {
 		return nil, err
@@ -209,9 +209,9 @@ func (c *patternLabServiceClient) RunChainOfResponsibility(ctx context.Context, 
 	return out, nil
 }
 
-func (c *patternLabServiceClient) RunCommand(ctx context.Context, in *RunCommandRequest, opts ...grpc.CallOption) (*RunCommandResponse, error) {
+func (c *patternLabServiceClient) RunCommand(ctx context.Context, in *RunPatternRequest, opts ...grpc.CallOption) (*RunPatternResponse, error) {
 	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
-	out := new(RunCommandResponse)
+	out := new(RunPatternResponse)
 	err := c.cc.Invoke(ctx, PatternLabService_RunCommand_FullMethodName, in, out, cOpts...)
 	if err != nil {
 		return nil, err
@@ -219,9 +219,9 @@ func (c *patternLabServiceClient) RunCommand(ctx context.Context, in *RunCommand
 	return out, nil
 }
 
-func (c *patternLabServiceClient) RunIterator(ctx context.Context, in *RunIteratorRequest, opts ...grpc.CallOption) (*RunIteratorResponse, error) {
+func (c *patternLabServiceClient) RunIterator(ctx context.Context, in *RunPatternRequest, opts ...grpc.CallOption) (*RunPatternResponse, error) {
 	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
-	out := new(RunIteratorResponse)
+	out := new(RunPatternResponse)
 	err := c.cc.Invoke(ctx, PatternLabService_RunIterator_FullMethodName, in, out, cOpts...)
 	if err != nil {
 		return nil, err
@@ -229,9 +229,9 @@ func (c *patternLabServiceClient) RunIterator(ctx context.Context, in *RunIterat
 	return out, nil
 }
 
-func (c *patternLabServiceClient) RunMediator(ctx context.Context, in *RunMediatorRequest, opts ...grpc.CallOption) (*RunMediatorResponse, error) {
+func (c *patternLabServiceClient) RunMediator(ctx context.Context, in *RunPatternRequest, opts ...grpc.CallOption) (*RunPatternResponse, error) {
 	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
-	out := new(RunMediatorResponse)
+	out := new(RunPatternResponse)
 	err := c.cc.Invoke(ctx, PatternLabService_RunMediator_FullMethodName, in, out, cOpts...)
 	if err != nil {
 		return nil, err
@@ -239,9 +239,9 @@ func (c *patternLabServiceClient) RunMediator(ctx context.Context, in *RunMediat
 	return out, nil
 }
 
-func (c *patternLabServiceClient) RunMemento(ctx context.Context, in *RunMementoRequest, opts ...grpc.CallOption) (*RunMementoResponse, error) {
+func (c *patternLabServiceClient) RunMemento(ctx context.Context, in *RunPatternRequest, opts ...grpc.CallOption) (*RunPatternResponse, error) {
 	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
-	out := new(RunMementoResponse)
+	out := new(RunPatternResponse)
 	err := c.cc.Invoke(ctx, PatternLabService_RunMemento_FullMethodName, in, out, cOpts...)
 	if err != nil {
 		return nil, err
@@ -249,9 +249,9 @@ func (c *patternLabServiceClient) RunMemento(ctx context.Context, in *RunMemento
 	return out, nil
 }
 
-func (c *patternLabServiceClient) RunObserver(ctx context.Context, in *RunObserverRequest, opts ...grpc.CallOption) (*RunObserverResponse, error) {
+func (c *patternLabServiceClient) RunObserver(ctx context.Context, in *RunPatternRequest, opts ...grpc.CallOption) (*RunPatternResponse, error) {
 	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
-	out := new(RunObserverResponse)
+	out := new(RunPatternResponse)
 	err := c.cc.Invoke(ctx, PatternLabService_RunObserver_FullMethodName, in, out, cOpts...)
 	if err != nil {
 		return nil, err
@@ -259,9 +259,9 @@ func (c *patternLabServiceClient) RunObserver(ctx context.Context, in *RunObserv
 	return out, nil
 }
 
-func (c *patternLabServiceClient) RunState(ctx context.Context, in *RunStateRequest, opts ...grpc.CallOption) (*RunStateResponse, error) {
+func (c *patternLabServiceClient) RunState(ctx context.Context, in *RunPatternRequest, opts ...grpc.CallOption) (*RunPatternResponse, error) {
 	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
-	out := new(RunStateResponse)
+	out := new(RunPatternResponse)
 	err := c.cc.Invoke(ctx, PatternLabService_RunState_FullMethodName, in, out, cOpts...)
 	if err != nil {
 		return nil, err
@@ -269,9 +269,9 @@ func (c *patternLabServiceClient) RunState(ctx context.Context, in *RunStateRequ
 	return out, nil
 }
 
-func (c *patternLabServiceClient) RunStrategy(ctx context.Context, in *RunStrategyRequest, opts ...grpc.CallOption) (*RunStrategyResponse, error) {
+func (c *patternLabServiceClient) RunStrategy(ctx context.Context, in *RunPatternRequest, opts ...grpc.CallOption) (*RunPatternResponse, error) {
 	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
-	out := new(RunStrategyResponse)
+	out := new(RunPatternResponse)
 	err := c.cc.Invoke(ctx, PatternLabService_RunStrategy_FullMethodName, in, out, cOpts...)
 	if err != nil {
 		return nil, err
@@ -279,9 +279,9 @@ func (c *patternLabServiceClient) RunStrategy(ctx context.Context, in *RunStrate
 	return out, nil
 }
 
-func (c *patternLabServiceClient) RunTemplateMethod(ctx context.Context, in *RunTemplateMethodRequest, opts ...grpc.CallOption) (*RunTemplateMethodResponse, error) {
+func (c *patternLabServiceClient) RunTemplateMethod(ctx context.Context, in *RunPatternRequest, opts ...grpc.CallOption) (*RunPatternResponse, error) {
 	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
-	out := new(RunTemplateMethodResponse)
+	out := new(RunPatternResponse)
 	err := c.cc.Invoke(ctx, PatternLabService_RunTemplateMethod_FullMethodName, in, out, cOpts...)
 	if err != nil {
 		return nil, err
@@ -289,9 +289,9 @@ func (c *patternLabServiceClient) RunTemplateMethod(ctx context.Context, in *Run
 	return out, nil
 }
 
-func (c *patternLabServiceClient) RunVisitor(ctx context.Context, in *RunVisitorRequest, opts ...grpc.CallOption) (*RunVisitorResponse, error) {
+func (c *patternLabServiceClient) RunVisitor(ctx context.Context, in *RunPatternRequest, opts ...grpc.CallOption) (*RunPatternResponse, error) {
 	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
-	out := new(RunVisitorResponse)
+	out := new(RunPatternResponse)
 	err := c.cc.Invoke(ctx, PatternLabService_RunVisitor_FullMethodName, in, out, cOpts...)
 	if err != nil {
 		return nil, err
@@ -303,28 +303,28 @@ func (c *patternLabServiceClient) RunVisitor(ctx context.Context, in *RunVisitor
 // All implementations must embed UnimplementedPatternLabServiceServer
 // for forward compatibility.
 type PatternLabServiceServer interface {
-	RunAbstractFactory(context.Context, *RunAbstractFactoryRequest) (*RunAbstractFactoryResponse, error)
-	RunBuilder(context.Context, *RunBuilderRequest) (*RunBuilderResponse, error)
-	RunFactoryMethod(context.Context, *RunFactoryMethodRequest) (*RunFactoryMethodResponse, error)
-	RunPrototype(context.Context, *RunPrototypeRequest) (*RunPrototypeResponse, error)
-	RunSingleton(context.Context, *RunSingletonRequest) (*RunSingletonResponse, error)
-	RunAdapter(context.Context, *RunAdapterRequest) (*RunAdapterResponse, error)
-	RunBridge(context.Context, *RunBridgeRequest) (*RunBridgeResponse, error)
-	RunComposite(context.Context, *RunCompositeRequest) (*RunCompositeResponse, error)
-	RunDecorator(context.Context, *RunDecoratorRequest) (*RunDecoratorResponse, error)
-	RunFacade(context.Context, *RunFacadeRequest) (*RunFacadeResponse, error)
-	RunFlyweight(context.Context, *RunFlyweightRequest) (*RunFlyweightResponse, error)
-	RunProxy(context.Context, *RunProxyRequest) (*RunProxyResponse, error)
-	RunChainOfResponsibility(context.Context, *RunChainOfResponsibilityRequest) (*RunChainOfResponsibilityResponse, error)
-	RunCommand(context.Context, *RunCommandRequest) (*RunCommandResponse, error)
-	RunIterator(context.Context, *RunIteratorRequest) (*RunIteratorResponse, error)
-	RunMediator(context.Context, *RunMediatorRequest) (*RunMediatorResponse, error)
-	RunMemento(context.Context, *RunMementoRequest) (*RunMementoResponse, error)
-	RunObserver(context.Context, *RunObserverRequest) (*RunObserverResponse, error)
-	RunState(context.Context, *RunStateRequest) (*RunStateResponse, error)
-	RunStrategy(context.Context, *RunStrategyRequest) (*RunStrategyResponse, error)
-	RunTemplateMethod(context.Context, *RunTemplateMethodRequest) (*RunTemplateMethodResponse, error)
-	RunVisitor(context.Context, *RunVisitorRequest) (*RunVisitorResponse, error)
+	RunAbstractFactory(context.Context, *RunPatternRequest) (*RunPatternResponse, error)
+	RunBuilder(context.Context, *RunPatternRequest) (*RunPatternResponse, error)
+	RunFactoryMethod(context.Context, *RunPatternRequest) (*RunPatternResponse, error)
+	RunPrototype(context.Context, *RunPatternRequest) (*RunPatternResponse, error)
+	RunSingleton(context.Context, *RunPatternRequest) (*RunPatternResponse, error)
+	RunAdapter(context.Context, *RunPatternRequest) (*RunPatternResponse, error)
+	RunBridge(context.Context, *RunPatternRequest) (*RunPatternResponse, error)
+	RunComposite(context.Context, *RunPatternRequest) (*RunPatternResponse, error)
+	RunDecorator(context.Context, *RunPatternRequest) (*RunPatternResponse, error)
+	RunFacade(context.Context, *RunPatternRequest) (*RunPatternResponse, error)
+	RunFlyweight(context.Context, *RunPatternRequest) (*RunPatternResponse, error)
+	RunProxy(context.Context, *RunPatternRequest) (*RunPatternResponse, error)
+	RunChainOfResponsibility(context.Context, *RunPatternRequest) (*RunPatternResponse, error)
+	RunCommand(context.Context, *RunPatternRequest) (*RunPatternResponse, error)
+	RunIterator(context.Context, *RunPatternRequest) (*RunPatternResponse, error)
+	RunMediator(context.Context, *RunPatternRequest) (*RunPatternResponse, error)
+	RunMemento(context.Context, *RunPatternRequest) (*RunPatternResponse, error)
+	RunObserver(context.Context, *RunPatternRequest) (*RunPatternResponse, error)
+	RunState(context.Context, *RunPatternRequest) (*RunPatternResponse, error)
+	RunStrategy(context.Context, *RunPatternRequest) (*RunPatternResponse, error)
+	RunTemplateMethod(context.Context, *RunPatternRequest) (*RunPatternResponse, error)
+	RunVisitor(context.Context, *RunPatternRequest) (*RunPatternResponse, error)
 	mustEmbedUnimplementedPatternLabServiceServer()
 }
 
@@ -335,70 +335,70 @@ type PatternLabServiceServer interface {
 // pointer dereference when methods are called.
 type UnimplementedPatternLabServiceServer struct{}
 
-func (UnimplementedPatternLabServiceServer) RunAbstractFactory(context.Context, *RunAbstractFactoryRequest) (*RunAbstractFactoryResponse, error) {
+func (UnimplementedPatternLabServiceServer) RunAbstractFactory(context.Context, *RunPatternRequest) (*RunPatternResponse, error) {
 	return nil, status.Errorf(codes.Unimplemented, "method RunAbstractFactory not implemented")
 }
-func (UnimplementedPatternLabServiceServer) RunBuilder(context.Context, *RunBuilderRequest) (*RunBuilderResponse, error) {
+func (UnimplementedPatternLabServiceServer) RunBuilder(context.Context, *RunPatternRequest) (*RunPatternResponse, error) {
 	return nil, status.Errorf(codes.Unimplemented, "method RunBuilder not implemented")
 }
-func (UnimplementedPatternLabServiceServer) RunFactoryMethod(context.Context, *RunFactoryMethodRequest) (*RunFactoryMethodResponse, error) {
+func (UnimplementedPatternLabServiceServer) RunFactoryMethod(context.Context, *RunPatternRequest) (*RunPatternResponse, error) {
 	return nil, status.Errorf(codes.Unimplemented, "method RunFactoryMethod not implemented")
 }
-func (UnimplementedPatternLabServiceServer) RunPrototype(context.Context, *RunPrototypeRequest) (*RunPrototypeResponse, error) {
+func (UnimplementedPatternLabServiceServer) RunPrototype(context.Context, *RunPatternRequest) (*RunPatternResponse, error) {
 	return nil, status.Errorf(codes.Unimplemented, "method RunPrototype not implemented")
 }
-func (UnimplementedPatternLabServiceServer) RunSingleton(context.Context, *RunSingletonRequest) (*RunSingletonResponse, error) {
+func (UnimplementedPatternLabServiceServer) RunSingleton(context.Context, *RunPatternRequest) (*RunPatternResponse, error) {
 	return nil, status.Errorf(codes.Unimplemented, "method RunSingleton not implemented")
 }
-func (UnimplementedPatternLabServiceServer) RunAdapter(context.Context, *RunAdapterRequest) (*RunAdapterResponse, error) {
+func (UnimplementedPatternLabServiceServer) RunAdapter(context.Context, *RunPatternRequest) (*RunPatternResponse, error) {
 	return nil, status.Errorf(codes.Unimplemented, "method RunAdapter not implemented")
 }
-func (UnimplementedPatternLabServiceServer) RunBridge(context.Context, *RunBridgeRequest) (*RunBridgeResponse, error) {
+func (UnimplementedPatternLabServiceServer) RunBridge(context.Context, *RunPatternRequest) (*RunPatternResponse, error) {
 	return nil, status.Errorf(codes.Unimplemented, "method RunBridge not implemented")
 }
-func (UnimplementedPatternLabServiceServer) RunComposite(context.Context, *RunCompositeRequest) (*RunCompositeResponse, error) {
+func (UnimplementedPatternLabServiceServer) RunComposite(context.Context, *RunPatternRequest) (*RunPatternResponse, error) {
 	return nil, status.Errorf(codes.Unimplemented, "method RunComposite not implemented")
 }
-func (UnimplementedPatternLabServiceServer) RunDecorator(context.Context, *RunDecoratorRequest) (*RunDecoratorResponse, error) {
+func (UnimplementedPatternLabServiceServer) RunDecorator(context.Context, *RunPatternRequest) (*RunPatternResponse, error) {
 	return nil, status.Errorf(codes.Unimplemented, "method RunDecorator not implemented")
 }
-func (UnimplementedPatternLabServiceServer) RunFacade(context.Context, *RunFacadeRequest) (*RunFacadeResponse, error) {
+func (UnimplementedPatternLabServiceServer) RunFacade(context.Context, *RunPatternRequest) (*RunPatternResponse, error) {
 	return nil, status.Errorf(codes.Unimplemented, "method RunFacade not implemented")
 }
-func (UnimplementedPatternLabServiceServer) RunFlyweight(context.Context, *RunFlyweightRequest) (*RunFlyweightResponse, error) {
+func (UnimplementedPatternLabServiceServer) RunFlyweight(context.Context, *RunPatternRequest) (*RunPatternResponse, error) {
 	return nil, status.Errorf(codes.Unimplemented, "method RunFlyweight not implemented")
 }
-func (UnimplementedPatternLabServiceServer) RunProxy(context.Context, *RunProxyRequest) (*RunProxyResponse, error) {
+func (UnimplementedPatternLabServiceServer) RunProxy(context.Context, *RunPatternRequest) (*RunPatternResponse, error) {
 	return nil, status.Errorf(codes.Unimplemented, "method RunProxy not implemented")
 }
-func (UnimplementedPatternLabServiceServer) RunChainOfResponsibility(context.Context, *RunChainOfResponsibilityRequest) (*RunChainOfResponsibilityResponse, error) {
+func (UnimplementedPatternLabServiceServer) RunChainOfResponsibility(context.Context, *RunPatternRequest) (*RunPatternResponse, error) {
 	return nil, status.Errorf(codes.Unimplemented, "method RunChainOfResponsibility not implemented")
 }
-func (UnimplementedPatternLabServiceServer) RunCommand(context.Context, *RunCommandRequest) (*RunCommandResponse, error) {
+func (UnimplementedPatternLabServiceServer) RunCommand(context.Context, *RunPatternRequest) (*RunPatternResponse, error) {
 	return nil, status.Errorf(codes.Unimplemented, "method RunCommand not implemented")
 }
-func (UnimplementedPatternLabServiceServer) RunIterator(context.Context, *RunIteratorRequest) (*RunIteratorResponse, error) {
+func (UnimplementedPatternLabServiceServer) RunIterator(context.Context, *RunPatternRequest) (*RunPatternResponse, error) {
 	return nil, status.Errorf(codes.Unimplemented, "method RunIterator not implemented")
 }
-func (UnimplementedPatternLabServiceServer) RunMediator(context.Context, *RunMediatorRequest) (*RunMediatorResponse, error) {
+func (UnimplementedPatternLabServiceServer) RunMediator(context.Context, *RunPatternRequest) (*RunPatternResponse, error) {
 	return nil, status.Errorf(codes.Unimplemented, "method RunMediator not implemented")
 }
-func (UnimplementedPatternLabServiceServer) RunMemento(context.Context, *RunMementoRequest) (*RunMementoResponse, error) {
+func (UnimplementedPatternLabServiceServer) RunMemento(context.Context, *RunPatternRequest) (*RunPatternResponse, error) {
 	return nil, status.Errorf(codes.Unimplemented, "method RunMemento not implemented")
 }
-func (UnimplementedPatternLabServiceServer) RunObserver(context.Context, *RunObserverRequest) (*RunObserverResponse, error) {
+func (UnimplementedPatternLabServiceServer) RunObserver(context.Context, *RunPatternRequest) (*RunPatternResponse, error) {
 	return nil, status.Errorf(codes.Unimplemented, "method RunObserver not implemented")
 }
-func (UnimplementedPatternLabServiceServer) RunState(context.Context, *RunStateRequest) (*RunStateResponse, error) {
+func (UnimplementedPatternLabServiceServer) RunState(context.Context, *RunPatternRequest) (*RunPatternResponse, error) {
 	return nil, status.Errorf(codes.Unimplemented, "method RunState not implemented")
 }
-func (UnimplementedPatternLabServiceServer) RunStrategy(context.Context, *RunStrategyRequest) (*RunStrategyResponse, error) {
+func (UnimplementedPatternLabServiceServer) RunStrategy(context.Context, *RunPatternRequest) (*RunPatternResponse, error) {
 	return nil, status.Errorf(codes.Unimplemented, "method RunStrategy not implemented")
 }
-func (UnimplementedPatternLabServiceServer) RunTemplateMethod(context.Context, *RunTemplateMethodRequest) (*RunTemplateMethodResponse, error) {
+func (UnimplementedPatternLabServiceServer) RunTemplateMethod(context.Context, *RunPatternRequest) (*RunPatternResponse, error) {
 	return nil, status.Errorf(codes.Unimplemented, "method RunTemplateMethod not implemented")
 }
-func (UnimplementedPatternLabServiceServer) RunVisitor(context.Context, *RunVisitorRequest) (*RunVisitorResponse, error) {
+func (UnimplementedPatternLabServiceServer) RunVisitor(context.Context, *RunPatternRequest) (*RunPatternResponse, error) {
 	return nil, status.Errorf(codes.Unimplemented, "method RunVisitor not implemented")
 }
 func (UnimplementedPatternLabServiceServer) mustEmbedUnimplementedPatternLabServiceServer() {}
@@ -423,7 +423,7 @@ func RegisterPatternLabServiceServer(s grpc.ServiceRegistrar, srv PatternLabServ
 }
 
 func _PatternLabService_RunAbstractFactory_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
-	in := new(RunAbstractFactoryRequest)
+	in := new(RunPatternRequest)
 	if err := dec(in); err != nil {
 		return nil, err
 	}
@@ -435,13 +435,13 @@ func _PatternLabService_RunAbstractFactory_Handler(srv interface{}, ctx context.
 		FullMethod: PatternLabService_RunAbstractFactory_FullMethodName,
 	}
 	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
-		return srv.(PatternLabServiceServer).RunAbstractFactory(ctx, req.(*RunAbstractFactoryRequest))
+		return srv.(PatternLabServiceServer).RunAbstractFactory(ctx, req.(*RunPatternRequest))
 	}
 	return interceptor(ctx, in, info, handler)
 }
 
 func _PatternLabService_RunBuilder_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
-	in := new(RunBuilderRequest)
+	in := new(RunPatternRequest)
 	if err := dec(in); err != nil {
 		return nil, err
 	}
@@ -453,13 +453,13 @@ func _PatternLabService_RunBuilder_Handler(srv interface{}, ctx context.Context,
 		FullMethod: PatternLabService_RunBuilder_FullMethodName,
 	}
 	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
-		return srv.(PatternLabServiceServer).RunBuilder(ctx, req.(*RunBuilderRequest))
+		return srv.(PatternLabServiceServer).RunBuilder(ctx, req.(*RunPatternRequest))
 	}
 	return interceptor(ctx, in, info, handler)
 }
 
 func _PatternLabService_RunFactoryMethod_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
-	in := new(RunFactoryMethodRequest)
+	in := new(RunPatternRequest)
 	if err := dec(in); err != nil {
 		return nil, err
 	}
@@ -471,13 +471,13 @@ func _PatternLabService_RunFactoryMethod_Handler(srv interface{}, ctx context.Co
 		FullMethod: PatternLabService_RunFactoryMethod_FullMethodName,
 	}
 	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
-		return srv.(PatternLabServiceServer).RunFactoryMethod(ctx, req.(*RunFactoryMethodRequest))
+		return srv.(PatternLabServiceServer).RunFactoryMethod(ctx, req.(*RunPatternRequest))
 	}
 	return interceptor(ctx, in, info, handler)
 }
 
 func _PatternLabService_RunPrototype_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
-	in := new(RunPrototypeRequest)
+	in := new(RunPatternRequest)
 	if err := dec(in); err != nil {
 		return nil, err
 	}
@@ -489,13 +489,13 @@ func _PatternLabService_RunPrototype_Handler(srv interface{}, ctx context.Contex
 		FullMethod: PatternLabService_RunPrototype_FullMethodName,
 	}
 	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
-		return srv.(PatternLabServiceServer).RunPrototype(ctx, req.(*RunPrototypeRequest))
+		return srv.(PatternLabServiceServer).RunPrototype(ctx, req.(*RunPatternRequest))
 	}
 	return interceptor(ctx, in, info, handler)
 }
 
 func _PatternLabService_RunSingleton_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
-	in := new(RunSingletonRequest)
+	in := new(RunPatternRequest)
 	if err := dec(in); err != nil {
 		return nil, err
 	}
@@ -507,13 +507,13 @@ func _PatternLabService_RunSingleton_Handler(srv interface{}, ctx context.Contex
 		FullMethod: PatternLabService_RunSingleton_FullMethodName,
 	}
 	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
-		return srv.(PatternLabServiceServer).RunSingleton(ctx, req.(*RunSingletonRequest))
+		return srv.(PatternLabServiceServer).RunSingleton(ctx, req.(*RunPatternRequest))
 	}
 	return interceptor(ctx, in, info, handler)
 }
 
 func _PatternLabService_RunAdapter_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
-	in := new(RunAdapterRequest)
+	in := new(RunPatternRequest)
 	if err := dec(in); err != nil {
 		return nil, err
 	}
@@ -525,13 +525,13 @@ func _PatternLabService_RunAdapter_Handler(srv interface{}, ctx context.Context,
 		FullMethod: PatternLabService_RunAdapter_FullMethodName,
 	}
 	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
-		return srv.(PatternLabServiceServer).RunAdapter(ctx, req.(*RunAdapterRequest))
+		return srv.(PatternLabServiceServer).RunAdapter(ctx, req.(*RunPatternRequest))
 	}
 	return interceptor(ctx, in, info, handler)
 }
 
 func _PatternLabService_RunBridge_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
-	in := new(RunBridgeRequest)
+	in := new(RunPatternRequest)
 	if err := dec(in); err != nil {
 		return nil, err
 	}
@@ -543,13 +543,13 @@ func _PatternLabService_RunBridge_Handler(srv interface{}, ctx context.Context, 
 		FullMethod: PatternLabService_RunBridge_FullMethodName,
 	}
 	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
-		return srv.(PatternLabServiceServer).RunBridge(ctx, req.(*RunBridgeRequest))
+		return srv.(PatternLabServiceServer).RunBridge(ctx, req.(*RunPatternRequest))
 	}
 	return interceptor(ctx, in, info, handler)
 }
 
 func _PatternLabService_RunComposite_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
-	in := new(RunCompositeRequest)
+	in := new(RunPatternRequest)
 	if err := dec(in); err != nil {
 		return nil, err
 	}
@@ -561,13 +561,13 @@ func _PatternLabService_RunComposite_Handler(srv interface{}, ctx context.Contex
 		FullMethod: PatternLabService_RunComposite_FullMethodName,
 	}
 	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
-		return srv.(PatternLabServiceServer).RunComposite(ctx, req.(*RunCompositeRequest))
+		return srv.(PatternLabServiceServer).RunComposite(ctx, req.(*RunPatternRequest))
 	}
 	return interceptor(ctx, in, info, handler)
 }
 
 func _PatternLabService_RunDecorator_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
-	in := new(RunDecoratorRequest)
+	in := new(RunPatternRequest)
 	if err := dec(in); err != nil {
 		return nil, err
 	}
@@ -579,13 +579,13 @@ func _PatternLabService_RunDecorator_Handler(srv interface{}, ctx context.Contex
 		FullMethod: PatternLabService_RunDecorator_FullMethodName,
 	}
 	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
-		return srv.(PatternLabServiceServer).RunDecorator(ctx, req.(*RunDecoratorRequest))
+		return srv.(PatternLabServiceServer).RunDecorator(ctx, req.(*RunPatternRequest))
 	}
 	return interceptor(ctx, in, info, handler)
 }
 
 func _PatternLabService_RunFacade_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
-	in := new(RunFacadeRequest)
+	in := new(RunPatternRequest)
 	if err := dec(in); err != nil {
 		return nil, err
 	}
@@ -597,13 +597,13 @@ func _PatternLabService_RunFacade_Handler(srv interface{}, ctx context.Context, 
 		FullMethod: PatternLabService_RunFacade_FullMethodName,
 	}
 	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
-		return srv.(PatternLabServiceServer).RunFacade(ctx, req.(*RunFacadeRequest))
+		return srv.(PatternLabServiceServer).RunFacade(ctx, req.(*RunPatternRequest))
 	}
 	return interceptor(ctx, in, info, handler)
 }
 
 func _PatternLabService_RunFlyweight_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
-	in := new(RunFlyweightRequest)
+	in := new(RunPatternRequest)
 	if err := dec(in); err != nil {
 		return nil, err
 	}
@@ -615,13 +615,13 @@ func _PatternLabService_RunFlyweight_Handler(srv interface{}, ctx context.Contex
 		FullMethod: PatternLabService_RunFlyweight_FullMethodName,
 	}
 	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
-		return srv.(PatternLabServiceServer).RunFlyweight(ctx, req.(*RunFlyweightRequest))
+		return srv.(PatternLabServiceServer).RunFlyweight(ctx, req.(*RunPatternRequest))
 	}
 	return interceptor(ctx, in, info, handler)
 }
 
 func _PatternLabService_RunProxy_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
-	in := new(RunProxyRequest)
+	in := new(RunPatternRequest)
 	if err := dec(in); err != nil {
 		return nil, err
 	}
@@ -633,13 +633,13 @@ func _PatternLabService_RunProxy_Handler(srv interface{}, ctx context.Context, d
 		FullMethod: PatternLabService_RunProxy_FullMethodName,
 	}
 	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
-		return srv.(PatternLabServiceServer).RunProxy(ctx, req.(*RunProxyRequest))
+		return srv.(PatternLabServiceServer).RunProxy(ctx, req.(*RunPatternRequest))
 	}
 	return interceptor(ctx, in, info, handler)
 }
 
 func _PatternLabService_RunChainOfResponsibility_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
-	in := new(RunChainOfResponsibilityRequest)
+	in := new(RunPatternRequest)
 	if err := dec(in); err != nil {
 		return nil, err
 	}
@@ -651,13 +651,13 @@ func _PatternLabService_RunChainOfResponsibility_Handler(srv interface{}, ctx co
 		FullMethod: PatternLabService_RunChainOfResponsibility_FullMethodName,
 	}
 	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
-		return srv.(PatternLabServiceServer).RunChainOfResponsibility(ctx, req.(*RunChainOfResponsibilityRequest))
+		return srv.(PatternLabServiceServer).RunChainOfResponsibility(ctx, req.(*RunPatternRequest))
 	}
 	return interceptor(ctx, in, info, handler)
 }
 
 func _PatternLabService_RunCommand_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
-	in := new(RunCommandRequest)
+	in := new(RunPatternRequest)
 	if err := dec(in); err != nil {
 		return nil, err
 	}
@@ -669,13 +669,13 @@ func _PatternLabService_RunCommand_Handler(srv interface{}, ctx context.Context,
 		FullMethod: PatternLabService_RunCommand_FullMethodName,
 	}
 	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
-		return srv.(PatternLabServiceServer).RunCommand(ctx, req.(*RunCommandRequest))
+		return srv.(PatternLabServiceServer).RunCommand(ctx, req.(*RunPatternRequest))
 	}
 	return interceptor(ctx, in, info, handler)
 }
 
 func _PatternLabService_RunIterator_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
-	in := new(RunIteratorRequest)
+	in := new(RunPatternRequest)
 	if err := dec(in); err != nil {
 		return nil, err
 	}
@@ -687,13 +687,13 @@ func _PatternLabService_RunIterator_Handler(srv interface{}, ctx context.Context
 		FullMethod: PatternLabService_RunIterator_FullMethodName,
 	}
 	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
-		return srv.(PatternLabServiceServer).RunIterator(ctx, req.(*RunIteratorRequest))
+		return srv.(PatternLabServiceServer).RunIterator(ctx, req.(*RunPatternRequest))
 	}
 	return interceptor(ctx, in, info, handler)
 }
 
 func _PatternLabService_RunMediator_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
-	in := new(RunMediatorRequest)
+	in := new(RunPatternRequest)
 	if err := dec(in); err != nil {
 		return nil, err
 	}
@@ -705,13 +705,13 @@ func _PatternLabService_RunMediator_Handler(srv interface{}, ctx context.Context
 		FullMethod: PatternLabService_RunMediator_FullMethodName,
 	}
 	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
-		return srv.(PatternLabServiceServer).RunMediator(ctx, req.(*RunMediatorRequest))
+		return srv.(PatternLabServiceServer).RunMediator(ctx, req.(*RunPatternRequest))
 	}
 	return interceptor(ctx, in, info, handler)
 }
 
 func _PatternLabService_RunMemento_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
-	in := new(RunMementoRequest)
+	in := new(RunPatternRequest)
 	if err := dec(in); err != nil {
 		return nil, err
 	}
@@ -723,13 +723,13 @@ func _PatternLabService_RunMemento_Handler(srv interface{}, ctx context.Context,
 		FullMethod: PatternLabService_RunMemento_FullMethodName,
 	}
 	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
-		return srv.(PatternLabServiceServer).RunMemento(ctx, req.(*RunMementoRequest))
+		return srv.(PatternLabServiceServer).RunMemento(ctx, req.(*RunPatternRequest))
 	}
 	return interceptor(ctx, in, info, handler)
 }
 
 func _PatternLabService_RunObserver_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
-	in := new(RunObserverRequest)
+	in := new(RunPatternRequest)
 	if err := dec(in); err != nil {
 		return nil, err
 	}
@@ -741,13 +741,13 @@ func _PatternLabService_RunObserver_Handler(srv interface{}, ctx context.Context
 		FullMethod: PatternLabService_RunObserver_FullMethodName,
 	}
 	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
-		return srv.(PatternLabServiceServer).RunObserver(ctx, req.(*RunObserverRequest))
+		return srv.(PatternLabServiceServer).RunObserver(ctx, req.(*RunPatternRequest))
 	}
 	return interceptor(ctx, in, info, handler)
 }
 
 func _PatternLabService_RunState_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
-	in := new(RunStateRequest)
+	in := new(RunPatternRequest)
 	if err := dec(in); err != nil {
 		return nil, err
 	}
@@ -759,13 +759,13 @@ func _PatternLabService_RunState_Handler(srv interface{}, ctx context.Context, d
 		FullMethod: PatternLabService_RunState_FullMethodName,
 	}
 	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
-		return srv.(PatternLabServiceServer).RunState(ctx, req.(*RunStateRequest))
+		return srv.(PatternLabServiceServer).RunState(ctx, req.(*RunPatternRequest))
 	}
 	return interceptor(ctx, in, info, handler)
 }
 
 func _PatternLabService_RunStrategy_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
-	in := new(RunStrategyRequest)
+	in := new(RunPatternRequest)
 	if err := dec(in); err != nil {
 		return nil, err
 	}
@@ -777,13 +777,13 @@ func _PatternLabService_RunStrategy_Handler(srv interface{}, ctx context.Context
 		FullMethod: PatternLabService_RunStrategy_FullMethodName,
 	}
 	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
-		return srv.(PatternLabServiceServer).RunStrategy(ctx, req.(*RunStrategyRequest))
+		return srv.(PatternLabServiceServer).RunStrategy(ctx, req.(*RunPatternRequest))
 	}
 	return interceptor(ctx, in, info, handler)
 }
 
 func _PatternLabService_RunTemplateMethod_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
-	in := new(RunTemplateMethodRequest)
+	in := new(RunPatternRequest)
 	if err := dec(in); err != nil {
 		return nil, err
 	}
@@ -795,13 +795,13 @@ func _PatternLabService_RunTemplateMethod_Handler(srv interface{}, ctx context.C
 		FullMethod: PatternLabService_RunTemplateMethod_FullMethodName,
 	}
 	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
-		return srv.(PatternLabServiceServer).RunTemplateMethod(ctx, req.(*RunTemplateMethodRequest))
+		return srv.(PatternLabServiceServer).RunTemplateMethod(ctx, req.(*RunPatternRequest))
 	}
 	return interceptor(ctx, in, info, handler)
 }
 
 func _PatternLabService_RunVisitor_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
-	in := new(RunVisitorRequest)
+	in := new(RunPatternRequest)
 	if err := dec(in); err != nil {
 		return nil, err
 	}
@@ -813,7 +813,7 @@ func _PatternLabService_RunVisitor_Handler(srv interface{}, ctx context.Context,
 		FullMethod: PatternLabService_RunVisitor_FullMethodName,
 	}
 	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
-		return srv.(PatternLabServiceServer).RunVisitor(ctx, req.(*RunVisitorRequest))
+		return srv.(PatternLabServiceServer).RunVisitor(ctx, req.(*RunPatternRequest))
 	}
 	return interceptor(ctx, in, info, handler)
 }

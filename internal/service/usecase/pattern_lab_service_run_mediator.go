@@ -6,12 +6,12 @@ import (
 	pb "github.com/agambondan/design-pattern/pkg"
 )
 
-func (u *PatternLabServiceUsecase) RunMediator(ctx context.Context, req *pb.RunMediatorRequest) (*pb.RunMediatorResponse, error) {
+func (u *PatternLabServiceUsecase) RunMediator(ctx context.Context, req *pb.RunPatternRequest) (*pb.RunPatternResponse, error) {
 	if err := req.Validate(); err != nil {
 		return nil, err
 	}
 	// TODO: implement business logic.
-	resp := &pb.RunMediatorResponse{}
+	resp := &pb.RunPatternResponse{}
 	if err := u.store.SaveCall(ctx, "PatternLabService", "RunMediator", req, resp); err != nil {
 		return nil, err
 	}

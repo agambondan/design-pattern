@@ -6,12 +6,12 @@ import (
 	pb "github.com/agambondan/design-pattern/pkg"
 )
 
-func (u *PatternLabServiceUsecase) RunMemento(ctx context.Context, req *pb.RunMementoRequest) (*pb.RunMementoResponse, error) {
+func (u *PatternLabServiceUsecase) RunMemento(ctx context.Context, req *pb.RunPatternRequest) (*pb.RunPatternResponse, error) {
 	if err := req.Validate(); err != nil {
 		return nil, err
 	}
 	// TODO: implement business logic.
-	resp := &pb.RunMementoResponse{}
+	resp := &pb.RunPatternResponse{}
 	if err := u.store.SaveCall(ctx, "PatternLabService", "RunMemento", req, resp); err != nil {
 		return nil, err
 	}

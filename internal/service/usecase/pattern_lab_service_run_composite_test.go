@@ -24,7 +24,7 @@ func TestPatternLabServiceUsecase_RunComposite(t *testing.T) {
 		t.Run(tt.name, func(t *testing.T) {
 			store := mocks.NewStore(t)
 			usecase := NewPatternLabServiceUsecase(store)
-			req := &pb.RunCompositeRequest{}
+			req := &pb.RunPatternRequest{}
 
 			store.On("SaveCall", mock.Anything, "PatternLabService", "RunComposite", req, mock.Anything).
 				Return(tt.saveErr).

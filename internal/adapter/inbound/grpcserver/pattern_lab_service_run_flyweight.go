@@ -7,7 +7,7 @@ import (
 	pb "github.com/agambondan/design-pattern/pkg"
 )
 
-func (s *PatternLabServiceHandler) RunFlyweight(ctx context.Context, req *pb.RunFlyweightRequest) (*pb.RunFlyweightResponse, error) {
+func (s *PatternLabServiceHandler) RunFlyweight(ctx context.Context, req *pb.RunPatternRequest) (*pb.RunPatternResponse, error) {
 	if err := req.Validate(); err != nil {
 		return nil, apperrors.ToStatus(err)
 	}

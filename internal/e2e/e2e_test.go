@@ -28,6 +28,20 @@ func (memStore) Ping(context.Context) error                           { return n
 func (memStore) Close() error                                         { return nil }
 func (memStore) Name() string                                         { return "mem" }
 
+func sampleReq() *pb.RunPatternRequest {
+	return &pb.RunPatternRequest{
+		Context: &pb.AccountingContext{TenantId: "t1", ActorId: "u1", Currency: "IDR", CorrelationId: "c1"},
+		Draft: &pb.JournalDraft{
+			DocRef: "DOC-1",
+			Period: "2026-02",
+			Lines:  []*pb.JournalLine{{AccountCode: "1000", Debit: 1000}, {AccountCode: "2000", Credit: 1000}},
+		},
+		Posting:      &pb.PostingRequest{DocRef: "DOC-1", DraftId: "DRAFT-000001"},
+		TrialBalance: &pb.TrialBalanceRequest{Period: "2026-02"},
+		LedgerQuery:  &pb.LedgerQueryRequest{AccountCode: "1000", Period: "2026-02"},
+	}
+}
+
 func TestGRPCAndRESTParity_All22Patterns(t *testing.T) {
 	lis, err := net.Listen("tcp", "127.0.0.1:0")
 	if err != nil {
@@ -73,158 +87,158 @@ func TestGRPCAndRESTParity_All22Patterns(t *testing.T) {
 		path string
 	}{
 		{"abstract_factory", func(ctx context.Context) (string, error) {
-			r, e := gclient.PatternLabServiceRunAbstractFactory(ctx, &pb.RunAbstractFactoryRequest{Input: "x"})
+			r, e := gclient.PatternLabServiceRunAbstractFactory(ctx, sampleReq())
 			if e != nil {
 				return "", e
 			}
-			return r.GetData().GetPatternName(), nil
+			return r.GetData().GetStatus(), nil
 		}, "/v1/patternlabservice/runabstractfactory"},
 		{"builder", func(ctx context.Context) (string, error) {
-			r, e := gclient.PatternLabServiceRunBuilder(ctx, &pb.RunBuilderRequest{Input: "x"})
+			r, e := gclient.PatternLabServiceRunBuilder(ctx, sampleReq())
 			if e != nil {
 				return "", e
 			}
-			return r.GetData().GetPatternName(), nil
+			return r.GetData().GetStatus(), nil
 		}, "/v1/patternlabservice/runbuilder"},
 		{"factory_method", func(ctx context.Context) (string, error) {
-			r, e := gclient.PatternLabServiceRunFactoryMethod(ctx, &pb.RunFactoryMethodRequest{Input: "x"})
+			r, e := gclient.PatternLabServiceRunFactoryMethod(ctx, sampleReq())
 			if e != nil {
 				return "", e
 			}
-			return r.GetData().GetPatternName(), nil
+			return r.GetData().GetStatus(), nil
 		}, "/v1/patternlabservice/runfactorymethod"},
 		{"prototype", func(ctx context.Context) (string, error) {
-			r, e := gclient.PatternLabServiceRunPrototype(ctx, &pb.RunPrototypeRequest{Input: "x"})
+			r, e := gclient.PatternLabServiceRunPrototype(ctx, sampleReq())
 			if e != nil {
 				return "", e
 			}
-			return r.GetData().GetPatternName(), nil
+			return r.GetData().GetStatus(), nil
 		}, "/v1/patternlabservice/runprototype"},
 		{"singleton", func(ctx context.Context) (string, error) {
-			r, e := gclient.PatternLabServiceRunSingleton(ctx, &pb.RunSingletonRequest{Input: "x"})
+			r, e := gclient.PatternLabServiceRunSingleton(ctx, sampleReq())
 			if e != nil {
 				return "", e
 			}
-			return r.GetData().GetPatternName(), nil
+			return r.GetData().GetStatus(), nil
 		}, "/v1/patternlabservice/runsingleton"},
 		{"adapter", func(ctx context.Context) (string, error) {
-			r, e := gclient.PatternLabServiceRunAdapter(ctx, &pb.RunAdapterRequest{Input: "x"})
+			r, e := gclient.PatternLabServiceRunAdapter(ctx, sampleReq())
 			if e != nil {
 				return "", e
 			}
-			return r.GetData().GetPatternName(), nil
+			return r.GetData().GetStatus(), nil
 		}, "/v1/patternlabservice/runadapter"},
 		{"bridge", func(ctx context.Context) (string, error) {
-			r, e := gclient.PatternLabServiceRunBridge(ctx, &pb.RunBridgeRequest{Input: "x"})
+			r, e := gclient.PatternLabServiceRunBridge(ctx, sampleReq())
 			if e != nil {
 				return "", e
 			}
-			return r.GetData().GetPatternName(), nil
+			return r.GetData().GetStatus(), nil
 		}, "/v1/patternlabservice/runbridge"},
 		{"composite", func(ctx context.Context) (string, error) {
-			r, e := gclient.PatternLabServiceRunComposite(ctx, &pb.RunCompositeRequest{Input: "x"})
+			r, e := gclient.PatternLabServiceRunComposite(ctx, sampleReq())
 			if e != nil {
 				return "", e
 			}
-			return r.GetData().GetPatternName(), nil
+			return r.GetData().GetStatus(), nil
 		}, "/v1/patternlabservice/runcomposite"},
 		{"decorator", func(ctx context.Context) (string, error) {
-			r, e := gclient.PatternLabServiceRunDecorator(ctx, &pb.RunDecoratorRequest{Input: "x"})
+			r, e := gclient.PatternLabServiceRunDecorator(ctx, sampleReq())
 			if e != nil {
 				return "", e
 			}
-			return r.GetData().GetPatternName(), nil
+			return r.GetData().GetStatus(), nil
 		}, "/v1/patternlabservice/rundecorator"},
 		{"facade", func(ctx context.Context) (string, error) {
-			r, e := gclient.PatternLabServiceRunFacade(ctx, &pb.RunFacadeRequest{Input: "x"})
+			r, e := gclient.PatternLabServiceRunFacade(ctx, sampleReq())
 			if e != nil {
 				return "", e
 			}
-			return r.GetData().GetPatternName(), nil
+			return r.GetData().GetStatus(), nil
 		}, "/v1/patternlabservice/runfacade"},
 		{"flyweight", func(ctx context.Context) (string, error) {
-			r, e := gclient.PatternLabServiceRunFlyweight(ctx, &pb.RunFlyweightRequest{Input: "x"})
+			r, e := gclient.PatternLabServiceRunFlyweight(ctx, sampleReq())
 			if e != nil {
 				return "", e
 			}
-			return r.GetData().GetPatternName(), nil
+			return r.GetData().GetStatus(), nil
 		}, "/v1/patternlabservice/runflyweight"},
 		{"proxy", func(ctx context.Context) (string, error) {
-			r, e := gclient.PatternLabServiceRunProxy(ctx, &pb.RunProxyRequest{Input: "x"})
+			r, e := gclient.PatternLabServiceRunProxy(ctx, sampleReq())
 			if e != nil {
 				return "", e
 			}
-			return r.GetData().GetPatternName(), nil
+			return r.GetData().GetStatus(), nil
 		}, "/v1/patternlabservice/runproxy"},
 		{"chain", func(ctx context.Context) (string, error) {
-			r, e := gclient.PatternLabServiceRunChainOfResponsibility(ctx, &pb.RunChainOfResponsibilityRequest{Input: "x"})
+			r, e := gclient.PatternLabServiceRunChainOfResponsibility(ctx, sampleReq())
 			if e != nil {
 				return "", e
 			}
-			return r.GetData().GetPatternName(), nil
+			return r.GetData().GetStatus(), nil
 		}, "/v1/patternlabservice/runchainofresponsibility"},
 		{"command", func(ctx context.Context) (string, error) {
-			r, e := gclient.PatternLabServiceRunCommand(ctx, &pb.RunCommandRequest{Input: "x"})
+			r, e := gclient.PatternLabServiceRunCommand(ctx, sampleReq())
 			if e != nil {
 				return "", e
 			}
-			return r.GetData().GetPatternName(), nil
+			return r.GetData().GetStatus(), nil
 		}, "/v1/patternlabservice/runcommand"},
 		{"iterator", func(ctx context.Context) (string, error) {
-			r, e := gclient.PatternLabServiceRunIterator(ctx, &pb.RunIteratorRequest{Input: "x"})
+			r, e := gclient.PatternLabServiceRunIterator(ctx, sampleReq())
 			if e != nil {
 				return "", e
 			}
-			return r.GetData().GetPatternName(), nil
+			return r.GetData().GetStatus(), nil
 		}, "/v1/patternlabservice/runiterator"},
 		{"mediator", func(ctx context.Context) (string, error) {
-			r, e := gclient.PatternLabServiceRunMediator(ctx, &pb.RunMediatorRequest{Input: "x"})
+			r, e := gclient.PatternLabServiceRunMediator(ctx, sampleReq())
 			if e != nil {
 				return "", e
 			}
-			return r.GetData().GetPatternName(), nil
+			return r.GetData().GetStatus(), nil
 		}, "/v1/patternlabservice/runmediator"},
 		{"memento", func(ctx context.Context) (string, error) {
-			r, e := gclient.PatternLabServiceRunMemento(ctx, &pb.RunMementoRequest{Input: "x"})
+			r, e := gclient.PatternLabServiceRunMemento(ctx, sampleReq())
 			if e != nil {
 				return "", e
 			}
-			return r.GetData().GetPatternName(), nil
+			return r.GetData().GetStatus(), nil
 		}, "/v1/patternlabservice/runmemento"},
 		{"observer", func(ctx context.Context) (string, error) {
-			r, e := gclient.PatternLabServiceRunObserver(ctx, &pb.RunObserverRequest{Input: "x"})
+			r, e := gclient.PatternLabServiceRunObserver(ctx, sampleReq())
 			if e != nil {
 				return "", e
 			}
-			return r.GetData().GetPatternName(), nil
+			return r.GetData().GetStatus(), nil
 		}, "/v1/patternlabservice/runobserver"},
 		{"state", func(ctx context.Context) (string, error) {
-			r, e := gclient.PatternLabServiceRunState(ctx, &pb.RunStateRequest{Input: "x"})
+			r, e := gclient.PatternLabServiceRunState(ctx, sampleReq())
 			if e != nil {
 				return "", e
 			}
-			return r.GetData().GetPatternName(), nil
+			return r.GetData().GetStatus(), nil
 		}, "/v1/patternlabservice/runstate"},
 		{"strategy", func(ctx context.Context) (string, error) {
-			r, e := gclient.PatternLabServiceRunStrategy(ctx, &pb.RunStrategyRequest{Input: "x"})
+			r, e := gclient.PatternLabServiceRunStrategy(ctx, sampleReq())
 			if e != nil {
 				return "", e
 			}
-			return r.GetData().GetPatternName(), nil
+			return r.GetData().GetStatus(), nil
 		}, "/v1/patternlabservice/runstrategy"},
 		{"template", func(ctx context.Context) (string, error) {
-			r, e := gclient.PatternLabServiceRunTemplateMethod(ctx, &pb.RunTemplateMethodRequest{Input: "x"})
+			r, e := gclient.PatternLabServiceRunTemplateMethod(ctx, sampleReq())
 			if e != nil {
 				return "", e
 			}
-			return r.GetData().GetPatternName(), nil
+			return r.GetData().GetStatus(), nil
 		}, "/v1/patternlabservice/runtemplatemethod"},
 		{"visitor", func(ctx context.Context) (string, error) {
-			r, e := gclient.PatternLabServiceRunVisitor(ctx, &pb.RunVisitorRequest{Input: "x"})
+			r, e := gclient.PatternLabServiceRunVisitor(ctx, sampleReq())
 			if e != nil {
 				return "", e
 			}
-			return r.GetData().GetPatternName(), nil
+			return r.GetData().GetStatus(), nil
 		}, "/v1/patternlabservice/runvisitor"},
 	}
 
@@ -234,7 +248,7 @@ func TestGRPCAndRESTParity_All22Patterns(t *testing.T) {
 			t.Fatalf("grpc %s failed: %v", tt.name, err)
 		}
 
-		body, _ := json.Marshal(map[string]string{"input": "x"})
+		body, _ := json.Marshal(sampleReq())
 		req, _ := http.NewRequest(http.MethodPost, tt.path, bytes.NewReader(body))
 		req.Header.Set("Content-Type", "application/json")
 		resp, err := app.Test(req)
@@ -246,14 +260,14 @@ func TestGRPCAndRESTParity_All22Patterns(t *testing.T) {
 		}
 		var payload struct {
 			Data struct {
-				PatternName string `json:"patternName"`
+				Status string `json:"status"`
 			} `json:"data"`
 		}
 		if err := json.NewDecoder(resp.Body).Decode(&payload); err != nil {
 			t.Fatalf("decode rest %s: %v", tt.name, err)
 		}
-		if payload.Data.PatternName != grpcName {
-			t.Fatalf("parity mismatch %s grpc=%s rest=%s", tt.name, grpcName, payload.Data.PatternName)
+		if payload.Data.Status != grpcName {
+			t.Fatalf("parity mismatch %s grpc=%s rest=%s", tt.name, grpcName, payload.Data.Status)
 		}
 	}
 }

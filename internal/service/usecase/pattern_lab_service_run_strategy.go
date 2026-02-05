@@ -6,12 +6,12 @@ import (
 	pb "github.com/agambondan/design-pattern/pkg"
 )
 
-func (u *PatternLabServiceUsecase) RunStrategy(ctx context.Context, req *pb.RunStrategyRequest) (*pb.RunStrategyResponse, error) {
+func (u *PatternLabServiceUsecase) RunStrategy(ctx context.Context, req *pb.RunPatternRequest) (*pb.RunPatternResponse, error) {
 	if err := req.Validate(); err != nil {
 		return nil, err
 	}
 	// TODO: implement business logic.
-	resp := &pb.RunStrategyResponse{}
+	resp := &pb.RunPatternResponse{}
 	if err := u.store.SaveCall(ctx, "PatternLabService", "RunStrategy", req, resp); err != nil {
 		return nil, err
 	}

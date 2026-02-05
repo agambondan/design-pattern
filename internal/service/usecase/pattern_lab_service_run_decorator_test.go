@@ -24,7 +24,7 @@ func TestPatternLabServiceUsecase_RunDecorator(t *testing.T) {
 		t.Run(tt.name, func(t *testing.T) {
 			store := mocks.NewStore(t)
 			usecase := NewPatternLabServiceUsecase(store)
-			req := &pb.RunDecoratorRequest{}
+			req := &pb.RunPatternRequest{}
 
 			store.On("SaveCall", mock.Anything, "PatternLabService", "RunDecorator", req, mock.Anything).
 				Return(tt.saveErr).

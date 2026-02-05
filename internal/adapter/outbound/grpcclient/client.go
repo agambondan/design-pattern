@@ -74,176 +74,176 @@ func (c *Client) HealthCheck(ctx context.Context) error {
 }
 
 // PatternLabService/RunAbstractFactory calls the gRPC method.
-func (c *Client) PatternLabServiceRunAbstractFactory(ctx context.Context, req *pb.RunAbstractFactoryRequest) (*pb.RunAbstractFactoryResponse, error) {
-	return withRetry(ctx, c.opts.RetryAttempts, c.opts.RetryBackoff, func(ctx context.Context) (*pb.RunAbstractFactoryResponse, error) {
+func (c *Client) PatternLabServiceRunAbstractFactory(ctx context.Context, req *pb.RunPatternRequest) (*pb.RunPatternResponse, error) {
+	return withRetry(ctx, c.opts.RetryAttempts, c.opts.RetryBackoff, func(ctx context.Context) (*pb.RunPatternResponse, error) {
 		client := pb.NewPatternLabServiceClient(c.conn)
 		return client.RunAbstractFactory(ctx, req)
 	})
 }
 
 // PatternLabService/RunBuilder calls the gRPC method.
-func (c *Client) PatternLabServiceRunBuilder(ctx context.Context, req *pb.RunBuilderRequest) (*pb.RunBuilderResponse, error) {
-	return withRetry(ctx, c.opts.RetryAttempts, c.opts.RetryBackoff, func(ctx context.Context) (*pb.RunBuilderResponse, error) {
+func (c *Client) PatternLabServiceRunBuilder(ctx context.Context, req *pb.RunPatternRequest) (*pb.RunPatternResponse, error) {
+	return withRetry(ctx, c.opts.RetryAttempts, c.opts.RetryBackoff, func(ctx context.Context) (*pb.RunPatternResponse, error) {
 		client := pb.NewPatternLabServiceClient(c.conn)
 		return client.RunBuilder(ctx, req)
 	})
 }
 
 // PatternLabService/RunFactoryMethod calls the gRPC method.
-func (c *Client) PatternLabServiceRunFactoryMethod(ctx context.Context, req *pb.RunFactoryMethodRequest) (*pb.RunFactoryMethodResponse, error) {
-	return withRetry(ctx, c.opts.RetryAttempts, c.opts.RetryBackoff, func(ctx context.Context) (*pb.RunFactoryMethodResponse, error) {
+func (c *Client) PatternLabServiceRunFactoryMethod(ctx context.Context, req *pb.RunPatternRequest) (*pb.RunPatternResponse, error) {
+	return withRetry(ctx, c.opts.RetryAttempts, c.opts.RetryBackoff, func(ctx context.Context) (*pb.RunPatternResponse, error) {
 		client := pb.NewPatternLabServiceClient(c.conn)
 		return client.RunFactoryMethod(ctx, req)
 	})
 }
 
 // PatternLabService/RunPrototype calls the gRPC method.
-func (c *Client) PatternLabServiceRunPrototype(ctx context.Context, req *pb.RunPrototypeRequest) (*pb.RunPrototypeResponse, error) {
-	return withRetry(ctx, c.opts.RetryAttempts, c.opts.RetryBackoff, func(ctx context.Context) (*pb.RunPrototypeResponse, error) {
+func (c *Client) PatternLabServiceRunPrototype(ctx context.Context, req *pb.RunPatternRequest) (*pb.RunPatternResponse, error) {
+	return withRetry(ctx, c.opts.RetryAttempts, c.opts.RetryBackoff, func(ctx context.Context) (*pb.RunPatternResponse, error) {
 		client := pb.NewPatternLabServiceClient(c.conn)
 		return client.RunPrototype(ctx, req)
 	})
 }
 
 // PatternLabService/RunSingleton calls the gRPC method.
-func (c *Client) PatternLabServiceRunSingleton(ctx context.Context, req *pb.RunSingletonRequest) (*pb.RunSingletonResponse, error) {
-	return withRetry(ctx, c.opts.RetryAttempts, c.opts.RetryBackoff, func(ctx context.Context) (*pb.RunSingletonResponse, error) {
+func (c *Client) PatternLabServiceRunSingleton(ctx context.Context, req *pb.RunPatternRequest) (*pb.RunPatternResponse, error) {
+	return withRetry(ctx, c.opts.RetryAttempts, c.opts.RetryBackoff, func(ctx context.Context) (*pb.RunPatternResponse, error) {
 		client := pb.NewPatternLabServiceClient(c.conn)
 		return client.RunSingleton(ctx, req)
 	})
 }
 
 // PatternLabService/RunAdapter calls the gRPC method.
-func (c *Client) PatternLabServiceRunAdapter(ctx context.Context, req *pb.RunAdapterRequest) (*pb.RunAdapterResponse, error) {
-	return withRetry(ctx, c.opts.RetryAttempts, c.opts.RetryBackoff, func(ctx context.Context) (*pb.RunAdapterResponse, error) {
+func (c *Client) PatternLabServiceRunAdapter(ctx context.Context, req *pb.RunPatternRequest) (*pb.RunPatternResponse, error) {
+	return withRetry(ctx, c.opts.RetryAttempts, c.opts.RetryBackoff, func(ctx context.Context) (*pb.RunPatternResponse, error) {
 		client := pb.NewPatternLabServiceClient(c.conn)
 		return client.RunAdapter(ctx, req)
 	})
 }
 
 // PatternLabService/RunBridge calls the gRPC method.
-func (c *Client) PatternLabServiceRunBridge(ctx context.Context, req *pb.RunBridgeRequest) (*pb.RunBridgeResponse, error) {
-	return withRetry(ctx, c.opts.RetryAttempts, c.opts.RetryBackoff, func(ctx context.Context) (*pb.RunBridgeResponse, error) {
+func (c *Client) PatternLabServiceRunBridge(ctx context.Context, req *pb.RunPatternRequest) (*pb.RunPatternResponse, error) {
+	return withRetry(ctx, c.opts.RetryAttempts, c.opts.RetryBackoff, func(ctx context.Context) (*pb.RunPatternResponse, error) {
 		client := pb.NewPatternLabServiceClient(c.conn)
 		return client.RunBridge(ctx, req)
 	})
 }
 
 // PatternLabService/RunComposite calls the gRPC method.
-func (c *Client) PatternLabServiceRunComposite(ctx context.Context, req *pb.RunCompositeRequest) (*pb.RunCompositeResponse, error) {
-	return withRetry(ctx, c.opts.RetryAttempts, c.opts.RetryBackoff, func(ctx context.Context) (*pb.RunCompositeResponse, error) {
+func (c *Client) PatternLabServiceRunComposite(ctx context.Context, req *pb.RunPatternRequest) (*pb.RunPatternResponse, error) {
+	return withRetry(ctx, c.opts.RetryAttempts, c.opts.RetryBackoff, func(ctx context.Context) (*pb.RunPatternResponse, error) {
 		client := pb.NewPatternLabServiceClient(c.conn)
 		return client.RunComposite(ctx, req)
 	})
 }
 
 // PatternLabService/RunDecorator calls the gRPC method.
-func (c *Client) PatternLabServiceRunDecorator(ctx context.Context, req *pb.RunDecoratorRequest) (*pb.RunDecoratorResponse, error) {
-	return withRetry(ctx, c.opts.RetryAttempts, c.opts.RetryBackoff, func(ctx context.Context) (*pb.RunDecoratorResponse, error) {
+func (c *Client) PatternLabServiceRunDecorator(ctx context.Context, req *pb.RunPatternRequest) (*pb.RunPatternResponse, error) {
+	return withRetry(ctx, c.opts.RetryAttempts, c.opts.RetryBackoff, func(ctx context.Context) (*pb.RunPatternResponse, error) {
 		client := pb.NewPatternLabServiceClient(c.conn)
 		return client.RunDecorator(ctx, req)
 	})
 }
 
 // PatternLabService/RunFacade calls the gRPC method.
-func (c *Client) PatternLabServiceRunFacade(ctx context.Context, req *pb.RunFacadeRequest) (*pb.RunFacadeResponse, error) {
-	return withRetry(ctx, c.opts.RetryAttempts, c.opts.RetryBackoff, func(ctx context.Context) (*pb.RunFacadeResponse, error) {
+func (c *Client) PatternLabServiceRunFacade(ctx context.Context, req *pb.RunPatternRequest) (*pb.RunPatternResponse, error) {
+	return withRetry(ctx, c.opts.RetryAttempts, c.opts.RetryBackoff, func(ctx context.Context) (*pb.RunPatternResponse, error) {
 		client := pb.NewPatternLabServiceClient(c.conn)
 		return client.RunFacade(ctx, req)
 	})
 }
 
 // PatternLabService/RunFlyweight calls the gRPC method.
-func (c *Client) PatternLabServiceRunFlyweight(ctx context.Context, req *pb.RunFlyweightRequest) (*pb.RunFlyweightResponse, error) {
-	return withRetry(ctx, c.opts.RetryAttempts, c.opts.RetryBackoff, func(ctx context.Context) (*pb.RunFlyweightResponse, error) {
+func (c *Client) PatternLabServiceRunFlyweight(ctx context.Context, req *pb.RunPatternRequest) (*pb.RunPatternResponse, error) {
+	return withRetry(ctx, c.opts.RetryAttempts, c.opts.RetryBackoff, func(ctx context.Context) (*pb.RunPatternResponse, error) {
 		client := pb.NewPatternLabServiceClient(c.conn)
 		return client.RunFlyweight(ctx, req)
 	})
 }
 
 // PatternLabService/RunProxy calls the gRPC method.
-func (c *Client) PatternLabServiceRunProxy(ctx context.Context, req *pb.RunProxyRequest) (*pb.RunProxyResponse, error) {
-	return withRetry(ctx, c.opts.RetryAttempts, c.opts.RetryBackoff, func(ctx context.Context) (*pb.RunProxyResponse, error) {
+func (c *Client) PatternLabServiceRunProxy(ctx context.Context, req *pb.RunPatternRequest) (*pb.RunPatternResponse, error) {
+	return withRetry(ctx, c.opts.RetryAttempts, c.opts.RetryBackoff, func(ctx context.Context) (*pb.RunPatternResponse, error) {
 		client := pb.NewPatternLabServiceClient(c.conn)
 		return client.RunProxy(ctx, req)
 	})
 }
 
 // PatternLabService/RunChainOfResponsibility calls the gRPC method.
-func (c *Client) PatternLabServiceRunChainOfResponsibility(ctx context.Context, req *pb.RunChainOfResponsibilityRequest) (*pb.RunChainOfResponsibilityResponse, error) {
-	return withRetry(ctx, c.opts.RetryAttempts, c.opts.RetryBackoff, func(ctx context.Context) (*pb.RunChainOfResponsibilityResponse, error) {
+func (c *Client) PatternLabServiceRunChainOfResponsibility(ctx context.Context, req *pb.RunPatternRequest) (*pb.RunPatternResponse, error) {
+	return withRetry(ctx, c.opts.RetryAttempts, c.opts.RetryBackoff, func(ctx context.Context) (*pb.RunPatternResponse, error) {
 		client := pb.NewPatternLabServiceClient(c.conn)
 		return client.RunChainOfResponsibility(ctx, req)
 	})
 }
 
 // PatternLabService/RunCommand calls the gRPC method.
-func (c *Client) PatternLabServiceRunCommand(ctx context.Context, req *pb.RunCommandRequest) (*pb.RunCommandResponse, error) {
-	return withRetry(ctx, c.opts.RetryAttempts, c.opts.RetryBackoff, func(ctx context.Context) (*pb.RunCommandResponse, error) {
+func (c *Client) PatternLabServiceRunCommand(ctx context.Context, req *pb.RunPatternRequest) (*pb.RunPatternResponse, error) {
+	return withRetry(ctx, c.opts.RetryAttempts, c.opts.RetryBackoff, func(ctx context.Context) (*pb.RunPatternResponse, error) {
 		client := pb.NewPatternLabServiceClient(c.conn)
 		return client.RunCommand(ctx, req)
 	})
 }
 
 // PatternLabService/RunIterator calls the gRPC method.
-func (c *Client) PatternLabServiceRunIterator(ctx context.Context, req *pb.RunIteratorRequest) (*pb.RunIteratorResponse, error) {
-	return withRetry(ctx, c.opts.RetryAttempts, c.opts.RetryBackoff, func(ctx context.Context) (*pb.RunIteratorResponse, error) {
+func (c *Client) PatternLabServiceRunIterator(ctx context.Context, req *pb.RunPatternRequest) (*pb.RunPatternResponse, error) {
+	return withRetry(ctx, c.opts.RetryAttempts, c.opts.RetryBackoff, func(ctx context.Context) (*pb.RunPatternResponse, error) {
 		client := pb.NewPatternLabServiceClient(c.conn)
 		return client.RunIterator(ctx, req)
 	})
 }
 
 // PatternLabService/RunMediator calls the gRPC method.
-func (c *Client) PatternLabServiceRunMediator(ctx context.Context, req *pb.RunMediatorRequest) (*pb.RunMediatorResponse, error) {
-	return withRetry(ctx, c.opts.RetryAttempts, c.opts.RetryBackoff, func(ctx context.Context) (*pb.RunMediatorResponse, error) {
+func (c *Client) PatternLabServiceRunMediator(ctx context.Context, req *pb.RunPatternRequest) (*pb.RunPatternResponse, error) {
+	return withRetry(ctx, c.opts.RetryAttempts, c.opts.RetryBackoff, func(ctx context.Context) (*pb.RunPatternResponse, error) {
 		client := pb.NewPatternLabServiceClient(c.conn)
 		return client.RunMediator(ctx, req)
 	})
 }
 
 // PatternLabService/RunMemento calls the gRPC method.
-func (c *Client) PatternLabServiceRunMemento(ctx context.Context, req *pb.RunMementoRequest) (*pb.RunMementoResponse, error) {
-	return withRetry(ctx, c.opts.RetryAttempts, c.opts.RetryBackoff, func(ctx context.Context) (*pb.RunMementoResponse, error) {
+func (c *Client) PatternLabServiceRunMemento(ctx context.Context, req *pb.RunPatternRequest) (*pb.RunPatternResponse, error) {
+	return withRetry(ctx, c.opts.RetryAttempts, c.opts.RetryBackoff, func(ctx context.Context) (*pb.RunPatternResponse, error) {
 		client := pb.NewPatternLabServiceClient(c.conn)
 		return client.RunMemento(ctx, req)
 	})
 }
 
 // PatternLabService/RunObserver calls the gRPC method.
-func (c *Client) PatternLabServiceRunObserver(ctx context.Context, req *pb.RunObserverRequest) (*pb.RunObserverResponse, error) {
-	return withRetry(ctx, c.opts.RetryAttempts, c.opts.RetryBackoff, func(ctx context.Context) (*pb.RunObserverResponse, error) {
+func (c *Client) PatternLabServiceRunObserver(ctx context.Context, req *pb.RunPatternRequest) (*pb.RunPatternResponse, error) {
+	return withRetry(ctx, c.opts.RetryAttempts, c.opts.RetryBackoff, func(ctx context.Context) (*pb.RunPatternResponse, error) {
 		client := pb.NewPatternLabServiceClient(c.conn)
 		return client.RunObserver(ctx, req)
 	})
 }
 
 // PatternLabService/RunState calls the gRPC method.
-func (c *Client) PatternLabServiceRunState(ctx context.Context, req *pb.RunStateRequest) (*pb.RunStateResponse, error) {
-	return withRetry(ctx, c.opts.RetryAttempts, c.opts.RetryBackoff, func(ctx context.Context) (*pb.RunStateResponse, error) {
+func (c *Client) PatternLabServiceRunState(ctx context.Context, req *pb.RunPatternRequest) (*pb.RunPatternResponse, error) {
+	return withRetry(ctx, c.opts.RetryAttempts, c.opts.RetryBackoff, func(ctx context.Context) (*pb.RunPatternResponse, error) {
 		client := pb.NewPatternLabServiceClient(c.conn)
 		return client.RunState(ctx, req)
 	})
 }
 
 // PatternLabService/RunStrategy calls the gRPC method.
-func (c *Client) PatternLabServiceRunStrategy(ctx context.Context, req *pb.RunStrategyRequest) (*pb.RunStrategyResponse, error) {
-	return withRetry(ctx, c.opts.RetryAttempts, c.opts.RetryBackoff, func(ctx context.Context) (*pb.RunStrategyResponse, error) {
+func (c *Client) PatternLabServiceRunStrategy(ctx context.Context, req *pb.RunPatternRequest) (*pb.RunPatternResponse, error) {
+	return withRetry(ctx, c.opts.RetryAttempts, c.opts.RetryBackoff, func(ctx context.Context) (*pb.RunPatternResponse, error) {
 		client := pb.NewPatternLabServiceClient(c.conn)
 		return client.RunStrategy(ctx, req)
 	})
 }
 
 // PatternLabService/RunTemplateMethod calls the gRPC method.
-func (c *Client) PatternLabServiceRunTemplateMethod(ctx context.Context, req *pb.RunTemplateMethodRequest) (*pb.RunTemplateMethodResponse, error) {
-	return withRetry(ctx, c.opts.RetryAttempts, c.opts.RetryBackoff, func(ctx context.Context) (*pb.RunTemplateMethodResponse, error) {
+func (c *Client) PatternLabServiceRunTemplateMethod(ctx context.Context, req *pb.RunPatternRequest) (*pb.RunPatternResponse, error) {
+	return withRetry(ctx, c.opts.RetryAttempts, c.opts.RetryBackoff, func(ctx context.Context) (*pb.RunPatternResponse, error) {
 		client := pb.NewPatternLabServiceClient(c.conn)
 		return client.RunTemplateMethod(ctx, req)
 	})
 }
 
 // PatternLabService/RunVisitor calls the gRPC method.
-func (c *Client) PatternLabServiceRunVisitor(ctx context.Context, req *pb.RunVisitorRequest) (*pb.RunVisitorResponse, error) {
-	return withRetry(ctx, c.opts.RetryAttempts, c.opts.RetryBackoff, func(ctx context.Context) (*pb.RunVisitorResponse, error) {
+func (c *Client) PatternLabServiceRunVisitor(ctx context.Context, req *pb.RunPatternRequest) (*pb.RunPatternResponse, error) {
+	return withRetry(ctx, c.opts.RetryAttempts, c.opts.RetryBackoff, func(ctx context.Context) (*pb.RunPatternResponse, error) {
 		client := pb.NewPatternLabServiceClient(c.conn)
 		return client.RunVisitor(ctx, req)
 	})

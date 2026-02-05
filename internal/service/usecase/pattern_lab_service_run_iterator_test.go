@@ -24,7 +24,7 @@ func TestPatternLabServiceUsecase_RunIterator(t *testing.T) {
 		t.Run(tt.name, func(t *testing.T) {
 			store := mocks.NewStore(t)
 			usecase := NewPatternLabServiceUsecase(store)
-			req := &pb.RunIteratorRequest{}
+			req := &pb.RunPatternRequest{}
 
 			store.On("SaveCall", mock.Anything, "PatternLabService", "RunIterator", req, mock.Anything).
 				Return(tt.saveErr).

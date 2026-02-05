@@ -90,7 +90,7 @@ func (h *Handler) Register(app *fiber.App) {
 		if baggage := c.Get("baggage"); baggage != "" {
 			ctx = metadata.AppendToOutgoingContext(ctx, "baggage", baggage)
 		}
-		req := &pb.RunAbstractFactoryRequest{}
+		req := &pb.RunPatternRequest{}
 		if body := c.Body(); len(body) > 0 {
 			if err := protojson.Unmarshal(body, req); err != nil {
 				return c.Status(fiber.StatusBadRequest).JSON(errorResponse(c, "invalid_argument", "invalid json body", nil))
@@ -132,7 +132,7 @@ func (h *Handler) Register(app *fiber.App) {
 		if baggage := c.Get("baggage"); baggage != "" {
 			ctx = metadata.AppendToOutgoingContext(ctx, "baggage", baggage)
 		}
-		req := &pb.RunBuilderRequest{}
+		req := &pb.RunPatternRequest{}
 		if body := c.Body(); len(body) > 0 {
 			if err := protojson.Unmarshal(body, req); err != nil {
 				return c.Status(fiber.StatusBadRequest).JSON(errorResponse(c, "invalid_argument", "invalid json body", nil))
@@ -174,7 +174,7 @@ func (h *Handler) Register(app *fiber.App) {
 		if baggage := c.Get("baggage"); baggage != "" {
 			ctx = metadata.AppendToOutgoingContext(ctx, "baggage", baggage)
 		}
-		req := &pb.RunFactoryMethodRequest{}
+		req := &pb.RunPatternRequest{}
 		if body := c.Body(); len(body) > 0 {
 			if err := protojson.Unmarshal(body, req); err != nil {
 				return c.Status(fiber.StatusBadRequest).JSON(errorResponse(c, "invalid_argument", "invalid json body", nil))
@@ -216,7 +216,7 @@ func (h *Handler) Register(app *fiber.App) {
 		if baggage := c.Get("baggage"); baggage != "" {
 			ctx = metadata.AppendToOutgoingContext(ctx, "baggage", baggage)
 		}
-		req := &pb.RunPrototypeRequest{}
+		req := &pb.RunPatternRequest{}
 		if body := c.Body(); len(body) > 0 {
 			if err := protojson.Unmarshal(body, req); err != nil {
 				return c.Status(fiber.StatusBadRequest).JSON(errorResponse(c, "invalid_argument", "invalid json body", nil))
@@ -258,7 +258,7 @@ func (h *Handler) Register(app *fiber.App) {
 		if baggage := c.Get("baggage"); baggage != "" {
 			ctx = metadata.AppendToOutgoingContext(ctx, "baggage", baggage)
 		}
-		req := &pb.RunSingletonRequest{}
+		req := &pb.RunPatternRequest{}
 		if body := c.Body(); len(body) > 0 {
 			if err := protojson.Unmarshal(body, req); err != nil {
 				return c.Status(fiber.StatusBadRequest).JSON(errorResponse(c, "invalid_argument", "invalid json body", nil))
@@ -300,7 +300,7 @@ func (h *Handler) Register(app *fiber.App) {
 		if baggage := c.Get("baggage"); baggage != "" {
 			ctx = metadata.AppendToOutgoingContext(ctx, "baggage", baggage)
 		}
-		req := &pb.RunAdapterRequest{}
+		req := &pb.RunPatternRequest{}
 		if body := c.Body(); len(body) > 0 {
 			if err := protojson.Unmarshal(body, req); err != nil {
 				return c.Status(fiber.StatusBadRequest).JSON(errorResponse(c, "invalid_argument", "invalid json body", nil))
@@ -342,7 +342,7 @@ func (h *Handler) Register(app *fiber.App) {
 		if baggage := c.Get("baggage"); baggage != "" {
 			ctx = metadata.AppendToOutgoingContext(ctx, "baggage", baggage)
 		}
-		req := &pb.RunBridgeRequest{}
+		req := &pb.RunPatternRequest{}
 		if body := c.Body(); len(body) > 0 {
 			if err := protojson.Unmarshal(body, req); err != nil {
 				return c.Status(fiber.StatusBadRequest).JSON(errorResponse(c, "invalid_argument", "invalid json body", nil))
@@ -384,7 +384,7 @@ func (h *Handler) Register(app *fiber.App) {
 		if baggage := c.Get("baggage"); baggage != "" {
 			ctx = metadata.AppendToOutgoingContext(ctx, "baggage", baggage)
 		}
-		req := &pb.RunCompositeRequest{}
+		req := &pb.RunPatternRequest{}
 		if body := c.Body(); len(body) > 0 {
 			if err := protojson.Unmarshal(body, req); err != nil {
 				return c.Status(fiber.StatusBadRequest).JSON(errorResponse(c, "invalid_argument", "invalid json body", nil))
@@ -426,7 +426,7 @@ func (h *Handler) Register(app *fiber.App) {
 		if baggage := c.Get("baggage"); baggage != "" {
 			ctx = metadata.AppendToOutgoingContext(ctx, "baggage", baggage)
 		}
-		req := &pb.RunDecoratorRequest{}
+		req := &pb.RunPatternRequest{}
 		if body := c.Body(); len(body) > 0 {
 			if err := protojson.Unmarshal(body, req); err != nil {
 				return c.Status(fiber.StatusBadRequest).JSON(errorResponse(c, "invalid_argument", "invalid json body", nil))
@@ -468,7 +468,7 @@ func (h *Handler) Register(app *fiber.App) {
 		if baggage := c.Get("baggage"); baggage != "" {
 			ctx = metadata.AppendToOutgoingContext(ctx, "baggage", baggage)
 		}
-		req := &pb.RunFacadeRequest{}
+		req := &pb.RunPatternRequest{}
 		if body := c.Body(); len(body) > 0 {
 			if err := protojson.Unmarshal(body, req); err != nil {
 				return c.Status(fiber.StatusBadRequest).JSON(errorResponse(c, "invalid_argument", "invalid json body", nil))
@@ -510,7 +510,7 @@ func (h *Handler) Register(app *fiber.App) {
 		if baggage := c.Get("baggage"); baggage != "" {
 			ctx = metadata.AppendToOutgoingContext(ctx, "baggage", baggage)
 		}
-		req := &pb.RunFlyweightRequest{}
+		req := &pb.RunPatternRequest{}
 		if body := c.Body(); len(body) > 0 {
 			if err := protojson.Unmarshal(body, req); err != nil {
 				return c.Status(fiber.StatusBadRequest).JSON(errorResponse(c, "invalid_argument", "invalid json body", nil))
@@ -552,7 +552,7 @@ func (h *Handler) Register(app *fiber.App) {
 		if baggage := c.Get("baggage"); baggage != "" {
 			ctx = metadata.AppendToOutgoingContext(ctx, "baggage", baggage)
 		}
-		req := &pb.RunProxyRequest{}
+		req := &pb.RunPatternRequest{}
 		if body := c.Body(); len(body) > 0 {
 			if err := protojson.Unmarshal(body, req); err != nil {
 				return c.Status(fiber.StatusBadRequest).JSON(errorResponse(c, "invalid_argument", "invalid json body", nil))
@@ -594,7 +594,7 @@ func (h *Handler) Register(app *fiber.App) {
 		if baggage := c.Get("baggage"); baggage != "" {
 			ctx = metadata.AppendToOutgoingContext(ctx, "baggage", baggage)
 		}
-		req := &pb.RunChainOfResponsibilityRequest{}
+		req := &pb.RunPatternRequest{}
 		if body := c.Body(); len(body) > 0 {
 			if err := protojson.Unmarshal(body, req); err != nil {
 				return c.Status(fiber.StatusBadRequest).JSON(errorResponse(c, "invalid_argument", "invalid json body", nil))
@@ -636,7 +636,7 @@ func (h *Handler) Register(app *fiber.App) {
 		if baggage := c.Get("baggage"); baggage != "" {
 			ctx = metadata.AppendToOutgoingContext(ctx, "baggage", baggage)
 		}
-		req := &pb.RunCommandRequest{}
+		req := &pb.RunPatternRequest{}
 		if body := c.Body(); len(body) > 0 {
 			if err := protojson.Unmarshal(body, req); err != nil {
 				return c.Status(fiber.StatusBadRequest).JSON(errorResponse(c, "invalid_argument", "invalid json body", nil))
@@ -678,7 +678,7 @@ func (h *Handler) Register(app *fiber.App) {
 		if baggage := c.Get("baggage"); baggage != "" {
 			ctx = metadata.AppendToOutgoingContext(ctx, "baggage", baggage)
 		}
-		req := &pb.RunIteratorRequest{}
+		req := &pb.RunPatternRequest{}
 		if body := c.Body(); len(body) > 0 {
 			if err := protojson.Unmarshal(body, req); err != nil {
 				return c.Status(fiber.StatusBadRequest).JSON(errorResponse(c, "invalid_argument", "invalid json body", nil))
@@ -720,7 +720,7 @@ func (h *Handler) Register(app *fiber.App) {
 		if baggage := c.Get("baggage"); baggage != "" {
 			ctx = metadata.AppendToOutgoingContext(ctx, "baggage", baggage)
 		}
-		req := &pb.RunMediatorRequest{}
+		req := &pb.RunPatternRequest{}
 		if body := c.Body(); len(body) > 0 {
 			if err := protojson.Unmarshal(body, req); err != nil {
 				return c.Status(fiber.StatusBadRequest).JSON(errorResponse(c, "invalid_argument", "invalid json body", nil))
@@ -762,7 +762,7 @@ func (h *Handler) Register(app *fiber.App) {
 		if baggage := c.Get("baggage"); baggage != "" {
 			ctx = metadata.AppendToOutgoingContext(ctx, "baggage", baggage)
 		}
-		req := &pb.RunMementoRequest{}
+		req := &pb.RunPatternRequest{}
 		if body := c.Body(); len(body) > 0 {
 			if err := protojson.Unmarshal(body, req); err != nil {
 				return c.Status(fiber.StatusBadRequest).JSON(errorResponse(c, "invalid_argument", "invalid json body", nil))
@@ -804,7 +804,7 @@ func (h *Handler) Register(app *fiber.App) {
 		if baggage := c.Get("baggage"); baggage != "" {
 			ctx = metadata.AppendToOutgoingContext(ctx, "baggage", baggage)
 		}
-		req := &pb.RunObserverRequest{}
+		req := &pb.RunPatternRequest{}
 		if body := c.Body(); len(body) > 0 {
 			if err := protojson.Unmarshal(body, req); err != nil {
 				return c.Status(fiber.StatusBadRequest).JSON(errorResponse(c, "invalid_argument", "invalid json body", nil))
@@ -846,7 +846,7 @@ func (h *Handler) Register(app *fiber.App) {
 		if baggage := c.Get("baggage"); baggage != "" {
 			ctx = metadata.AppendToOutgoingContext(ctx, "baggage", baggage)
 		}
-		req := &pb.RunStateRequest{}
+		req := &pb.RunPatternRequest{}
 		if body := c.Body(); len(body) > 0 {
 			if err := protojson.Unmarshal(body, req); err != nil {
 				return c.Status(fiber.StatusBadRequest).JSON(errorResponse(c, "invalid_argument", "invalid json body", nil))
@@ -888,7 +888,7 @@ func (h *Handler) Register(app *fiber.App) {
 		if baggage := c.Get("baggage"); baggage != "" {
 			ctx = metadata.AppendToOutgoingContext(ctx, "baggage", baggage)
 		}
-		req := &pb.RunStrategyRequest{}
+		req := &pb.RunPatternRequest{}
 		if body := c.Body(); len(body) > 0 {
 			if err := protojson.Unmarshal(body, req); err != nil {
 				return c.Status(fiber.StatusBadRequest).JSON(errorResponse(c, "invalid_argument", "invalid json body", nil))
@@ -930,7 +930,7 @@ func (h *Handler) Register(app *fiber.App) {
 		if baggage := c.Get("baggage"); baggage != "" {
 			ctx = metadata.AppendToOutgoingContext(ctx, "baggage", baggage)
 		}
-		req := &pb.RunTemplateMethodRequest{}
+		req := &pb.RunPatternRequest{}
 		if body := c.Body(); len(body) > 0 {
 			if err := protojson.Unmarshal(body, req); err != nil {
 				return c.Status(fiber.StatusBadRequest).JSON(errorResponse(c, "invalid_argument", "invalid json body", nil))
@@ -972,7 +972,7 @@ func (h *Handler) Register(app *fiber.App) {
 		if baggage := c.Get("baggage"); baggage != "" {
 			ctx = metadata.AppendToOutgoingContext(ctx, "baggage", baggage)
 		}
-		req := &pb.RunVisitorRequest{}
+		req := &pb.RunPatternRequest{}
 		if body := c.Body(); len(body) > 0 {
 			if err := protojson.Unmarshal(body, req); err != nil {
 				return c.Status(fiber.StatusBadRequest).JSON(errorResponse(c, "invalid_argument", "invalid json body", nil))

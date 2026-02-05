@@ -24,7 +24,7 @@ func TestPatternLabServiceUsecase_RunVisitor(t *testing.T) {
 		t.Run(tt.name, func(t *testing.T) {
 			store := mocks.NewStore(t)
 			usecase := NewPatternLabServiceUsecase(store)
-			req := &pb.RunVisitorRequest{}
+			req := &pb.RunPatternRequest{}
 
 			store.On("SaveCall", mock.Anything, "PatternLabService", "RunVisitor", req, mock.Anything).
 				Return(tt.saveErr).

@@ -33,6 +33,23 @@ func (m *memAudit) Ping(context.Context) error                               { r
 func (m *memAudit) Close() error                                             { return nil }
 func (m *memAudit) Name() string                                             { return "audit" }
 
+func sampleReq() *pb.RunPatternRequest {
+	return &pb.RunPatternRequest{
+		Context: &pb.AccountingContext{TenantId: "t1", ActorId: "u1", Currency: "IDR"},
+		Draft: &pb.JournalDraft{
+			DocRef: "DOC-UT",
+			Period: "2026-02",
+			Lines: []*pb.JournalLine{
+				{AccountCode: "1000", Debit: 1000},
+				{AccountCode: "2000", Credit: 1000},
+			},
+		},
+		Posting:      &pb.PostingRequest{DocRef: "DOC-UT", DraftId: "DRAFT-000001"},
+		TrialBalance: &pb.TrialBalanceRequest{Period: "2026-02"},
+		LedgerQuery:  &pb.LedgerQueryRequest{AccountCode: "1000", Period: "2026-02"},
+	}
+}
+
 func TestUsecase_RunAllMethods(t *testing.T) {
 	store := &memStore{}
 	audit := &memAudit{}
@@ -40,91 +57,91 @@ func TestUsecase_RunAllMethods(t *testing.T) {
 
 	runners := []func(context.Context) error{
 		func(ctx context.Context) error {
-			_, err := uc.RunAbstractFactory(ctx, &pb.RunAbstractFactoryRequest{Input: "x"})
+			_, err := uc.RunAbstractFactory(ctx, sampleReq())
 			return err
 		},
 		func(ctx context.Context) error {
-			_, err := uc.RunBuilder(ctx, &pb.RunBuilderRequest{Input: "x"})
+			_, err := uc.RunBuilder(ctx, sampleReq())
 			return err
 		},
 		func(ctx context.Context) error {
-			_, err := uc.RunFactoryMethod(ctx, &pb.RunFactoryMethodRequest{Input: "x"})
+			_, err := uc.RunFactoryMethod(ctx, sampleReq())
 			return err
 		},
 		func(ctx context.Context) error {
-			_, err := uc.RunPrototype(ctx, &pb.RunPrototypeRequest{Input: "x"})
+			_, err := uc.RunPrototype(ctx, sampleReq())
 			return err
 		},
 		func(ctx context.Context) error {
-			_, err := uc.RunSingleton(ctx, &pb.RunSingletonRequest{Input: "x"})
+			_, err := uc.RunSingleton(ctx, sampleReq())
 			return err
 		},
 		func(ctx context.Context) error {
-			_, err := uc.RunAdapter(ctx, &pb.RunAdapterRequest{Input: "x"})
+			_, err := uc.RunAdapter(ctx, sampleReq())
 			return err
 		},
 		func(ctx context.Context) error {
-			_, err := uc.RunBridge(ctx, &pb.RunBridgeRequest{Input: "x"})
+			_, err := uc.RunBridge(ctx, sampleReq())
 			return err
 		},
 		func(ctx context.Context) error {
-			_, err := uc.RunComposite(ctx, &pb.RunCompositeRequest{Input: "x"})
+			_, err := uc.RunComposite(ctx, sampleReq())
 			return err
 		},
 		func(ctx context.Context) error {
-			_, err := uc.RunDecorator(ctx, &pb.RunDecoratorRequest{Input: "x"})
+			_, err := uc.RunDecorator(ctx, sampleReq())
 			return err
 		},
 		func(ctx context.Context) error {
-			_, err := uc.RunFacade(ctx, &pb.RunFacadeRequest{Input: "x"})
+			_, err := uc.RunFacade(ctx, sampleReq())
 			return err
 		},
 		func(ctx context.Context) error {
-			_, err := uc.RunFlyweight(ctx, &pb.RunFlyweightRequest{Input: "x"})
+			_, err := uc.RunFlyweight(ctx, sampleReq())
 			return err
 		},
 		func(ctx context.Context) error {
-			_, err := uc.RunProxy(ctx, &pb.RunProxyRequest{Input: "x"})
+			_, err := uc.RunProxy(ctx, sampleReq())
 			return err
 		},
 		func(ctx context.Context) error {
-			_, err := uc.RunChainOfResponsibility(ctx, &pb.RunChainOfResponsibilityRequest{Input: "x"})
+			_, err := uc.RunChainOfResponsibility(ctx, sampleReq())
 			return err
 		},
 		func(ctx context.Context) error {
-			_, err := uc.RunCommand(ctx, &pb.RunCommandRequest{Input: "x"})
+			_, err := uc.RunCommand(ctx, sampleReq())
 			return err
 		},
 		func(ctx context.Context) error {
-			_, err := uc.RunIterator(ctx, &pb.RunIteratorRequest{Input: "x"})
+			_, err := uc.RunIterator(ctx, sampleReq())
 			return err
 		},
 		func(ctx context.Context) error {
-			_, err := uc.RunMediator(ctx, &pb.RunMediatorRequest{Input: "x"})
+			_, err := uc.RunMediator(ctx, sampleReq())
 			return err
 		},
 		func(ctx context.Context) error {
-			_, err := uc.RunMemento(ctx, &pb.RunMementoRequest{Input: "x"})
+			_, err := uc.RunMemento(ctx, sampleReq())
 			return err
 		},
 		func(ctx context.Context) error {
-			_, err := uc.RunObserver(ctx, &pb.RunObserverRequest{Input: "x"})
+			_, err := uc.RunObserver(ctx, sampleReq())
 			return err
 		},
 		func(ctx context.Context) error {
-			_, err := uc.RunState(ctx, &pb.RunStateRequest{Input: "x"})
+			_, err := uc.RunState(ctx, sampleReq())
 			return err
 		},
 		func(ctx context.Context) error {
-			_, err := uc.RunStrategy(ctx, &pb.RunStrategyRequest{Input: "x"})
+			_, err := uc.RunStrategy(ctx, sampleReq())
 			return err
 		},
 		func(ctx context.Context) error {
-			_, err := uc.RunTemplateMethod(ctx, &pb.RunTemplateMethodRequest{Input: "x"})
+			_, err := uc.RunTemplateMethod(ctx, sampleReq())
 			return err
 		},
 		func(ctx context.Context) error {
-			_, err := uc.RunVisitor(ctx, &pb.RunVisitorRequest{Input: "x"})
+			_, err := uc.RunVisitor(ctx, sampleReq())
 			return err
 		},
 	}
@@ -146,7 +163,7 @@ func TestUsecase_RunAllMethods(t *testing.T) {
 func TestUsecase_StoreError(t *testing.T) {
 	store := &memStore{err: errors.New("boom")}
 	uc := NewPatternLabServiceUsecaseWithDeps(Deps{Store: store, CacheTTL: time.Second})
-	_, err := uc.RunAbstractFactory(context.Background(), &pb.RunAbstractFactoryRequest{Input: "x"})
+	_, err := uc.RunAbstractFactory(context.Background(), sampleReq())
 	if err == nil {
 		t.Fatal("expected error")
 	}

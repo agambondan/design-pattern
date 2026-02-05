@@ -7,7 +7,7 @@ import (
 	pb "github.com/agambondan/design-pattern/pkg"
 )
 
-func (s *PatternLabServiceHandler) RunComposite(ctx context.Context, req *pb.RunCompositeRequest) (*pb.RunCompositeResponse, error) {
+func (s *PatternLabServiceHandler) RunComposite(ctx context.Context, req *pb.RunPatternRequest) (*pb.RunPatternResponse, error) {
 	if err := req.Validate(); err != nil {
 		return nil, apperrors.ToStatus(err)
 	}

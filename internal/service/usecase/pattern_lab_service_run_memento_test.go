@@ -24,7 +24,7 @@ func TestPatternLabServiceUsecase_RunMemento(t *testing.T) {
 		t.Run(tt.name, func(t *testing.T) {
 			store := mocks.NewStore(t)
 			usecase := NewPatternLabServiceUsecase(store)
-			req := &pb.RunMementoRequest{}
+			req := &pb.RunPatternRequest{}
 
 			store.On("SaveCall", mock.Anything, "PatternLabService", "RunMemento", req, mock.Anything).
 				Return(tt.saveErr).

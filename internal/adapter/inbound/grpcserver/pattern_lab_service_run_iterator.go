@@ -7,7 +7,7 @@ import (
 	pb "github.com/agambondan/design-pattern/pkg"
 )
 
-func (s *PatternLabServiceHandler) RunIterator(ctx context.Context, req *pb.RunIteratorRequest) (*pb.RunIteratorResponse, error) {
+func (s *PatternLabServiceHandler) RunIterator(ctx context.Context, req *pb.RunPatternRequest) (*pb.RunPatternResponse, error) {
 	if err := req.Validate(); err != nil {
 		return nil, apperrors.ToStatus(err)
 	}

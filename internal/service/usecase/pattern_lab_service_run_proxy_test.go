@@ -24,7 +24,7 @@ func TestPatternLabServiceUsecase_RunProxy(t *testing.T) {
 		t.Run(tt.name, func(t *testing.T) {
 			store := mocks.NewStore(t)
 			usecase := NewPatternLabServiceUsecase(store)
-			req := &pb.RunProxyRequest{}
+			req := &pb.RunPatternRequest{}
 
 			store.On("SaveCall", mock.Anything, "PatternLabService", "RunProxy", req, mock.Anything).
 				Return(tt.saveErr).

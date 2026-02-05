@@ -3,13 +3,13 @@ package creational
 import "fmt"
 
 var builders = map[string]func(string) string{
-	"AbstractFactory": func(input string) string { return fmt.Sprintf("abstract factory builds coherent family for %s", input) },
-	"Builder":         func(input string) string { return fmt.Sprintf("builder assembles step-by-step artifact for %s", input) },
-	"FactoryMethod": func(input string) string {
-		return fmt.Sprintf("factory method instantiates concrete product for %s", input)
+	"AbstractFactory": func(input string) string {
+		return fmt.Sprintf("select adapter family (native/gorm, cache) for tenant %s", input)
 	},
-	"Prototype": func(input string) string { return fmt.Sprintf("prototype clones seed object for %s", input) },
-	"Singleton": func(input string) string { return fmt.Sprintf("singleton shares global instance for %s", input) },
+	"Builder":       func(input string) string { return fmt.Sprintf("compose journal draft from command payload %s", input) },
+	"FactoryMethod": func(input string) string { return fmt.Sprintf("instantiate validator/posting strategy for %s", input) },
+	"Prototype":     func(input string) string { return fmt.Sprintf("clone recurring journal template %s", input) },
+	"Singleton":     func(input string) string { return fmt.Sprintf("reuse account metadata registry for %s", input) },
 }
 
 func Run(name, input string) (string, bool) {

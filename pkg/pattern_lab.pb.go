@@ -21,34 +21,30 @@ const (
 	_ = protoimpl.EnforceVersion(protoimpl.MaxVersion - 20)
 )
 
-type PatternResponse struct {
+type AccountingContext struct {
 	state         protoimpl.MessageState `protogen:"open.v1"`
-	PatternName   string                 `protobuf:"bytes,1,opt,name=pattern_name,json=patternName,proto3" json:"pattern_name,omitempty"`
-	Category      string                 `protobuf:"bytes,2,opt,name=category,proto3" json:"category,omitempty"`
-	Input         string                 `protobuf:"bytes,3,opt,name=input,proto3" json:"input,omitempty"`
-	Result        string                 `protobuf:"bytes,4,opt,name=result,proto3" json:"result,omitempty"`
-	TraceId       string                 `protobuf:"bytes,5,opt,name=trace_id,json=traceId,proto3" json:"trace_id,omitempty"`
-	StorageUsed   string                 `protobuf:"bytes,6,opt,name=storage_used,json=storageUsed,proto3" json:"storage_used,omitempty"`
-	CacheUsed     string                 `protobuf:"bytes,7,opt,name=cache_used,json=cacheUsed,proto3" json:"cache_used,omitempty"`
-	Timestamp     string                 `protobuf:"bytes,8,opt,name=timestamp,proto3" json:"timestamp,omitempty"`
+	TenantId      string                 `protobuf:"bytes,1,opt,name=tenant_id,json=tenantId,proto3" json:"tenant_id,omitempty"`
+	ActorId       string                 `protobuf:"bytes,2,opt,name=actor_id,json=actorId,proto3" json:"actor_id,omitempty"`
+	Currency      string                 `protobuf:"bytes,3,opt,name=currency,proto3" json:"currency,omitempty"`
+	CorrelationId string                 `protobuf:"bytes,4,opt,name=correlation_id,json=correlationId,proto3" json:"correlation_id,omitempty"`
 	unknownFields protoimpl.UnknownFields
 	sizeCache     protoimpl.SizeCache
 }
 
-func (x *PatternResponse) Reset() {
-	*x = PatternResponse{}
+func (x *AccountingContext) Reset() {
+	*x = AccountingContext{}
 	mi := &file_pattern_lab_proto_msgTypes[0]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
 
-func (x *PatternResponse) String() string {
+func (x *AccountingContext) String() string {
 	return protoimpl.X.MessageStringOf(x)
 }
 
-func (*PatternResponse) ProtoMessage() {}
+func (*AccountingContext) ProtoMessage() {}
 
-func (x *PatternResponse) ProtoReflect() protoreflect.Message {
+func (x *AccountingContext) ProtoReflect() protoreflect.Message {
 	mi := &file_pattern_lab_proto_msgTypes[0]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
@@ -60,352 +56,486 @@ func (x *PatternResponse) ProtoReflect() protoreflect.Message {
 	return mi.MessageOf(x)
 }
 
-// Deprecated: Use PatternResponse.ProtoReflect.Descriptor instead.
-func (*PatternResponse) Descriptor() ([]byte, []int) {
+// Deprecated: Use AccountingContext.ProtoReflect.Descriptor instead.
+func (*AccountingContext) Descriptor() ([]byte, []int) {
 	return file_pattern_lab_proto_rawDescGZIP(), []int{0}
 }
 
-func (x *PatternResponse) GetPatternName() string {
+func (x *AccountingContext) GetTenantId() string {
 	if x != nil {
-		return x.PatternName
+		return x.TenantId
 	}
 	return ""
 }
 
-func (x *PatternResponse) GetCategory() string {
+func (x *AccountingContext) GetActorId() string {
 	if x != nil {
-		return x.Category
+		return x.ActorId
 	}
 	return ""
 }
 
-func (x *PatternResponse) GetInput() string {
+func (x *AccountingContext) GetCurrency() string {
 	if x != nil {
-		return x.Input
+		return x.Currency
 	}
 	return ""
 }
 
-func (x *PatternResponse) GetResult() string {
+func (x *AccountingContext) GetCorrelationId() string {
 	if x != nil {
-		return x.Result
+		return x.CorrelationId
 	}
 	return ""
 }
 
-func (x *PatternResponse) GetTraceId() string {
+type JournalLine struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	AccountCode   string                 `protobuf:"bytes,1,opt,name=account_code,json=accountCode,proto3" json:"account_code,omitempty"`
+	Debit         float64                `protobuf:"fixed64,2,opt,name=debit,proto3" json:"debit,omitempty"`
+	Credit        float64                `protobuf:"fixed64,3,opt,name=credit,proto3" json:"credit,omitempty"`
+	Memo          string                 `protobuf:"bytes,4,opt,name=memo,proto3" json:"memo,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *JournalLine) Reset() {
+	*x = JournalLine{}
+	mi := &file_pattern_lab_proto_msgTypes[1]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *JournalLine) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*JournalLine) ProtoMessage() {}
+
+func (x *JournalLine) ProtoReflect() protoreflect.Message {
+	mi := &file_pattern_lab_proto_msgTypes[1]
 	if x != nil {
-		return x.TraceId
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use JournalLine.ProtoReflect.Descriptor instead.
+func (*JournalLine) Descriptor() ([]byte, []int) {
+	return file_pattern_lab_proto_rawDescGZIP(), []int{1}
+}
+
+func (x *JournalLine) GetAccountCode() string {
+	if x != nil {
+		return x.AccountCode
 	}
 	return ""
 }
 
-func (x *PatternResponse) GetStorageUsed() string {
+func (x *JournalLine) GetDebit() float64 {
+	if x != nil {
+		return x.Debit
+	}
+	return 0
+}
+
+func (x *JournalLine) GetCredit() float64 {
+	if x != nil {
+		return x.Credit
+	}
+	return 0
+}
+
+func (x *JournalLine) GetMemo() string {
+	if x != nil {
+		return x.Memo
+	}
+	return ""
+}
+
+type JournalDraft struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	DraftId       string                 `protobuf:"bytes,1,opt,name=draft_id,json=draftId,proto3" json:"draft_id,omitempty"`
+	DocRef        string                 `protobuf:"bytes,2,opt,name=doc_ref,json=docRef,proto3" json:"doc_ref,omitempty"`
+	JournalType   string                 `protobuf:"bytes,3,opt,name=journal_type,json=journalType,proto3" json:"journal_type,omitempty"`
+	Period        string                 `protobuf:"bytes,4,opt,name=period,proto3" json:"period,omitempty"`
+	Lines         []*JournalLine         `protobuf:"bytes,5,rep,name=lines,proto3" json:"lines,omitempty"`
+	Status        string                 `protobuf:"bytes,6,opt,name=status,proto3" json:"status,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *JournalDraft) Reset() {
+	*x = JournalDraft{}
+	mi := &file_pattern_lab_proto_msgTypes[2]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *JournalDraft) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*JournalDraft) ProtoMessage() {}
+
+func (x *JournalDraft) ProtoReflect() protoreflect.Message {
+	mi := &file_pattern_lab_proto_msgTypes[2]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use JournalDraft.ProtoReflect.Descriptor instead.
+func (*JournalDraft) Descriptor() ([]byte, []int) {
+	return file_pattern_lab_proto_rawDescGZIP(), []int{2}
+}
+
+func (x *JournalDraft) GetDraftId() string {
+	if x != nil {
+		return x.DraftId
+	}
+	return ""
+}
+
+func (x *JournalDraft) GetDocRef() string {
+	if x != nil {
+		return x.DocRef
+	}
+	return ""
+}
+
+func (x *JournalDraft) GetJournalType() string {
+	if x != nil {
+		return x.JournalType
+	}
+	return ""
+}
+
+func (x *JournalDraft) GetPeriod() string {
+	if x != nil {
+		return x.Period
+	}
+	return ""
+}
+
+func (x *JournalDraft) GetLines() []*JournalLine {
+	if x != nil {
+		return x.Lines
+	}
+	return nil
+}
+
+func (x *JournalDraft) GetStatus() string {
+	if x != nil {
+		return x.Status
+	}
+	return ""
+}
+
+type PostingRequest struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	DocRef        string                 `protobuf:"bytes,1,opt,name=doc_ref,json=docRef,proto3" json:"doc_ref,omitempty"`
+	DraftId       string                 `protobuf:"bytes,2,opt,name=draft_id,json=draftId,proto3" json:"draft_id,omitempty"`
+	Deferred      bool                   `protobuf:"varint,3,opt,name=deferred,proto3" json:"deferred,omitempty"`
+	Strategy      string                 `protobuf:"bytes,4,opt,name=strategy,proto3" json:"strategy,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *PostingRequest) Reset() {
+	*x = PostingRequest{}
+	mi := &file_pattern_lab_proto_msgTypes[3]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *PostingRequest) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*PostingRequest) ProtoMessage() {}
+
+func (x *PostingRequest) ProtoReflect() protoreflect.Message {
+	mi := &file_pattern_lab_proto_msgTypes[3]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use PostingRequest.ProtoReflect.Descriptor instead.
+func (*PostingRequest) Descriptor() ([]byte, []int) {
+	return file_pattern_lab_proto_rawDescGZIP(), []int{3}
+}
+
+func (x *PostingRequest) GetDocRef() string {
+	if x != nil {
+		return x.DocRef
+	}
+	return ""
+}
+
+func (x *PostingRequest) GetDraftId() string {
+	if x != nil {
+		return x.DraftId
+	}
+	return ""
+}
+
+func (x *PostingRequest) GetDeferred() bool {
+	if x != nil {
+		return x.Deferred
+	}
+	return false
+}
+
+func (x *PostingRequest) GetStrategy() string {
+	if x != nil {
+		return x.Strategy
+	}
+	return ""
+}
+
+type TrialBalanceRequest struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	Period        string                 `protobuf:"bytes,1,opt,name=period,proto3" json:"period,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *TrialBalanceRequest) Reset() {
+	*x = TrialBalanceRequest{}
+	mi := &file_pattern_lab_proto_msgTypes[4]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *TrialBalanceRequest) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*TrialBalanceRequest) ProtoMessage() {}
+
+func (x *TrialBalanceRequest) ProtoReflect() protoreflect.Message {
+	mi := &file_pattern_lab_proto_msgTypes[4]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use TrialBalanceRequest.ProtoReflect.Descriptor instead.
+func (*TrialBalanceRequest) Descriptor() ([]byte, []int) {
+	return file_pattern_lab_proto_rawDescGZIP(), []int{4}
+}
+
+func (x *TrialBalanceRequest) GetPeriod() string {
+	if x != nil {
+		return x.Period
+	}
+	return ""
+}
+
+type LedgerQueryRequest struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	AccountCode   string                 `protobuf:"bytes,1,opt,name=account_code,json=accountCode,proto3" json:"account_code,omitempty"`
+	Period        string                 `protobuf:"bytes,2,opt,name=period,proto3" json:"period,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *LedgerQueryRequest) Reset() {
+	*x = LedgerQueryRequest{}
+	mi := &file_pattern_lab_proto_msgTypes[5]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *LedgerQueryRequest) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*LedgerQueryRequest) ProtoMessage() {}
+
+func (x *LedgerQueryRequest) ProtoReflect() protoreflect.Message {
+	mi := &file_pattern_lab_proto_msgTypes[5]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use LedgerQueryRequest.ProtoReflect.Descriptor instead.
+func (*LedgerQueryRequest) Descriptor() ([]byte, []int) {
+	return file_pattern_lab_proto_rawDescGZIP(), []int{5}
+}
+
+func (x *LedgerQueryRequest) GetAccountCode() string {
+	if x != nil {
+		return x.AccountCode
+	}
+	return ""
+}
+
+func (x *LedgerQueryRequest) GetPeriod() string {
+	if x != nil {
+		return x.Period
+	}
+	return ""
+}
+
+type AccountingResult struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	JournalNo     string                 `protobuf:"bytes,1,opt,name=journal_no,json=journalNo,proto3" json:"journal_no,omitempty"`
+	Status        string                 `protobuf:"bytes,2,opt,name=status,proto3" json:"status,omitempty"`
+	Debits        float64                `protobuf:"fixed64,3,opt,name=debits,proto3" json:"debits,omitempty"`
+	Credits       float64                `protobuf:"fixed64,4,opt,name=credits,proto3" json:"credits,omitempty"`
+	PostedAt      string                 `protobuf:"bytes,5,opt,name=posted_at,json=postedAt,proto3" json:"posted_at,omitempty"`
+	Validations   []string               `protobuf:"bytes,6,rep,name=validations,proto3" json:"validations,omitempty"`
+	Messages      []string               `protobuf:"bytes,7,rep,name=messages,proto3" json:"messages,omitempty"`
+	StorageUsed   string                 `protobuf:"bytes,8,opt,name=storage_used,json=storageUsed,proto3" json:"storage_used,omitempty"`
+	CacheUsed     string                 `protobuf:"bytes,9,opt,name=cache_used,json=cacheUsed,proto3" json:"cache_used,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *AccountingResult) Reset() {
+	*x = AccountingResult{}
+	mi := &file_pattern_lab_proto_msgTypes[6]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *AccountingResult) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*AccountingResult) ProtoMessage() {}
+
+func (x *AccountingResult) ProtoReflect() protoreflect.Message {
+	mi := &file_pattern_lab_proto_msgTypes[6]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use AccountingResult.ProtoReflect.Descriptor instead.
+func (*AccountingResult) Descriptor() ([]byte, []int) {
+	return file_pattern_lab_proto_rawDescGZIP(), []int{6}
+}
+
+func (x *AccountingResult) GetJournalNo() string {
+	if x != nil {
+		return x.JournalNo
+	}
+	return ""
+}
+
+func (x *AccountingResult) GetStatus() string {
+	if x != nil {
+		return x.Status
+	}
+	return ""
+}
+
+func (x *AccountingResult) GetDebits() float64 {
+	if x != nil {
+		return x.Debits
+	}
+	return 0
+}
+
+func (x *AccountingResult) GetCredits() float64 {
+	if x != nil {
+		return x.Credits
+	}
+	return 0
+}
+
+func (x *AccountingResult) GetPostedAt() string {
+	if x != nil {
+		return x.PostedAt
+	}
+	return ""
+}
+
+func (x *AccountingResult) GetValidations() []string {
+	if x != nil {
+		return x.Validations
+	}
+	return nil
+}
+
+func (x *AccountingResult) GetMessages() []string {
+	if x != nil {
+		return x.Messages
+	}
+	return nil
+}
+
+func (x *AccountingResult) GetStorageUsed() string {
 	if x != nil {
 		return x.StorageUsed
 	}
 	return ""
 }
 
-func (x *PatternResponse) GetCacheUsed() string {
+func (x *AccountingResult) GetCacheUsed() string {
 	if x != nil {
 		return x.CacheUsed
 	}
 	return ""
 }
 
-func (x *PatternResponse) GetTimestamp() string {
-	if x != nil {
-		return x.Timestamp
-	}
-	return ""
+type PatternExecutionMeta struct {
+	state          protoimpl.MessageState `protogen:"open.v1"`
+	PatternsUsed   []string               `protobuf:"bytes,1,rep,name=patterns_used,json=patternsUsed,proto3" json:"patterns_used,omitempty"`
+	DecisionTrace  []string               `protobuf:"bytes,2,rep,name=decision_trace,json=decisionTrace,proto3" json:"decision_trace,omitempty"`
+	ExecutionStage string                 `protobuf:"bytes,3,opt,name=execution_stage,json=executionStage,proto3" json:"execution_stage,omitempty"`
+	unknownFields  protoimpl.UnknownFields
+	sizeCache      protoimpl.SizeCache
 }
 
-type RunAbstractFactoryRequest struct {
-	state         protoimpl.MessageState `protogen:"open.v1"`
-	Input         string                 `protobuf:"bytes,1,opt,name=input,proto3" json:"input,omitempty"`
-	unknownFields protoimpl.UnknownFields
-	sizeCache     protoimpl.SizeCache
-}
-
-func (x *RunAbstractFactoryRequest) Reset() {
-	*x = RunAbstractFactoryRequest{}
-	mi := &file_pattern_lab_proto_msgTypes[1]
-	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
-	ms.StoreMessageInfo(mi)
-}
-
-func (x *RunAbstractFactoryRequest) String() string {
-	return protoimpl.X.MessageStringOf(x)
-}
-
-func (*RunAbstractFactoryRequest) ProtoMessage() {}
-
-func (x *RunAbstractFactoryRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_pattern_lab_proto_msgTypes[1]
-	if x != nil {
-		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
-		if ms.LoadMessageInfo() == nil {
-			ms.StoreMessageInfo(mi)
-		}
-		return ms
-	}
-	return mi.MessageOf(x)
-}
-
-// Deprecated: Use RunAbstractFactoryRequest.ProtoReflect.Descriptor instead.
-func (*RunAbstractFactoryRequest) Descriptor() ([]byte, []int) {
-	return file_pattern_lab_proto_rawDescGZIP(), []int{1}
-}
-
-func (x *RunAbstractFactoryRequest) GetInput() string {
-	if x != nil {
-		return x.Input
-	}
-	return ""
-}
-
-type RunAbstractFactoryResponse struct {
-	state         protoimpl.MessageState `protogen:"open.v1"`
-	Data          *PatternResponse       `protobuf:"bytes,1,opt,name=data,proto3" json:"data,omitempty"`
-	unknownFields protoimpl.UnknownFields
-	sizeCache     protoimpl.SizeCache
-}
-
-func (x *RunAbstractFactoryResponse) Reset() {
-	*x = RunAbstractFactoryResponse{}
-	mi := &file_pattern_lab_proto_msgTypes[2]
-	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
-	ms.StoreMessageInfo(mi)
-}
-
-func (x *RunAbstractFactoryResponse) String() string {
-	return protoimpl.X.MessageStringOf(x)
-}
-
-func (*RunAbstractFactoryResponse) ProtoMessage() {}
-
-func (x *RunAbstractFactoryResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_pattern_lab_proto_msgTypes[2]
-	if x != nil {
-		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
-		if ms.LoadMessageInfo() == nil {
-			ms.StoreMessageInfo(mi)
-		}
-		return ms
-	}
-	return mi.MessageOf(x)
-}
-
-// Deprecated: Use RunAbstractFactoryResponse.ProtoReflect.Descriptor instead.
-func (*RunAbstractFactoryResponse) Descriptor() ([]byte, []int) {
-	return file_pattern_lab_proto_rawDescGZIP(), []int{2}
-}
-
-func (x *RunAbstractFactoryResponse) GetData() *PatternResponse {
-	if x != nil {
-		return x.Data
-	}
-	return nil
-}
-
-type RunBuilderRequest struct {
-	state         protoimpl.MessageState `protogen:"open.v1"`
-	Input         string                 `protobuf:"bytes,1,opt,name=input,proto3" json:"input,omitempty"`
-	unknownFields protoimpl.UnknownFields
-	sizeCache     protoimpl.SizeCache
-}
-
-func (x *RunBuilderRequest) Reset() {
-	*x = RunBuilderRequest{}
-	mi := &file_pattern_lab_proto_msgTypes[3]
-	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
-	ms.StoreMessageInfo(mi)
-}
-
-func (x *RunBuilderRequest) String() string {
-	return protoimpl.X.MessageStringOf(x)
-}
-
-func (*RunBuilderRequest) ProtoMessage() {}
-
-func (x *RunBuilderRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_pattern_lab_proto_msgTypes[3]
-	if x != nil {
-		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
-		if ms.LoadMessageInfo() == nil {
-			ms.StoreMessageInfo(mi)
-		}
-		return ms
-	}
-	return mi.MessageOf(x)
-}
-
-// Deprecated: Use RunBuilderRequest.ProtoReflect.Descriptor instead.
-func (*RunBuilderRequest) Descriptor() ([]byte, []int) {
-	return file_pattern_lab_proto_rawDescGZIP(), []int{3}
-}
-
-func (x *RunBuilderRequest) GetInput() string {
-	if x != nil {
-		return x.Input
-	}
-	return ""
-}
-
-type RunBuilderResponse struct {
-	state         protoimpl.MessageState `protogen:"open.v1"`
-	Data          *PatternResponse       `protobuf:"bytes,1,opt,name=data,proto3" json:"data,omitempty"`
-	unknownFields protoimpl.UnknownFields
-	sizeCache     protoimpl.SizeCache
-}
-
-func (x *RunBuilderResponse) Reset() {
-	*x = RunBuilderResponse{}
-	mi := &file_pattern_lab_proto_msgTypes[4]
-	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
-	ms.StoreMessageInfo(mi)
-}
-
-func (x *RunBuilderResponse) String() string {
-	return protoimpl.X.MessageStringOf(x)
-}
-
-func (*RunBuilderResponse) ProtoMessage() {}
-
-func (x *RunBuilderResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_pattern_lab_proto_msgTypes[4]
-	if x != nil {
-		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
-		if ms.LoadMessageInfo() == nil {
-			ms.StoreMessageInfo(mi)
-		}
-		return ms
-	}
-	return mi.MessageOf(x)
-}
-
-// Deprecated: Use RunBuilderResponse.ProtoReflect.Descriptor instead.
-func (*RunBuilderResponse) Descriptor() ([]byte, []int) {
-	return file_pattern_lab_proto_rawDescGZIP(), []int{4}
-}
-
-func (x *RunBuilderResponse) GetData() *PatternResponse {
-	if x != nil {
-		return x.Data
-	}
-	return nil
-}
-
-type RunFactoryMethodRequest struct {
-	state         protoimpl.MessageState `protogen:"open.v1"`
-	Input         string                 `protobuf:"bytes,1,opt,name=input,proto3" json:"input,omitempty"`
-	unknownFields protoimpl.UnknownFields
-	sizeCache     protoimpl.SizeCache
-}
-
-func (x *RunFactoryMethodRequest) Reset() {
-	*x = RunFactoryMethodRequest{}
-	mi := &file_pattern_lab_proto_msgTypes[5]
-	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
-	ms.StoreMessageInfo(mi)
-}
-
-func (x *RunFactoryMethodRequest) String() string {
-	return protoimpl.X.MessageStringOf(x)
-}
-
-func (*RunFactoryMethodRequest) ProtoMessage() {}
-
-func (x *RunFactoryMethodRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_pattern_lab_proto_msgTypes[5]
-	if x != nil {
-		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
-		if ms.LoadMessageInfo() == nil {
-			ms.StoreMessageInfo(mi)
-		}
-		return ms
-	}
-	return mi.MessageOf(x)
-}
-
-// Deprecated: Use RunFactoryMethodRequest.ProtoReflect.Descriptor instead.
-func (*RunFactoryMethodRequest) Descriptor() ([]byte, []int) {
-	return file_pattern_lab_proto_rawDescGZIP(), []int{5}
-}
-
-func (x *RunFactoryMethodRequest) GetInput() string {
-	if x != nil {
-		return x.Input
-	}
-	return ""
-}
-
-type RunFactoryMethodResponse struct {
-	state         protoimpl.MessageState `protogen:"open.v1"`
-	Data          *PatternResponse       `protobuf:"bytes,1,opt,name=data,proto3" json:"data,omitempty"`
-	unknownFields protoimpl.UnknownFields
-	sizeCache     protoimpl.SizeCache
-}
-
-func (x *RunFactoryMethodResponse) Reset() {
-	*x = RunFactoryMethodResponse{}
-	mi := &file_pattern_lab_proto_msgTypes[6]
-	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
-	ms.StoreMessageInfo(mi)
-}
-
-func (x *RunFactoryMethodResponse) String() string {
-	return protoimpl.X.MessageStringOf(x)
-}
-
-func (*RunFactoryMethodResponse) ProtoMessage() {}
-
-func (x *RunFactoryMethodResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_pattern_lab_proto_msgTypes[6]
-	if x != nil {
-		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
-		if ms.LoadMessageInfo() == nil {
-			ms.StoreMessageInfo(mi)
-		}
-		return ms
-	}
-	return mi.MessageOf(x)
-}
-
-// Deprecated: Use RunFactoryMethodResponse.ProtoReflect.Descriptor instead.
-func (*RunFactoryMethodResponse) Descriptor() ([]byte, []int) {
-	return file_pattern_lab_proto_rawDescGZIP(), []int{6}
-}
-
-func (x *RunFactoryMethodResponse) GetData() *PatternResponse {
-	if x != nil {
-		return x.Data
-	}
-	return nil
-}
-
-type RunPrototypeRequest struct {
-	state         protoimpl.MessageState `protogen:"open.v1"`
-	Input         string                 `protobuf:"bytes,1,opt,name=input,proto3" json:"input,omitempty"`
-	unknownFields protoimpl.UnknownFields
-	sizeCache     protoimpl.SizeCache
-}
-
-func (x *RunPrototypeRequest) Reset() {
-	*x = RunPrototypeRequest{}
+func (x *PatternExecutionMeta) Reset() {
+	*x = PatternExecutionMeta{}
 	mi := &file_pattern_lab_proto_msgTypes[7]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
 
-func (x *RunPrototypeRequest) String() string {
+func (x *PatternExecutionMeta) String() string {
 	return protoimpl.X.MessageStringOf(x)
 }
 
-func (*RunPrototypeRequest) ProtoMessage() {}
+func (*PatternExecutionMeta) ProtoMessage() {}
 
-func (x *RunPrototypeRequest) ProtoReflect() protoreflect.Message {
+func (x *PatternExecutionMeta) ProtoReflect() protoreflect.Message {
 	mi := &file_pattern_lab_proto_msgTypes[7]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
@@ -417,39 +547,58 @@ func (x *RunPrototypeRequest) ProtoReflect() protoreflect.Message {
 	return mi.MessageOf(x)
 }
 
-// Deprecated: Use RunPrototypeRequest.ProtoReflect.Descriptor instead.
-func (*RunPrototypeRequest) Descriptor() ([]byte, []int) {
+// Deprecated: Use PatternExecutionMeta.ProtoReflect.Descriptor instead.
+func (*PatternExecutionMeta) Descriptor() ([]byte, []int) {
 	return file_pattern_lab_proto_rawDescGZIP(), []int{7}
 }
 
-func (x *RunPrototypeRequest) GetInput() string {
+func (x *PatternExecutionMeta) GetPatternsUsed() []string {
 	if x != nil {
-		return x.Input
+		return x.PatternsUsed
+	}
+	return nil
+}
+
+func (x *PatternExecutionMeta) GetDecisionTrace() []string {
+	if x != nil {
+		return x.DecisionTrace
+	}
+	return nil
+}
+
+func (x *PatternExecutionMeta) GetExecutionStage() string {
+	if x != nil {
+		return x.ExecutionStage
 	}
 	return ""
 }
 
-type RunPrototypeResponse struct {
+type RunPatternRequest struct {
 	state         protoimpl.MessageState `protogen:"open.v1"`
-	Data          *PatternResponse       `protobuf:"bytes,1,opt,name=data,proto3" json:"data,omitempty"`
+	Context       *AccountingContext     `protobuf:"bytes,1,opt,name=context,proto3" json:"context,omitempty"`
+	Draft         *JournalDraft          `protobuf:"bytes,2,opt,name=draft,proto3" json:"draft,omitempty"`
+	Posting       *PostingRequest        `protobuf:"bytes,3,opt,name=posting,proto3" json:"posting,omitempty"`
+	TrialBalance  *TrialBalanceRequest   `protobuf:"bytes,4,opt,name=trial_balance,json=trialBalance,proto3" json:"trial_balance,omitempty"`
+	LedgerQuery   *LedgerQueryRequest    `protobuf:"bytes,5,opt,name=ledger_query,json=ledgerQuery,proto3" json:"ledger_query,omitempty"`
+	Operation     string                 `protobuf:"bytes,6,opt,name=operation,proto3" json:"operation,omitempty"`
 	unknownFields protoimpl.UnknownFields
 	sizeCache     protoimpl.SizeCache
 }
 
-func (x *RunPrototypeResponse) Reset() {
-	*x = RunPrototypeResponse{}
+func (x *RunPatternRequest) Reset() {
+	*x = RunPatternRequest{}
 	mi := &file_pattern_lab_proto_msgTypes[8]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
 
-func (x *RunPrototypeResponse) String() string {
+func (x *RunPatternRequest) String() string {
 	return protoimpl.X.MessageStringOf(x)
 }
 
-func (*RunPrototypeResponse) ProtoMessage() {}
+func (*RunPatternRequest) ProtoMessage() {}
 
-func (x *RunPrototypeResponse) ProtoReflect() protoreflect.Message {
+func (x *RunPatternRequest) ProtoReflect() protoreflect.Message {
 	mi := &file_pattern_lab_proto_msgTypes[8]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
@@ -461,39 +610,75 @@ func (x *RunPrototypeResponse) ProtoReflect() protoreflect.Message {
 	return mi.MessageOf(x)
 }
 
-// Deprecated: Use RunPrototypeResponse.ProtoReflect.Descriptor instead.
-func (*RunPrototypeResponse) Descriptor() ([]byte, []int) {
+// Deprecated: Use RunPatternRequest.ProtoReflect.Descriptor instead.
+func (*RunPatternRequest) Descriptor() ([]byte, []int) {
 	return file_pattern_lab_proto_rawDescGZIP(), []int{8}
 }
 
-func (x *RunPrototypeResponse) GetData() *PatternResponse {
+func (x *RunPatternRequest) GetContext() *AccountingContext {
 	if x != nil {
-		return x.Data
+		return x.Context
 	}
 	return nil
 }
 
-type RunSingletonRequest struct {
+func (x *RunPatternRequest) GetDraft() *JournalDraft {
+	if x != nil {
+		return x.Draft
+	}
+	return nil
+}
+
+func (x *RunPatternRequest) GetPosting() *PostingRequest {
+	if x != nil {
+		return x.Posting
+	}
+	return nil
+}
+
+func (x *RunPatternRequest) GetTrialBalance() *TrialBalanceRequest {
+	if x != nil {
+		return x.TrialBalance
+	}
+	return nil
+}
+
+func (x *RunPatternRequest) GetLedgerQuery() *LedgerQueryRequest {
+	if x != nil {
+		return x.LedgerQuery
+	}
+	return nil
+}
+
+func (x *RunPatternRequest) GetOperation() string {
+	if x != nil {
+		return x.Operation
+	}
+	return ""
+}
+
+type RunPatternResponse struct {
 	state         protoimpl.MessageState `protogen:"open.v1"`
-	Input         string                 `protobuf:"bytes,1,opt,name=input,proto3" json:"input,omitempty"`
+	Data          *AccountingResult      `protobuf:"bytes,1,opt,name=data,proto3" json:"data,omitempty"`
+	Meta          *PatternExecutionMeta  `protobuf:"bytes,2,opt,name=meta,proto3" json:"meta,omitempty"`
 	unknownFields protoimpl.UnknownFields
 	sizeCache     protoimpl.SizeCache
 }
 
-func (x *RunSingletonRequest) Reset() {
-	*x = RunSingletonRequest{}
+func (x *RunPatternResponse) Reset() {
+	*x = RunPatternResponse{}
 	mi := &file_pattern_lab_proto_msgTypes[9]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
 
-func (x *RunSingletonRequest) String() string {
+func (x *RunPatternResponse) String() string {
 	return protoimpl.X.MessageStringOf(x)
 }
 
-func (*RunSingletonRequest) ProtoMessage() {}
+func (*RunPatternResponse) ProtoMessage() {}
 
-func (x *RunSingletonRequest) ProtoReflect() protoreflect.Message {
+func (x *RunPatternResponse) ProtoReflect() protoreflect.Message {
 	mi := &file_pattern_lab_proto_msgTypes[9]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
@@ -505,1554 +690,21 @@ func (x *RunSingletonRequest) ProtoReflect() protoreflect.Message {
 	return mi.MessageOf(x)
 }
 
-// Deprecated: Use RunSingletonRequest.ProtoReflect.Descriptor instead.
-func (*RunSingletonRequest) Descriptor() ([]byte, []int) {
+// Deprecated: Use RunPatternResponse.ProtoReflect.Descriptor instead.
+func (*RunPatternResponse) Descriptor() ([]byte, []int) {
 	return file_pattern_lab_proto_rawDescGZIP(), []int{9}
 }
 
-func (x *RunSingletonRequest) GetInput() string {
-	if x != nil {
-		return x.Input
-	}
-	return ""
-}
-
-type RunSingletonResponse struct {
-	state         protoimpl.MessageState `protogen:"open.v1"`
-	Data          *PatternResponse       `protobuf:"bytes,1,opt,name=data,proto3" json:"data,omitempty"`
-	unknownFields protoimpl.UnknownFields
-	sizeCache     protoimpl.SizeCache
-}
-
-func (x *RunSingletonResponse) Reset() {
-	*x = RunSingletonResponse{}
-	mi := &file_pattern_lab_proto_msgTypes[10]
-	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
-	ms.StoreMessageInfo(mi)
-}
-
-func (x *RunSingletonResponse) String() string {
-	return protoimpl.X.MessageStringOf(x)
-}
-
-func (*RunSingletonResponse) ProtoMessage() {}
-
-func (x *RunSingletonResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_pattern_lab_proto_msgTypes[10]
-	if x != nil {
-		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
-		if ms.LoadMessageInfo() == nil {
-			ms.StoreMessageInfo(mi)
-		}
-		return ms
-	}
-	return mi.MessageOf(x)
-}
-
-// Deprecated: Use RunSingletonResponse.ProtoReflect.Descriptor instead.
-func (*RunSingletonResponse) Descriptor() ([]byte, []int) {
-	return file_pattern_lab_proto_rawDescGZIP(), []int{10}
-}
-
-func (x *RunSingletonResponse) GetData() *PatternResponse {
+func (x *RunPatternResponse) GetData() *AccountingResult {
 	if x != nil {
 		return x.Data
 	}
 	return nil
 }
 
-type RunAdapterRequest struct {
-	state         protoimpl.MessageState `protogen:"open.v1"`
-	Input         string                 `protobuf:"bytes,1,opt,name=input,proto3" json:"input,omitempty"`
-	unknownFields protoimpl.UnknownFields
-	sizeCache     protoimpl.SizeCache
-}
-
-func (x *RunAdapterRequest) Reset() {
-	*x = RunAdapterRequest{}
-	mi := &file_pattern_lab_proto_msgTypes[11]
-	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
-	ms.StoreMessageInfo(mi)
-}
-
-func (x *RunAdapterRequest) String() string {
-	return protoimpl.X.MessageStringOf(x)
-}
-
-func (*RunAdapterRequest) ProtoMessage() {}
-
-func (x *RunAdapterRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_pattern_lab_proto_msgTypes[11]
+func (x *RunPatternResponse) GetMeta() *PatternExecutionMeta {
 	if x != nil {
-		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
-		if ms.LoadMessageInfo() == nil {
-			ms.StoreMessageInfo(mi)
-		}
-		return ms
-	}
-	return mi.MessageOf(x)
-}
-
-// Deprecated: Use RunAdapterRequest.ProtoReflect.Descriptor instead.
-func (*RunAdapterRequest) Descriptor() ([]byte, []int) {
-	return file_pattern_lab_proto_rawDescGZIP(), []int{11}
-}
-
-func (x *RunAdapterRequest) GetInput() string {
-	if x != nil {
-		return x.Input
-	}
-	return ""
-}
-
-type RunAdapterResponse struct {
-	state         protoimpl.MessageState `protogen:"open.v1"`
-	Data          *PatternResponse       `protobuf:"bytes,1,opt,name=data,proto3" json:"data,omitempty"`
-	unknownFields protoimpl.UnknownFields
-	sizeCache     protoimpl.SizeCache
-}
-
-func (x *RunAdapterResponse) Reset() {
-	*x = RunAdapterResponse{}
-	mi := &file_pattern_lab_proto_msgTypes[12]
-	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
-	ms.StoreMessageInfo(mi)
-}
-
-func (x *RunAdapterResponse) String() string {
-	return protoimpl.X.MessageStringOf(x)
-}
-
-func (*RunAdapterResponse) ProtoMessage() {}
-
-func (x *RunAdapterResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_pattern_lab_proto_msgTypes[12]
-	if x != nil {
-		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
-		if ms.LoadMessageInfo() == nil {
-			ms.StoreMessageInfo(mi)
-		}
-		return ms
-	}
-	return mi.MessageOf(x)
-}
-
-// Deprecated: Use RunAdapterResponse.ProtoReflect.Descriptor instead.
-func (*RunAdapterResponse) Descriptor() ([]byte, []int) {
-	return file_pattern_lab_proto_rawDescGZIP(), []int{12}
-}
-
-func (x *RunAdapterResponse) GetData() *PatternResponse {
-	if x != nil {
-		return x.Data
-	}
-	return nil
-}
-
-type RunBridgeRequest struct {
-	state         protoimpl.MessageState `protogen:"open.v1"`
-	Input         string                 `protobuf:"bytes,1,opt,name=input,proto3" json:"input,omitempty"`
-	unknownFields protoimpl.UnknownFields
-	sizeCache     protoimpl.SizeCache
-}
-
-func (x *RunBridgeRequest) Reset() {
-	*x = RunBridgeRequest{}
-	mi := &file_pattern_lab_proto_msgTypes[13]
-	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
-	ms.StoreMessageInfo(mi)
-}
-
-func (x *RunBridgeRequest) String() string {
-	return protoimpl.X.MessageStringOf(x)
-}
-
-func (*RunBridgeRequest) ProtoMessage() {}
-
-func (x *RunBridgeRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_pattern_lab_proto_msgTypes[13]
-	if x != nil {
-		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
-		if ms.LoadMessageInfo() == nil {
-			ms.StoreMessageInfo(mi)
-		}
-		return ms
-	}
-	return mi.MessageOf(x)
-}
-
-// Deprecated: Use RunBridgeRequest.ProtoReflect.Descriptor instead.
-func (*RunBridgeRequest) Descriptor() ([]byte, []int) {
-	return file_pattern_lab_proto_rawDescGZIP(), []int{13}
-}
-
-func (x *RunBridgeRequest) GetInput() string {
-	if x != nil {
-		return x.Input
-	}
-	return ""
-}
-
-type RunBridgeResponse struct {
-	state         protoimpl.MessageState `protogen:"open.v1"`
-	Data          *PatternResponse       `protobuf:"bytes,1,opt,name=data,proto3" json:"data,omitempty"`
-	unknownFields protoimpl.UnknownFields
-	sizeCache     protoimpl.SizeCache
-}
-
-func (x *RunBridgeResponse) Reset() {
-	*x = RunBridgeResponse{}
-	mi := &file_pattern_lab_proto_msgTypes[14]
-	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
-	ms.StoreMessageInfo(mi)
-}
-
-func (x *RunBridgeResponse) String() string {
-	return protoimpl.X.MessageStringOf(x)
-}
-
-func (*RunBridgeResponse) ProtoMessage() {}
-
-func (x *RunBridgeResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_pattern_lab_proto_msgTypes[14]
-	if x != nil {
-		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
-		if ms.LoadMessageInfo() == nil {
-			ms.StoreMessageInfo(mi)
-		}
-		return ms
-	}
-	return mi.MessageOf(x)
-}
-
-// Deprecated: Use RunBridgeResponse.ProtoReflect.Descriptor instead.
-func (*RunBridgeResponse) Descriptor() ([]byte, []int) {
-	return file_pattern_lab_proto_rawDescGZIP(), []int{14}
-}
-
-func (x *RunBridgeResponse) GetData() *PatternResponse {
-	if x != nil {
-		return x.Data
-	}
-	return nil
-}
-
-type RunCompositeRequest struct {
-	state         protoimpl.MessageState `protogen:"open.v1"`
-	Input         string                 `protobuf:"bytes,1,opt,name=input,proto3" json:"input,omitempty"`
-	unknownFields protoimpl.UnknownFields
-	sizeCache     protoimpl.SizeCache
-}
-
-func (x *RunCompositeRequest) Reset() {
-	*x = RunCompositeRequest{}
-	mi := &file_pattern_lab_proto_msgTypes[15]
-	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
-	ms.StoreMessageInfo(mi)
-}
-
-func (x *RunCompositeRequest) String() string {
-	return protoimpl.X.MessageStringOf(x)
-}
-
-func (*RunCompositeRequest) ProtoMessage() {}
-
-func (x *RunCompositeRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_pattern_lab_proto_msgTypes[15]
-	if x != nil {
-		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
-		if ms.LoadMessageInfo() == nil {
-			ms.StoreMessageInfo(mi)
-		}
-		return ms
-	}
-	return mi.MessageOf(x)
-}
-
-// Deprecated: Use RunCompositeRequest.ProtoReflect.Descriptor instead.
-func (*RunCompositeRequest) Descriptor() ([]byte, []int) {
-	return file_pattern_lab_proto_rawDescGZIP(), []int{15}
-}
-
-func (x *RunCompositeRequest) GetInput() string {
-	if x != nil {
-		return x.Input
-	}
-	return ""
-}
-
-type RunCompositeResponse struct {
-	state         protoimpl.MessageState `protogen:"open.v1"`
-	Data          *PatternResponse       `protobuf:"bytes,1,opt,name=data,proto3" json:"data,omitempty"`
-	unknownFields protoimpl.UnknownFields
-	sizeCache     protoimpl.SizeCache
-}
-
-func (x *RunCompositeResponse) Reset() {
-	*x = RunCompositeResponse{}
-	mi := &file_pattern_lab_proto_msgTypes[16]
-	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
-	ms.StoreMessageInfo(mi)
-}
-
-func (x *RunCompositeResponse) String() string {
-	return protoimpl.X.MessageStringOf(x)
-}
-
-func (*RunCompositeResponse) ProtoMessage() {}
-
-func (x *RunCompositeResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_pattern_lab_proto_msgTypes[16]
-	if x != nil {
-		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
-		if ms.LoadMessageInfo() == nil {
-			ms.StoreMessageInfo(mi)
-		}
-		return ms
-	}
-	return mi.MessageOf(x)
-}
-
-// Deprecated: Use RunCompositeResponse.ProtoReflect.Descriptor instead.
-func (*RunCompositeResponse) Descriptor() ([]byte, []int) {
-	return file_pattern_lab_proto_rawDescGZIP(), []int{16}
-}
-
-func (x *RunCompositeResponse) GetData() *PatternResponse {
-	if x != nil {
-		return x.Data
-	}
-	return nil
-}
-
-type RunDecoratorRequest struct {
-	state         protoimpl.MessageState `protogen:"open.v1"`
-	Input         string                 `protobuf:"bytes,1,opt,name=input,proto3" json:"input,omitempty"`
-	unknownFields protoimpl.UnknownFields
-	sizeCache     protoimpl.SizeCache
-}
-
-func (x *RunDecoratorRequest) Reset() {
-	*x = RunDecoratorRequest{}
-	mi := &file_pattern_lab_proto_msgTypes[17]
-	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
-	ms.StoreMessageInfo(mi)
-}
-
-func (x *RunDecoratorRequest) String() string {
-	return protoimpl.X.MessageStringOf(x)
-}
-
-func (*RunDecoratorRequest) ProtoMessage() {}
-
-func (x *RunDecoratorRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_pattern_lab_proto_msgTypes[17]
-	if x != nil {
-		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
-		if ms.LoadMessageInfo() == nil {
-			ms.StoreMessageInfo(mi)
-		}
-		return ms
-	}
-	return mi.MessageOf(x)
-}
-
-// Deprecated: Use RunDecoratorRequest.ProtoReflect.Descriptor instead.
-func (*RunDecoratorRequest) Descriptor() ([]byte, []int) {
-	return file_pattern_lab_proto_rawDescGZIP(), []int{17}
-}
-
-func (x *RunDecoratorRequest) GetInput() string {
-	if x != nil {
-		return x.Input
-	}
-	return ""
-}
-
-type RunDecoratorResponse struct {
-	state         protoimpl.MessageState `protogen:"open.v1"`
-	Data          *PatternResponse       `protobuf:"bytes,1,opt,name=data,proto3" json:"data,omitempty"`
-	unknownFields protoimpl.UnknownFields
-	sizeCache     protoimpl.SizeCache
-}
-
-func (x *RunDecoratorResponse) Reset() {
-	*x = RunDecoratorResponse{}
-	mi := &file_pattern_lab_proto_msgTypes[18]
-	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
-	ms.StoreMessageInfo(mi)
-}
-
-func (x *RunDecoratorResponse) String() string {
-	return protoimpl.X.MessageStringOf(x)
-}
-
-func (*RunDecoratorResponse) ProtoMessage() {}
-
-func (x *RunDecoratorResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_pattern_lab_proto_msgTypes[18]
-	if x != nil {
-		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
-		if ms.LoadMessageInfo() == nil {
-			ms.StoreMessageInfo(mi)
-		}
-		return ms
-	}
-	return mi.MessageOf(x)
-}
-
-// Deprecated: Use RunDecoratorResponse.ProtoReflect.Descriptor instead.
-func (*RunDecoratorResponse) Descriptor() ([]byte, []int) {
-	return file_pattern_lab_proto_rawDescGZIP(), []int{18}
-}
-
-func (x *RunDecoratorResponse) GetData() *PatternResponse {
-	if x != nil {
-		return x.Data
-	}
-	return nil
-}
-
-type RunFacadeRequest struct {
-	state         protoimpl.MessageState `protogen:"open.v1"`
-	Input         string                 `protobuf:"bytes,1,opt,name=input,proto3" json:"input,omitempty"`
-	unknownFields protoimpl.UnknownFields
-	sizeCache     protoimpl.SizeCache
-}
-
-func (x *RunFacadeRequest) Reset() {
-	*x = RunFacadeRequest{}
-	mi := &file_pattern_lab_proto_msgTypes[19]
-	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
-	ms.StoreMessageInfo(mi)
-}
-
-func (x *RunFacadeRequest) String() string {
-	return protoimpl.X.MessageStringOf(x)
-}
-
-func (*RunFacadeRequest) ProtoMessage() {}
-
-func (x *RunFacadeRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_pattern_lab_proto_msgTypes[19]
-	if x != nil {
-		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
-		if ms.LoadMessageInfo() == nil {
-			ms.StoreMessageInfo(mi)
-		}
-		return ms
-	}
-	return mi.MessageOf(x)
-}
-
-// Deprecated: Use RunFacadeRequest.ProtoReflect.Descriptor instead.
-func (*RunFacadeRequest) Descriptor() ([]byte, []int) {
-	return file_pattern_lab_proto_rawDescGZIP(), []int{19}
-}
-
-func (x *RunFacadeRequest) GetInput() string {
-	if x != nil {
-		return x.Input
-	}
-	return ""
-}
-
-type RunFacadeResponse struct {
-	state         protoimpl.MessageState `protogen:"open.v1"`
-	Data          *PatternResponse       `protobuf:"bytes,1,opt,name=data,proto3" json:"data,omitempty"`
-	unknownFields protoimpl.UnknownFields
-	sizeCache     protoimpl.SizeCache
-}
-
-func (x *RunFacadeResponse) Reset() {
-	*x = RunFacadeResponse{}
-	mi := &file_pattern_lab_proto_msgTypes[20]
-	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
-	ms.StoreMessageInfo(mi)
-}
-
-func (x *RunFacadeResponse) String() string {
-	return protoimpl.X.MessageStringOf(x)
-}
-
-func (*RunFacadeResponse) ProtoMessage() {}
-
-func (x *RunFacadeResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_pattern_lab_proto_msgTypes[20]
-	if x != nil {
-		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
-		if ms.LoadMessageInfo() == nil {
-			ms.StoreMessageInfo(mi)
-		}
-		return ms
-	}
-	return mi.MessageOf(x)
-}
-
-// Deprecated: Use RunFacadeResponse.ProtoReflect.Descriptor instead.
-func (*RunFacadeResponse) Descriptor() ([]byte, []int) {
-	return file_pattern_lab_proto_rawDescGZIP(), []int{20}
-}
-
-func (x *RunFacadeResponse) GetData() *PatternResponse {
-	if x != nil {
-		return x.Data
-	}
-	return nil
-}
-
-type RunFlyweightRequest struct {
-	state         protoimpl.MessageState `protogen:"open.v1"`
-	Input         string                 `protobuf:"bytes,1,opt,name=input,proto3" json:"input,omitempty"`
-	unknownFields protoimpl.UnknownFields
-	sizeCache     protoimpl.SizeCache
-}
-
-func (x *RunFlyweightRequest) Reset() {
-	*x = RunFlyweightRequest{}
-	mi := &file_pattern_lab_proto_msgTypes[21]
-	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
-	ms.StoreMessageInfo(mi)
-}
-
-func (x *RunFlyweightRequest) String() string {
-	return protoimpl.X.MessageStringOf(x)
-}
-
-func (*RunFlyweightRequest) ProtoMessage() {}
-
-func (x *RunFlyweightRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_pattern_lab_proto_msgTypes[21]
-	if x != nil {
-		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
-		if ms.LoadMessageInfo() == nil {
-			ms.StoreMessageInfo(mi)
-		}
-		return ms
-	}
-	return mi.MessageOf(x)
-}
-
-// Deprecated: Use RunFlyweightRequest.ProtoReflect.Descriptor instead.
-func (*RunFlyweightRequest) Descriptor() ([]byte, []int) {
-	return file_pattern_lab_proto_rawDescGZIP(), []int{21}
-}
-
-func (x *RunFlyweightRequest) GetInput() string {
-	if x != nil {
-		return x.Input
-	}
-	return ""
-}
-
-type RunFlyweightResponse struct {
-	state         protoimpl.MessageState `protogen:"open.v1"`
-	Data          *PatternResponse       `protobuf:"bytes,1,opt,name=data,proto3" json:"data,omitempty"`
-	unknownFields protoimpl.UnknownFields
-	sizeCache     protoimpl.SizeCache
-}
-
-func (x *RunFlyweightResponse) Reset() {
-	*x = RunFlyweightResponse{}
-	mi := &file_pattern_lab_proto_msgTypes[22]
-	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
-	ms.StoreMessageInfo(mi)
-}
-
-func (x *RunFlyweightResponse) String() string {
-	return protoimpl.X.MessageStringOf(x)
-}
-
-func (*RunFlyweightResponse) ProtoMessage() {}
-
-func (x *RunFlyweightResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_pattern_lab_proto_msgTypes[22]
-	if x != nil {
-		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
-		if ms.LoadMessageInfo() == nil {
-			ms.StoreMessageInfo(mi)
-		}
-		return ms
-	}
-	return mi.MessageOf(x)
-}
-
-// Deprecated: Use RunFlyweightResponse.ProtoReflect.Descriptor instead.
-func (*RunFlyweightResponse) Descriptor() ([]byte, []int) {
-	return file_pattern_lab_proto_rawDescGZIP(), []int{22}
-}
-
-func (x *RunFlyweightResponse) GetData() *PatternResponse {
-	if x != nil {
-		return x.Data
-	}
-	return nil
-}
-
-type RunProxyRequest struct {
-	state         protoimpl.MessageState `protogen:"open.v1"`
-	Input         string                 `protobuf:"bytes,1,opt,name=input,proto3" json:"input,omitempty"`
-	unknownFields protoimpl.UnknownFields
-	sizeCache     protoimpl.SizeCache
-}
-
-func (x *RunProxyRequest) Reset() {
-	*x = RunProxyRequest{}
-	mi := &file_pattern_lab_proto_msgTypes[23]
-	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
-	ms.StoreMessageInfo(mi)
-}
-
-func (x *RunProxyRequest) String() string {
-	return protoimpl.X.MessageStringOf(x)
-}
-
-func (*RunProxyRequest) ProtoMessage() {}
-
-func (x *RunProxyRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_pattern_lab_proto_msgTypes[23]
-	if x != nil {
-		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
-		if ms.LoadMessageInfo() == nil {
-			ms.StoreMessageInfo(mi)
-		}
-		return ms
-	}
-	return mi.MessageOf(x)
-}
-
-// Deprecated: Use RunProxyRequest.ProtoReflect.Descriptor instead.
-func (*RunProxyRequest) Descriptor() ([]byte, []int) {
-	return file_pattern_lab_proto_rawDescGZIP(), []int{23}
-}
-
-func (x *RunProxyRequest) GetInput() string {
-	if x != nil {
-		return x.Input
-	}
-	return ""
-}
-
-type RunProxyResponse struct {
-	state         protoimpl.MessageState `protogen:"open.v1"`
-	Data          *PatternResponse       `protobuf:"bytes,1,opt,name=data,proto3" json:"data,omitempty"`
-	unknownFields protoimpl.UnknownFields
-	sizeCache     protoimpl.SizeCache
-}
-
-func (x *RunProxyResponse) Reset() {
-	*x = RunProxyResponse{}
-	mi := &file_pattern_lab_proto_msgTypes[24]
-	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
-	ms.StoreMessageInfo(mi)
-}
-
-func (x *RunProxyResponse) String() string {
-	return protoimpl.X.MessageStringOf(x)
-}
-
-func (*RunProxyResponse) ProtoMessage() {}
-
-func (x *RunProxyResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_pattern_lab_proto_msgTypes[24]
-	if x != nil {
-		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
-		if ms.LoadMessageInfo() == nil {
-			ms.StoreMessageInfo(mi)
-		}
-		return ms
-	}
-	return mi.MessageOf(x)
-}
-
-// Deprecated: Use RunProxyResponse.ProtoReflect.Descriptor instead.
-func (*RunProxyResponse) Descriptor() ([]byte, []int) {
-	return file_pattern_lab_proto_rawDescGZIP(), []int{24}
-}
-
-func (x *RunProxyResponse) GetData() *PatternResponse {
-	if x != nil {
-		return x.Data
-	}
-	return nil
-}
-
-type RunChainOfResponsibilityRequest struct {
-	state         protoimpl.MessageState `protogen:"open.v1"`
-	Input         string                 `protobuf:"bytes,1,opt,name=input,proto3" json:"input,omitempty"`
-	unknownFields protoimpl.UnknownFields
-	sizeCache     protoimpl.SizeCache
-}
-
-func (x *RunChainOfResponsibilityRequest) Reset() {
-	*x = RunChainOfResponsibilityRequest{}
-	mi := &file_pattern_lab_proto_msgTypes[25]
-	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
-	ms.StoreMessageInfo(mi)
-}
-
-func (x *RunChainOfResponsibilityRequest) String() string {
-	return protoimpl.X.MessageStringOf(x)
-}
-
-func (*RunChainOfResponsibilityRequest) ProtoMessage() {}
-
-func (x *RunChainOfResponsibilityRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_pattern_lab_proto_msgTypes[25]
-	if x != nil {
-		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
-		if ms.LoadMessageInfo() == nil {
-			ms.StoreMessageInfo(mi)
-		}
-		return ms
-	}
-	return mi.MessageOf(x)
-}
-
-// Deprecated: Use RunChainOfResponsibilityRequest.ProtoReflect.Descriptor instead.
-func (*RunChainOfResponsibilityRequest) Descriptor() ([]byte, []int) {
-	return file_pattern_lab_proto_rawDescGZIP(), []int{25}
-}
-
-func (x *RunChainOfResponsibilityRequest) GetInput() string {
-	if x != nil {
-		return x.Input
-	}
-	return ""
-}
-
-type RunChainOfResponsibilityResponse struct {
-	state         protoimpl.MessageState `protogen:"open.v1"`
-	Data          *PatternResponse       `protobuf:"bytes,1,opt,name=data,proto3" json:"data,omitempty"`
-	unknownFields protoimpl.UnknownFields
-	sizeCache     protoimpl.SizeCache
-}
-
-func (x *RunChainOfResponsibilityResponse) Reset() {
-	*x = RunChainOfResponsibilityResponse{}
-	mi := &file_pattern_lab_proto_msgTypes[26]
-	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
-	ms.StoreMessageInfo(mi)
-}
-
-func (x *RunChainOfResponsibilityResponse) String() string {
-	return protoimpl.X.MessageStringOf(x)
-}
-
-func (*RunChainOfResponsibilityResponse) ProtoMessage() {}
-
-func (x *RunChainOfResponsibilityResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_pattern_lab_proto_msgTypes[26]
-	if x != nil {
-		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
-		if ms.LoadMessageInfo() == nil {
-			ms.StoreMessageInfo(mi)
-		}
-		return ms
-	}
-	return mi.MessageOf(x)
-}
-
-// Deprecated: Use RunChainOfResponsibilityResponse.ProtoReflect.Descriptor instead.
-func (*RunChainOfResponsibilityResponse) Descriptor() ([]byte, []int) {
-	return file_pattern_lab_proto_rawDescGZIP(), []int{26}
-}
-
-func (x *RunChainOfResponsibilityResponse) GetData() *PatternResponse {
-	if x != nil {
-		return x.Data
-	}
-	return nil
-}
-
-type RunCommandRequest struct {
-	state         protoimpl.MessageState `protogen:"open.v1"`
-	Input         string                 `protobuf:"bytes,1,opt,name=input,proto3" json:"input,omitempty"`
-	unknownFields protoimpl.UnknownFields
-	sizeCache     protoimpl.SizeCache
-}
-
-func (x *RunCommandRequest) Reset() {
-	*x = RunCommandRequest{}
-	mi := &file_pattern_lab_proto_msgTypes[27]
-	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
-	ms.StoreMessageInfo(mi)
-}
-
-func (x *RunCommandRequest) String() string {
-	return protoimpl.X.MessageStringOf(x)
-}
-
-func (*RunCommandRequest) ProtoMessage() {}
-
-func (x *RunCommandRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_pattern_lab_proto_msgTypes[27]
-	if x != nil {
-		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
-		if ms.LoadMessageInfo() == nil {
-			ms.StoreMessageInfo(mi)
-		}
-		return ms
-	}
-	return mi.MessageOf(x)
-}
-
-// Deprecated: Use RunCommandRequest.ProtoReflect.Descriptor instead.
-func (*RunCommandRequest) Descriptor() ([]byte, []int) {
-	return file_pattern_lab_proto_rawDescGZIP(), []int{27}
-}
-
-func (x *RunCommandRequest) GetInput() string {
-	if x != nil {
-		return x.Input
-	}
-	return ""
-}
-
-type RunCommandResponse struct {
-	state         protoimpl.MessageState `protogen:"open.v1"`
-	Data          *PatternResponse       `protobuf:"bytes,1,opt,name=data,proto3" json:"data,omitempty"`
-	unknownFields protoimpl.UnknownFields
-	sizeCache     protoimpl.SizeCache
-}
-
-func (x *RunCommandResponse) Reset() {
-	*x = RunCommandResponse{}
-	mi := &file_pattern_lab_proto_msgTypes[28]
-	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
-	ms.StoreMessageInfo(mi)
-}
-
-func (x *RunCommandResponse) String() string {
-	return protoimpl.X.MessageStringOf(x)
-}
-
-func (*RunCommandResponse) ProtoMessage() {}
-
-func (x *RunCommandResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_pattern_lab_proto_msgTypes[28]
-	if x != nil {
-		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
-		if ms.LoadMessageInfo() == nil {
-			ms.StoreMessageInfo(mi)
-		}
-		return ms
-	}
-	return mi.MessageOf(x)
-}
-
-// Deprecated: Use RunCommandResponse.ProtoReflect.Descriptor instead.
-func (*RunCommandResponse) Descriptor() ([]byte, []int) {
-	return file_pattern_lab_proto_rawDescGZIP(), []int{28}
-}
-
-func (x *RunCommandResponse) GetData() *PatternResponse {
-	if x != nil {
-		return x.Data
-	}
-	return nil
-}
-
-type RunIteratorRequest struct {
-	state         protoimpl.MessageState `protogen:"open.v1"`
-	Input         string                 `protobuf:"bytes,1,opt,name=input,proto3" json:"input,omitempty"`
-	unknownFields protoimpl.UnknownFields
-	sizeCache     protoimpl.SizeCache
-}
-
-func (x *RunIteratorRequest) Reset() {
-	*x = RunIteratorRequest{}
-	mi := &file_pattern_lab_proto_msgTypes[29]
-	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
-	ms.StoreMessageInfo(mi)
-}
-
-func (x *RunIteratorRequest) String() string {
-	return protoimpl.X.MessageStringOf(x)
-}
-
-func (*RunIteratorRequest) ProtoMessage() {}
-
-func (x *RunIteratorRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_pattern_lab_proto_msgTypes[29]
-	if x != nil {
-		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
-		if ms.LoadMessageInfo() == nil {
-			ms.StoreMessageInfo(mi)
-		}
-		return ms
-	}
-	return mi.MessageOf(x)
-}
-
-// Deprecated: Use RunIteratorRequest.ProtoReflect.Descriptor instead.
-func (*RunIteratorRequest) Descriptor() ([]byte, []int) {
-	return file_pattern_lab_proto_rawDescGZIP(), []int{29}
-}
-
-func (x *RunIteratorRequest) GetInput() string {
-	if x != nil {
-		return x.Input
-	}
-	return ""
-}
-
-type RunIteratorResponse struct {
-	state         protoimpl.MessageState `protogen:"open.v1"`
-	Data          *PatternResponse       `protobuf:"bytes,1,opt,name=data,proto3" json:"data,omitempty"`
-	unknownFields protoimpl.UnknownFields
-	sizeCache     protoimpl.SizeCache
-}
-
-func (x *RunIteratorResponse) Reset() {
-	*x = RunIteratorResponse{}
-	mi := &file_pattern_lab_proto_msgTypes[30]
-	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
-	ms.StoreMessageInfo(mi)
-}
-
-func (x *RunIteratorResponse) String() string {
-	return protoimpl.X.MessageStringOf(x)
-}
-
-func (*RunIteratorResponse) ProtoMessage() {}
-
-func (x *RunIteratorResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_pattern_lab_proto_msgTypes[30]
-	if x != nil {
-		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
-		if ms.LoadMessageInfo() == nil {
-			ms.StoreMessageInfo(mi)
-		}
-		return ms
-	}
-	return mi.MessageOf(x)
-}
-
-// Deprecated: Use RunIteratorResponse.ProtoReflect.Descriptor instead.
-func (*RunIteratorResponse) Descriptor() ([]byte, []int) {
-	return file_pattern_lab_proto_rawDescGZIP(), []int{30}
-}
-
-func (x *RunIteratorResponse) GetData() *PatternResponse {
-	if x != nil {
-		return x.Data
-	}
-	return nil
-}
-
-type RunMediatorRequest struct {
-	state         protoimpl.MessageState `protogen:"open.v1"`
-	Input         string                 `protobuf:"bytes,1,opt,name=input,proto3" json:"input,omitempty"`
-	unknownFields protoimpl.UnknownFields
-	sizeCache     protoimpl.SizeCache
-}
-
-func (x *RunMediatorRequest) Reset() {
-	*x = RunMediatorRequest{}
-	mi := &file_pattern_lab_proto_msgTypes[31]
-	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
-	ms.StoreMessageInfo(mi)
-}
-
-func (x *RunMediatorRequest) String() string {
-	return protoimpl.X.MessageStringOf(x)
-}
-
-func (*RunMediatorRequest) ProtoMessage() {}
-
-func (x *RunMediatorRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_pattern_lab_proto_msgTypes[31]
-	if x != nil {
-		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
-		if ms.LoadMessageInfo() == nil {
-			ms.StoreMessageInfo(mi)
-		}
-		return ms
-	}
-	return mi.MessageOf(x)
-}
-
-// Deprecated: Use RunMediatorRequest.ProtoReflect.Descriptor instead.
-func (*RunMediatorRequest) Descriptor() ([]byte, []int) {
-	return file_pattern_lab_proto_rawDescGZIP(), []int{31}
-}
-
-func (x *RunMediatorRequest) GetInput() string {
-	if x != nil {
-		return x.Input
-	}
-	return ""
-}
-
-type RunMediatorResponse struct {
-	state         protoimpl.MessageState `protogen:"open.v1"`
-	Data          *PatternResponse       `protobuf:"bytes,1,opt,name=data,proto3" json:"data,omitempty"`
-	unknownFields protoimpl.UnknownFields
-	sizeCache     protoimpl.SizeCache
-}
-
-func (x *RunMediatorResponse) Reset() {
-	*x = RunMediatorResponse{}
-	mi := &file_pattern_lab_proto_msgTypes[32]
-	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
-	ms.StoreMessageInfo(mi)
-}
-
-func (x *RunMediatorResponse) String() string {
-	return protoimpl.X.MessageStringOf(x)
-}
-
-func (*RunMediatorResponse) ProtoMessage() {}
-
-func (x *RunMediatorResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_pattern_lab_proto_msgTypes[32]
-	if x != nil {
-		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
-		if ms.LoadMessageInfo() == nil {
-			ms.StoreMessageInfo(mi)
-		}
-		return ms
-	}
-	return mi.MessageOf(x)
-}
-
-// Deprecated: Use RunMediatorResponse.ProtoReflect.Descriptor instead.
-func (*RunMediatorResponse) Descriptor() ([]byte, []int) {
-	return file_pattern_lab_proto_rawDescGZIP(), []int{32}
-}
-
-func (x *RunMediatorResponse) GetData() *PatternResponse {
-	if x != nil {
-		return x.Data
-	}
-	return nil
-}
-
-type RunMementoRequest struct {
-	state         protoimpl.MessageState `protogen:"open.v1"`
-	Input         string                 `protobuf:"bytes,1,opt,name=input,proto3" json:"input,omitempty"`
-	unknownFields protoimpl.UnknownFields
-	sizeCache     protoimpl.SizeCache
-}
-
-func (x *RunMementoRequest) Reset() {
-	*x = RunMementoRequest{}
-	mi := &file_pattern_lab_proto_msgTypes[33]
-	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
-	ms.StoreMessageInfo(mi)
-}
-
-func (x *RunMementoRequest) String() string {
-	return protoimpl.X.MessageStringOf(x)
-}
-
-func (*RunMementoRequest) ProtoMessage() {}
-
-func (x *RunMementoRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_pattern_lab_proto_msgTypes[33]
-	if x != nil {
-		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
-		if ms.LoadMessageInfo() == nil {
-			ms.StoreMessageInfo(mi)
-		}
-		return ms
-	}
-	return mi.MessageOf(x)
-}
-
-// Deprecated: Use RunMementoRequest.ProtoReflect.Descriptor instead.
-func (*RunMementoRequest) Descriptor() ([]byte, []int) {
-	return file_pattern_lab_proto_rawDescGZIP(), []int{33}
-}
-
-func (x *RunMementoRequest) GetInput() string {
-	if x != nil {
-		return x.Input
-	}
-	return ""
-}
-
-type RunMementoResponse struct {
-	state         protoimpl.MessageState `protogen:"open.v1"`
-	Data          *PatternResponse       `protobuf:"bytes,1,opt,name=data,proto3" json:"data,omitempty"`
-	unknownFields protoimpl.UnknownFields
-	sizeCache     protoimpl.SizeCache
-}
-
-func (x *RunMementoResponse) Reset() {
-	*x = RunMementoResponse{}
-	mi := &file_pattern_lab_proto_msgTypes[34]
-	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
-	ms.StoreMessageInfo(mi)
-}
-
-func (x *RunMementoResponse) String() string {
-	return protoimpl.X.MessageStringOf(x)
-}
-
-func (*RunMementoResponse) ProtoMessage() {}
-
-func (x *RunMementoResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_pattern_lab_proto_msgTypes[34]
-	if x != nil {
-		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
-		if ms.LoadMessageInfo() == nil {
-			ms.StoreMessageInfo(mi)
-		}
-		return ms
-	}
-	return mi.MessageOf(x)
-}
-
-// Deprecated: Use RunMementoResponse.ProtoReflect.Descriptor instead.
-func (*RunMementoResponse) Descriptor() ([]byte, []int) {
-	return file_pattern_lab_proto_rawDescGZIP(), []int{34}
-}
-
-func (x *RunMementoResponse) GetData() *PatternResponse {
-	if x != nil {
-		return x.Data
-	}
-	return nil
-}
-
-type RunObserverRequest struct {
-	state         protoimpl.MessageState `protogen:"open.v1"`
-	Input         string                 `protobuf:"bytes,1,opt,name=input,proto3" json:"input,omitempty"`
-	unknownFields protoimpl.UnknownFields
-	sizeCache     protoimpl.SizeCache
-}
-
-func (x *RunObserverRequest) Reset() {
-	*x = RunObserverRequest{}
-	mi := &file_pattern_lab_proto_msgTypes[35]
-	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
-	ms.StoreMessageInfo(mi)
-}
-
-func (x *RunObserverRequest) String() string {
-	return protoimpl.X.MessageStringOf(x)
-}
-
-func (*RunObserverRequest) ProtoMessage() {}
-
-func (x *RunObserverRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_pattern_lab_proto_msgTypes[35]
-	if x != nil {
-		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
-		if ms.LoadMessageInfo() == nil {
-			ms.StoreMessageInfo(mi)
-		}
-		return ms
-	}
-	return mi.MessageOf(x)
-}
-
-// Deprecated: Use RunObserverRequest.ProtoReflect.Descriptor instead.
-func (*RunObserverRequest) Descriptor() ([]byte, []int) {
-	return file_pattern_lab_proto_rawDescGZIP(), []int{35}
-}
-
-func (x *RunObserverRequest) GetInput() string {
-	if x != nil {
-		return x.Input
-	}
-	return ""
-}
-
-type RunObserverResponse struct {
-	state         protoimpl.MessageState `protogen:"open.v1"`
-	Data          *PatternResponse       `protobuf:"bytes,1,opt,name=data,proto3" json:"data,omitempty"`
-	unknownFields protoimpl.UnknownFields
-	sizeCache     protoimpl.SizeCache
-}
-
-func (x *RunObserverResponse) Reset() {
-	*x = RunObserverResponse{}
-	mi := &file_pattern_lab_proto_msgTypes[36]
-	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
-	ms.StoreMessageInfo(mi)
-}
-
-func (x *RunObserverResponse) String() string {
-	return protoimpl.X.MessageStringOf(x)
-}
-
-func (*RunObserverResponse) ProtoMessage() {}
-
-func (x *RunObserverResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_pattern_lab_proto_msgTypes[36]
-	if x != nil {
-		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
-		if ms.LoadMessageInfo() == nil {
-			ms.StoreMessageInfo(mi)
-		}
-		return ms
-	}
-	return mi.MessageOf(x)
-}
-
-// Deprecated: Use RunObserverResponse.ProtoReflect.Descriptor instead.
-func (*RunObserverResponse) Descriptor() ([]byte, []int) {
-	return file_pattern_lab_proto_rawDescGZIP(), []int{36}
-}
-
-func (x *RunObserverResponse) GetData() *PatternResponse {
-	if x != nil {
-		return x.Data
-	}
-	return nil
-}
-
-type RunStateRequest struct {
-	state         protoimpl.MessageState `protogen:"open.v1"`
-	Input         string                 `protobuf:"bytes,1,opt,name=input,proto3" json:"input,omitempty"`
-	unknownFields protoimpl.UnknownFields
-	sizeCache     protoimpl.SizeCache
-}
-
-func (x *RunStateRequest) Reset() {
-	*x = RunStateRequest{}
-	mi := &file_pattern_lab_proto_msgTypes[37]
-	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
-	ms.StoreMessageInfo(mi)
-}
-
-func (x *RunStateRequest) String() string {
-	return protoimpl.X.MessageStringOf(x)
-}
-
-func (*RunStateRequest) ProtoMessage() {}
-
-func (x *RunStateRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_pattern_lab_proto_msgTypes[37]
-	if x != nil {
-		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
-		if ms.LoadMessageInfo() == nil {
-			ms.StoreMessageInfo(mi)
-		}
-		return ms
-	}
-	return mi.MessageOf(x)
-}
-
-// Deprecated: Use RunStateRequest.ProtoReflect.Descriptor instead.
-func (*RunStateRequest) Descriptor() ([]byte, []int) {
-	return file_pattern_lab_proto_rawDescGZIP(), []int{37}
-}
-
-func (x *RunStateRequest) GetInput() string {
-	if x != nil {
-		return x.Input
-	}
-	return ""
-}
-
-type RunStateResponse struct {
-	state         protoimpl.MessageState `protogen:"open.v1"`
-	Data          *PatternResponse       `protobuf:"bytes,1,opt,name=data,proto3" json:"data,omitempty"`
-	unknownFields protoimpl.UnknownFields
-	sizeCache     protoimpl.SizeCache
-}
-
-func (x *RunStateResponse) Reset() {
-	*x = RunStateResponse{}
-	mi := &file_pattern_lab_proto_msgTypes[38]
-	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
-	ms.StoreMessageInfo(mi)
-}
-
-func (x *RunStateResponse) String() string {
-	return protoimpl.X.MessageStringOf(x)
-}
-
-func (*RunStateResponse) ProtoMessage() {}
-
-func (x *RunStateResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_pattern_lab_proto_msgTypes[38]
-	if x != nil {
-		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
-		if ms.LoadMessageInfo() == nil {
-			ms.StoreMessageInfo(mi)
-		}
-		return ms
-	}
-	return mi.MessageOf(x)
-}
-
-// Deprecated: Use RunStateResponse.ProtoReflect.Descriptor instead.
-func (*RunStateResponse) Descriptor() ([]byte, []int) {
-	return file_pattern_lab_proto_rawDescGZIP(), []int{38}
-}
-
-func (x *RunStateResponse) GetData() *PatternResponse {
-	if x != nil {
-		return x.Data
-	}
-	return nil
-}
-
-type RunStrategyRequest struct {
-	state         protoimpl.MessageState `protogen:"open.v1"`
-	Input         string                 `protobuf:"bytes,1,opt,name=input,proto3" json:"input,omitempty"`
-	unknownFields protoimpl.UnknownFields
-	sizeCache     protoimpl.SizeCache
-}
-
-func (x *RunStrategyRequest) Reset() {
-	*x = RunStrategyRequest{}
-	mi := &file_pattern_lab_proto_msgTypes[39]
-	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
-	ms.StoreMessageInfo(mi)
-}
-
-func (x *RunStrategyRequest) String() string {
-	return protoimpl.X.MessageStringOf(x)
-}
-
-func (*RunStrategyRequest) ProtoMessage() {}
-
-func (x *RunStrategyRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_pattern_lab_proto_msgTypes[39]
-	if x != nil {
-		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
-		if ms.LoadMessageInfo() == nil {
-			ms.StoreMessageInfo(mi)
-		}
-		return ms
-	}
-	return mi.MessageOf(x)
-}
-
-// Deprecated: Use RunStrategyRequest.ProtoReflect.Descriptor instead.
-func (*RunStrategyRequest) Descriptor() ([]byte, []int) {
-	return file_pattern_lab_proto_rawDescGZIP(), []int{39}
-}
-
-func (x *RunStrategyRequest) GetInput() string {
-	if x != nil {
-		return x.Input
-	}
-	return ""
-}
-
-type RunStrategyResponse struct {
-	state         protoimpl.MessageState `protogen:"open.v1"`
-	Data          *PatternResponse       `protobuf:"bytes,1,opt,name=data,proto3" json:"data,omitempty"`
-	unknownFields protoimpl.UnknownFields
-	sizeCache     protoimpl.SizeCache
-}
-
-func (x *RunStrategyResponse) Reset() {
-	*x = RunStrategyResponse{}
-	mi := &file_pattern_lab_proto_msgTypes[40]
-	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
-	ms.StoreMessageInfo(mi)
-}
-
-func (x *RunStrategyResponse) String() string {
-	return protoimpl.X.MessageStringOf(x)
-}
-
-func (*RunStrategyResponse) ProtoMessage() {}
-
-func (x *RunStrategyResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_pattern_lab_proto_msgTypes[40]
-	if x != nil {
-		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
-		if ms.LoadMessageInfo() == nil {
-			ms.StoreMessageInfo(mi)
-		}
-		return ms
-	}
-	return mi.MessageOf(x)
-}
-
-// Deprecated: Use RunStrategyResponse.ProtoReflect.Descriptor instead.
-func (*RunStrategyResponse) Descriptor() ([]byte, []int) {
-	return file_pattern_lab_proto_rawDescGZIP(), []int{40}
-}
-
-func (x *RunStrategyResponse) GetData() *PatternResponse {
-	if x != nil {
-		return x.Data
-	}
-	return nil
-}
-
-type RunTemplateMethodRequest struct {
-	state         protoimpl.MessageState `protogen:"open.v1"`
-	Input         string                 `protobuf:"bytes,1,opt,name=input,proto3" json:"input,omitempty"`
-	unknownFields protoimpl.UnknownFields
-	sizeCache     protoimpl.SizeCache
-}
-
-func (x *RunTemplateMethodRequest) Reset() {
-	*x = RunTemplateMethodRequest{}
-	mi := &file_pattern_lab_proto_msgTypes[41]
-	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
-	ms.StoreMessageInfo(mi)
-}
-
-func (x *RunTemplateMethodRequest) String() string {
-	return protoimpl.X.MessageStringOf(x)
-}
-
-func (*RunTemplateMethodRequest) ProtoMessage() {}
-
-func (x *RunTemplateMethodRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_pattern_lab_proto_msgTypes[41]
-	if x != nil {
-		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
-		if ms.LoadMessageInfo() == nil {
-			ms.StoreMessageInfo(mi)
-		}
-		return ms
-	}
-	return mi.MessageOf(x)
-}
-
-// Deprecated: Use RunTemplateMethodRequest.ProtoReflect.Descriptor instead.
-func (*RunTemplateMethodRequest) Descriptor() ([]byte, []int) {
-	return file_pattern_lab_proto_rawDescGZIP(), []int{41}
-}
-
-func (x *RunTemplateMethodRequest) GetInput() string {
-	if x != nil {
-		return x.Input
-	}
-	return ""
-}
-
-type RunTemplateMethodResponse struct {
-	state         protoimpl.MessageState `protogen:"open.v1"`
-	Data          *PatternResponse       `protobuf:"bytes,1,opt,name=data,proto3" json:"data,omitempty"`
-	unknownFields protoimpl.UnknownFields
-	sizeCache     protoimpl.SizeCache
-}
-
-func (x *RunTemplateMethodResponse) Reset() {
-	*x = RunTemplateMethodResponse{}
-	mi := &file_pattern_lab_proto_msgTypes[42]
-	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
-	ms.StoreMessageInfo(mi)
-}
-
-func (x *RunTemplateMethodResponse) String() string {
-	return protoimpl.X.MessageStringOf(x)
-}
-
-func (*RunTemplateMethodResponse) ProtoMessage() {}
-
-func (x *RunTemplateMethodResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_pattern_lab_proto_msgTypes[42]
-	if x != nil {
-		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
-		if ms.LoadMessageInfo() == nil {
-			ms.StoreMessageInfo(mi)
-		}
-		return ms
-	}
-	return mi.MessageOf(x)
-}
-
-// Deprecated: Use RunTemplateMethodResponse.ProtoReflect.Descriptor instead.
-func (*RunTemplateMethodResponse) Descriptor() ([]byte, []int) {
-	return file_pattern_lab_proto_rawDescGZIP(), []int{42}
-}
-
-func (x *RunTemplateMethodResponse) GetData() *PatternResponse {
-	if x != nil {
-		return x.Data
-	}
-	return nil
-}
-
-type RunVisitorRequest struct {
-	state         protoimpl.MessageState `protogen:"open.v1"`
-	Input         string                 `protobuf:"bytes,1,opt,name=input,proto3" json:"input,omitempty"`
-	unknownFields protoimpl.UnknownFields
-	sizeCache     protoimpl.SizeCache
-}
-
-func (x *RunVisitorRequest) Reset() {
-	*x = RunVisitorRequest{}
-	mi := &file_pattern_lab_proto_msgTypes[43]
-	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
-	ms.StoreMessageInfo(mi)
-}
-
-func (x *RunVisitorRequest) String() string {
-	return protoimpl.X.MessageStringOf(x)
-}
-
-func (*RunVisitorRequest) ProtoMessage() {}
-
-func (x *RunVisitorRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_pattern_lab_proto_msgTypes[43]
-	if x != nil {
-		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
-		if ms.LoadMessageInfo() == nil {
-			ms.StoreMessageInfo(mi)
-		}
-		return ms
-	}
-	return mi.MessageOf(x)
-}
-
-// Deprecated: Use RunVisitorRequest.ProtoReflect.Descriptor instead.
-func (*RunVisitorRequest) Descriptor() ([]byte, []int) {
-	return file_pattern_lab_proto_rawDescGZIP(), []int{43}
-}
-
-func (x *RunVisitorRequest) GetInput() string {
-	if x != nil {
-		return x.Input
-	}
-	return ""
-}
-
-type RunVisitorResponse struct {
-	state         protoimpl.MessageState `protogen:"open.v1"`
-	Data          *PatternResponse       `protobuf:"bytes,1,opt,name=data,proto3" json:"data,omitempty"`
-	unknownFields protoimpl.UnknownFields
-	sizeCache     protoimpl.SizeCache
-}
-
-func (x *RunVisitorResponse) Reset() {
-	*x = RunVisitorResponse{}
-	mi := &file_pattern_lab_proto_msgTypes[44]
-	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
-	ms.StoreMessageInfo(mi)
-}
-
-func (x *RunVisitorResponse) String() string {
-	return protoimpl.X.MessageStringOf(x)
-}
-
-func (*RunVisitorResponse) ProtoMessage() {}
-
-func (x *RunVisitorResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_pattern_lab_proto_msgTypes[44]
-	if x != nil {
-		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
-		if ms.LoadMessageInfo() == nil {
-			ms.StoreMessageInfo(mi)
-		}
-		return ms
-	}
-	return mi.MessageOf(x)
-}
-
-// Deprecated: Use RunVisitorResponse.ProtoReflect.Descriptor instead.
-func (*RunVisitorResponse) Descriptor() ([]byte, []int) {
-	return file_pattern_lab_proto_rawDescGZIP(), []int{44}
-}
-
-func (x *RunVisitorResponse) GetData() *PatternResponse {
-	if x != nil {
-		return x.Data
+		return x.Meta
 	}
 	return nil
 }
@@ -2061,133 +713,88 @@ var File_pattern_lab_proto protoreflect.FileDescriptor
 
 const file_pattern_lab_proto_rawDesc = "" +
 	"\n" +
-	"\x11pattern_lab.proto\x12\rpatternlab.v1\"\xf9\x01\n" +
-	"\x0fPatternResponse\x12!\n" +
-	"\fpattern_name\x18\x01 \x01(\tR\vpatternName\x12\x1a\n" +
-	"\bcategory\x18\x02 \x01(\tR\bcategory\x12\x14\n" +
-	"\x05input\x18\x03 \x01(\tR\x05input\x12\x16\n" +
-	"\x06result\x18\x04 \x01(\tR\x06result\x12\x19\n" +
-	"\btrace_id\x18\x05 \x01(\tR\atraceId\x12!\n" +
-	"\fstorage_used\x18\x06 \x01(\tR\vstorageUsed\x12\x1d\n" +
+	"\x11pattern_lab.proto\x12\rpatternlab.v1\"\x8e\x01\n" +
+	"\x11AccountingContext\x12\x1b\n" +
+	"\ttenant_id\x18\x01 \x01(\tR\btenantId\x12\x19\n" +
+	"\bactor_id\x18\x02 \x01(\tR\aactorId\x12\x1a\n" +
+	"\bcurrency\x18\x03 \x01(\tR\bcurrency\x12%\n" +
+	"\x0ecorrelation_id\x18\x04 \x01(\tR\rcorrelationId\"r\n" +
+	"\vJournalLine\x12!\n" +
+	"\faccount_code\x18\x01 \x01(\tR\vaccountCode\x12\x14\n" +
+	"\x05debit\x18\x02 \x01(\x01R\x05debit\x12\x16\n" +
+	"\x06credit\x18\x03 \x01(\x01R\x06credit\x12\x12\n" +
+	"\x04memo\x18\x04 \x01(\tR\x04memo\"\xc7\x01\n" +
+	"\fJournalDraft\x12\x19\n" +
+	"\bdraft_id\x18\x01 \x01(\tR\adraftId\x12\x17\n" +
+	"\adoc_ref\x18\x02 \x01(\tR\x06docRef\x12!\n" +
+	"\fjournal_type\x18\x03 \x01(\tR\vjournalType\x12\x16\n" +
+	"\x06period\x18\x04 \x01(\tR\x06period\x120\n" +
+	"\x05lines\x18\x05 \x03(\v2\x1a.patternlab.v1.JournalLineR\x05lines\x12\x16\n" +
+	"\x06status\x18\x06 \x01(\tR\x06status\"|\n" +
+	"\x0ePostingRequest\x12\x17\n" +
+	"\adoc_ref\x18\x01 \x01(\tR\x06docRef\x12\x19\n" +
+	"\bdraft_id\x18\x02 \x01(\tR\adraftId\x12\x1a\n" +
+	"\bdeferred\x18\x03 \x01(\bR\bdeferred\x12\x1a\n" +
+	"\bstrategy\x18\x04 \x01(\tR\bstrategy\"-\n" +
+	"\x13TrialBalanceRequest\x12\x16\n" +
+	"\x06period\x18\x01 \x01(\tR\x06period\"O\n" +
+	"\x12LedgerQueryRequest\x12!\n" +
+	"\faccount_code\x18\x01 \x01(\tR\vaccountCode\x12\x16\n" +
+	"\x06period\x18\x02 \x01(\tR\x06period\"\x98\x02\n" +
+	"\x10AccountingResult\x12\x1d\n" +
 	"\n" +
-	"cache_used\x18\a \x01(\tR\tcacheUsed\x12\x1c\n" +
-	"\ttimestamp\x18\b \x01(\tR\ttimestamp\"1\n" +
-	"\x19RunAbstractFactoryRequest\x12\x14\n" +
-	"\x05input\x18\x01 \x01(\tR\x05input\"P\n" +
-	"\x1aRunAbstractFactoryResponse\x122\n" +
-	"\x04data\x18\x01 \x01(\v2\x1e.patternlab.v1.PatternResponseR\x04data\")\n" +
-	"\x11RunBuilderRequest\x12\x14\n" +
-	"\x05input\x18\x01 \x01(\tR\x05input\"H\n" +
-	"\x12RunBuilderResponse\x122\n" +
-	"\x04data\x18\x01 \x01(\v2\x1e.patternlab.v1.PatternResponseR\x04data\"/\n" +
-	"\x17RunFactoryMethodRequest\x12\x14\n" +
-	"\x05input\x18\x01 \x01(\tR\x05input\"N\n" +
-	"\x18RunFactoryMethodResponse\x122\n" +
-	"\x04data\x18\x01 \x01(\v2\x1e.patternlab.v1.PatternResponseR\x04data\"+\n" +
-	"\x13RunPrototypeRequest\x12\x14\n" +
-	"\x05input\x18\x01 \x01(\tR\x05input\"J\n" +
-	"\x14RunPrototypeResponse\x122\n" +
-	"\x04data\x18\x01 \x01(\v2\x1e.patternlab.v1.PatternResponseR\x04data\"+\n" +
-	"\x13RunSingletonRequest\x12\x14\n" +
-	"\x05input\x18\x01 \x01(\tR\x05input\"J\n" +
-	"\x14RunSingletonResponse\x122\n" +
-	"\x04data\x18\x01 \x01(\v2\x1e.patternlab.v1.PatternResponseR\x04data\")\n" +
-	"\x11RunAdapterRequest\x12\x14\n" +
-	"\x05input\x18\x01 \x01(\tR\x05input\"H\n" +
-	"\x12RunAdapterResponse\x122\n" +
-	"\x04data\x18\x01 \x01(\v2\x1e.patternlab.v1.PatternResponseR\x04data\"(\n" +
-	"\x10RunBridgeRequest\x12\x14\n" +
-	"\x05input\x18\x01 \x01(\tR\x05input\"G\n" +
-	"\x11RunBridgeResponse\x122\n" +
-	"\x04data\x18\x01 \x01(\v2\x1e.patternlab.v1.PatternResponseR\x04data\"+\n" +
-	"\x13RunCompositeRequest\x12\x14\n" +
-	"\x05input\x18\x01 \x01(\tR\x05input\"J\n" +
-	"\x14RunCompositeResponse\x122\n" +
-	"\x04data\x18\x01 \x01(\v2\x1e.patternlab.v1.PatternResponseR\x04data\"+\n" +
-	"\x13RunDecoratorRequest\x12\x14\n" +
-	"\x05input\x18\x01 \x01(\tR\x05input\"J\n" +
-	"\x14RunDecoratorResponse\x122\n" +
-	"\x04data\x18\x01 \x01(\v2\x1e.patternlab.v1.PatternResponseR\x04data\"(\n" +
-	"\x10RunFacadeRequest\x12\x14\n" +
-	"\x05input\x18\x01 \x01(\tR\x05input\"G\n" +
-	"\x11RunFacadeResponse\x122\n" +
-	"\x04data\x18\x01 \x01(\v2\x1e.patternlab.v1.PatternResponseR\x04data\"+\n" +
-	"\x13RunFlyweightRequest\x12\x14\n" +
-	"\x05input\x18\x01 \x01(\tR\x05input\"J\n" +
-	"\x14RunFlyweightResponse\x122\n" +
-	"\x04data\x18\x01 \x01(\v2\x1e.patternlab.v1.PatternResponseR\x04data\"'\n" +
-	"\x0fRunProxyRequest\x12\x14\n" +
-	"\x05input\x18\x01 \x01(\tR\x05input\"F\n" +
-	"\x10RunProxyResponse\x122\n" +
-	"\x04data\x18\x01 \x01(\v2\x1e.patternlab.v1.PatternResponseR\x04data\"7\n" +
-	"\x1fRunChainOfResponsibilityRequest\x12\x14\n" +
-	"\x05input\x18\x01 \x01(\tR\x05input\"V\n" +
-	" RunChainOfResponsibilityResponse\x122\n" +
-	"\x04data\x18\x01 \x01(\v2\x1e.patternlab.v1.PatternResponseR\x04data\")\n" +
-	"\x11RunCommandRequest\x12\x14\n" +
-	"\x05input\x18\x01 \x01(\tR\x05input\"H\n" +
-	"\x12RunCommandResponse\x122\n" +
-	"\x04data\x18\x01 \x01(\v2\x1e.patternlab.v1.PatternResponseR\x04data\"*\n" +
-	"\x12RunIteratorRequest\x12\x14\n" +
-	"\x05input\x18\x01 \x01(\tR\x05input\"I\n" +
-	"\x13RunIteratorResponse\x122\n" +
-	"\x04data\x18\x01 \x01(\v2\x1e.patternlab.v1.PatternResponseR\x04data\"*\n" +
-	"\x12RunMediatorRequest\x12\x14\n" +
-	"\x05input\x18\x01 \x01(\tR\x05input\"I\n" +
-	"\x13RunMediatorResponse\x122\n" +
-	"\x04data\x18\x01 \x01(\v2\x1e.patternlab.v1.PatternResponseR\x04data\")\n" +
-	"\x11RunMementoRequest\x12\x14\n" +
-	"\x05input\x18\x01 \x01(\tR\x05input\"H\n" +
-	"\x12RunMementoResponse\x122\n" +
-	"\x04data\x18\x01 \x01(\v2\x1e.patternlab.v1.PatternResponseR\x04data\"*\n" +
-	"\x12RunObserverRequest\x12\x14\n" +
-	"\x05input\x18\x01 \x01(\tR\x05input\"I\n" +
-	"\x13RunObserverResponse\x122\n" +
-	"\x04data\x18\x01 \x01(\v2\x1e.patternlab.v1.PatternResponseR\x04data\"'\n" +
-	"\x0fRunStateRequest\x12\x14\n" +
-	"\x05input\x18\x01 \x01(\tR\x05input\"F\n" +
-	"\x10RunStateResponse\x122\n" +
-	"\x04data\x18\x01 \x01(\v2\x1e.patternlab.v1.PatternResponseR\x04data\"*\n" +
-	"\x12RunStrategyRequest\x12\x14\n" +
-	"\x05input\x18\x01 \x01(\tR\x05input\"I\n" +
-	"\x13RunStrategyResponse\x122\n" +
-	"\x04data\x18\x01 \x01(\v2\x1e.patternlab.v1.PatternResponseR\x04data\"0\n" +
-	"\x18RunTemplateMethodRequest\x12\x14\n" +
-	"\x05input\x18\x01 \x01(\tR\x05input\"O\n" +
-	"\x19RunTemplateMethodResponse\x122\n" +
-	"\x04data\x18\x01 \x01(\v2\x1e.patternlab.v1.PatternResponseR\x04data\")\n" +
-	"\x11RunVisitorRequest\x12\x14\n" +
-	"\x05input\x18\x01 \x01(\tR\x05input\"H\n" +
-	"\x12RunVisitorResponse\x122\n" +
-	"\x04data\x18\x01 \x01(\v2\x1e.patternlab.v1.PatternResponseR\x04data2\xb6\x0f\n" +
-	"\x11PatternLabService\x12i\n" +
-	"\x12RunAbstractFactory\x12(.patternlab.v1.RunAbstractFactoryRequest\x1a).patternlab.v1.RunAbstractFactoryResponse\x12Q\n" +
+	"journal_no\x18\x01 \x01(\tR\tjournalNo\x12\x16\n" +
+	"\x06status\x18\x02 \x01(\tR\x06status\x12\x16\n" +
+	"\x06debits\x18\x03 \x01(\x01R\x06debits\x12\x18\n" +
+	"\acredits\x18\x04 \x01(\x01R\acredits\x12\x1b\n" +
+	"\tposted_at\x18\x05 \x01(\tR\bpostedAt\x12 \n" +
+	"\vvalidations\x18\x06 \x03(\tR\vvalidations\x12\x1a\n" +
+	"\bmessages\x18\a \x03(\tR\bmessages\x12!\n" +
+	"\fstorage_used\x18\b \x01(\tR\vstorageUsed\x12\x1d\n" +
 	"\n" +
-	"RunBuilder\x12 .patternlab.v1.RunBuilderRequest\x1a!.patternlab.v1.RunBuilderResponse\x12c\n" +
-	"\x10RunFactoryMethod\x12&.patternlab.v1.RunFactoryMethodRequest\x1a'.patternlab.v1.RunFactoryMethodResponse\x12W\n" +
-	"\fRunPrototype\x12\".patternlab.v1.RunPrototypeRequest\x1a#.patternlab.v1.RunPrototypeResponse\x12W\n" +
-	"\fRunSingleton\x12\".patternlab.v1.RunSingletonRequest\x1a#.patternlab.v1.RunSingletonResponse\x12Q\n" +
+	"cache_used\x18\t \x01(\tR\tcacheUsed\"\x8b\x01\n" +
+	"\x14PatternExecutionMeta\x12#\n" +
+	"\rpatterns_used\x18\x01 \x03(\tR\fpatternsUsed\x12%\n" +
+	"\x0edecision_trace\x18\x02 \x03(\tR\rdecisionTrace\x12'\n" +
+	"\x0fexecution_stage\x18\x03 \x01(\tR\x0eexecutionStage\"\xe8\x02\n" +
+	"\x11RunPatternRequest\x12:\n" +
+	"\acontext\x18\x01 \x01(\v2 .patternlab.v1.AccountingContextR\acontext\x121\n" +
+	"\x05draft\x18\x02 \x01(\v2\x1b.patternlab.v1.JournalDraftR\x05draft\x127\n" +
+	"\aposting\x18\x03 \x01(\v2\x1d.patternlab.v1.PostingRequestR\aposting\x12G\n" +
+	"\rtrial_balance\x18\x04 \x01(\v2\".patternlab.v1.TrialBalanceRequestR\ftrialBalance\x12D\n" +
+	"\fledger_query\x18\x05 \x01(\v2!.patternlab.v1.LedgerQueryRequestR\vledgerQuery\x12\x1c\n" +
+	"\toperation\x18\x06 \x01(\tR\toperation\"\x82\x01\n" +
+	"\x12RunPatternResponse\x123\n" +
+	"\x04data\x18\x01 \x01(\v2\x1f.patternlab.v1.AccountingResultR\x04data\x127\n" +
+	"\x04meta\x18\x02 \x01(\v2#.patternlab.v1.PatternExecutionMetaR\x04meta2\xe0\x0e\n" +
+	"\x11PatternLabService\x12Y\n" +
+	"\x12RunAbstractFactory\x12 .patternlab.v1.RunPatternRequest\x1a!.patternlab.v1.RunPatternResponse\x12Q\n" +
 	"\n" +
-	"RunAdapter\x12 .patternlab.v1.RunAdapterRequest\x1a!.patternlab.v1.RunAdapterResponse\x12N\n" +
-	"\tRunBridge\x12\x1f.patternlab.v1.RunBridgeRequest\x1a .patternlab.v1.RunBridgeResponse\x12W\n" +
-	"\fRunComposite\x12\".patternlab.v1.RunCompositeRequest\x1a#.patternlab.v1.RunCompositeResponse\x12W\n" +
-	"\fRunDecorator\x12\".patternlab.v1.RunDecoratorRequest\x1a#.patternlab.v1.RunDecoratorResponse\x12N\n" +
-	"\tRunFacade\x12\x1f.patternlab.v1.RunFacadeRequest\x1a .patternlab.v1.RunFacadeResponse\x12W\n" +
-	"\fRunFlyweight\x12\".patternlab.v1.RunFlyweightRequest\x1a#.patternlab.v1.RunFlyweightResponse\x12K\n" +
-	"\bRunProxy\x12\x1e.patternlab.v1.RunProxyRequest\x1a\x1f.patternlab.v1.RunProxyResponse\x12{\n" +
-	"\x18RunChainOfResponsibility\x12..patternlab.v1.RunChainOfResponsibilityRequest\x1a/.patternlab.v1.RunChainOfResponsibilityResponse\x12Q\n" +
+	"RunBuilder\x12 .patternlab.v1.RunPatternRequest\x1a!.patternlab.v1.RunPatternResponse\x12W\n" +
+	"\x10RunFactoryMethod\x12 .patternlab.v1.RunPatternRequest\x1a!.patternlab.v1.RunPatternResponse\x12S\n" +
+	"\fRunPrototype\x12 .patternlab.v1.RunPatternRequest\x1a!.patternlab.v1.RunPatternResponse\x12S\n" +
+	"\fRunSingleton\x12 .patternlab.v1.RunPatternRequest\x1a!.patternlab.v1.RunPatternResponse\x12Q\n" +
 	"\n" +
-	"RunCommand\x12 .patternlab.v1.RunCommandRequest\x1a!.patternlab.v1.RunCommandResponse\x12T\n" +
-	"\vRunIterator\x12!.patternlab.v1.RunIteratorRequest\x1a\".patternlab.v1.RunIteratorResponse\x12T\n" +
-	"\vRunMediator\x12!.patternlab.v1.RunMediatorRequest\x1a\".patternlab.v1.RunMediatorResponse\x12Q\n" +
+	"RunAdapter\x12 .patternlab.v1.RunPatternRequest\x1a!.patternlab.v1.RunPatternResponse\x12P\n" +
+	"\tRunBridge\x12 .patternlab.v1.RunPatternRequest\x1a!.patternlab.v1.RunPatternResponse\x12S\n" +
+	"\fRunComposite\x12 .patternlab.v1.RunPatternRequest\x1a!.patternlab.v1.RunPatternResponse\x12S\n" +
+	"\fRunDecorator\x12 .patternlab.v1.RunPatternRequest\x1a!.patternlab.v1.RunPatternResponse\x12P\n" +
+	"\tRunFacade\x12 .patternlab.v1.RunPatternRequest\x1a!.patternlab.v1.RunPatternResponse\x12S\n" +
+	"\fRunFlyweight\x12 .patternlab.v1.RunPatternRequest\x1a!.patternlab.v1.RunPatternResponse\x12O\n" +
+	"\bRunProxy\x12 .patternlab.v1.RunPatternRequest\x1a!.patternlab.v1.RunPatternResponse\x12_\n" +
+	"\x18RunChainOfResponsibility\x12 .patternlab.v1.RunPatternRequest\x1a!.patternlab.v1.RunPatternResponse\x12Q\n" +
 	"\n" +
-	"RunMemento\x12 .patternlab.v1.RunMementoRequest\x1a!.patternlab.v1.RunMementoResponse\x12T\n" +
-	"\vRunObserver\x12!.patternlab.v1.RunObserverRequest\x1a\".patternlab.v1.RunObserverResponse\x12K\n" +
-	"\bRunState\x12\x1e.patternlab.v1.RunStateRequest\x1a\x1f.patternlab.v1.RunStateResponse\x12T\n" +
-	"\vRunStrategy\x12!.patternlab.v1.RunStrategyRequest\x1a\".patternlab.v1.RunStrategyResponse\x12f\n" +
-	"\x11RunTemplateMethod\x12'.patternlab.v1.RunTemplateMethodRequest\x1a(.patternlab.v1.RunTemplateMethodResponse\x12Q\n" +
+	"RunCommand\x12 .patternlab.v1.RunPatternRequest\x1a!.patternlab.v1.RunPatternResponse\x12R\n" +
+	"\vRunIterator\x12 .patternlab.v1.RunPatternRequest\x1a!.patternlab.v1.RunPatternResponse\x12R\n" +
+	"\vRunMediator\x12 .patternlab.v1.RunPatternRequest\x1a!.patternlab.v1.RunPatternResponse\x12Q\n" +
 	"\n" +
-	"RunVisitor\x12 .patternlab.v1.RunVisitorRequest\x1a!.patternlab.v1.RunVisitorResponseB.Z,github.com/agambondan/design-pattern/pkg;pkgb\x06proto3"
+	"RunMemento\x12 .patternlab.v1.RunPatternRequest\x1a!.patternlab.v1.RunPatternResponse\x12R\n" +
+	"\vRunObserver\x12 .patternlab.v1.RunPatternRequest\x1a!.patternlab.v1.RunPatternResponse\x12O\n" +
+	"\bRunState\x12 .patternlab.v1.RunPatternRequest\x1a!.patternlab.v1.RunPatternResponse\x12R\n" +
+	"\vRunStrategy\x12 .patternlab.v1.RunPatternRequest\x1a!.patternlab.v1.RunPatternResponse\x12X\n" +
+	"\x11RunTemplateMethod\x12 .patternlab.v1.RunPatternRequest\x1a!.patternlab.v1.RunPatternResponse\x12Q\n" +
+	"\n" +
+	"RunVisitor\x12 .patternlab.v1.RunPatternRequest\x1a!.patternlab.v1.RunPatternResponseB.Z,github.com/agambondan/design-pattern/pkg;pkgb\x06proto3"
 
 var (
 	file_pattern_lab_proto_rawDescOnce sync.Once
@@ -2201,126 +808,77 @@ func file_pattern_lab_proto_rawDescGZIP() []byte {
 	return file_pattern_lab_proto_rawDescData
 }
 
-var file_pattern_lab_proto_msgTypes = make([]protoimpl.MessageInfo, 45)
+var file_pattern_lab_proto_msgTypes = make([]protoimpl.MessageInfo, 10)
 var file_pattern_lab_proto_goTypes = []any{
-	(*PatternResponse)(nil),                  // 0: patternlab.v1.PatternResponse
-	(*RunAbstractFactoryRequest)(nil),        // 1: patternlab.v1.RunAbstractFactoryRequest
-	(*RunAbstractFactoryResponse)(nil),       // 2: patternlab.v1.RunAbstractFactoryResponse
-	(*RunBuilderRequest)(nil),                // 3: patternlab.v1.RunBuilderRequest
-	(*RunBuilderResponse)(nil),               // 4: patternlab.v1.RunBuilderResponse
-	(*RunFactoryMethodRequest)(nil),          // 5: patternlab.v1.RunFactoryMethodRequest
-	(*RunFactoryMethodResponse)(nil),         // 6: patternlab.v1.RunFactoryMethodResponse
-	(*RunPrototypeRequest)(nil),              // 7: patternlab.v1.RunPrototypeRequest
-	(*RunPrototypeResponse)(nil),             // 8: patternlab.v1.RunPrototypeResponse
-	(*RunSingletonRequest)(nil),              // 9: patternlab.v1.RunSingletonRequest
-	(*RunSingletonResponse)(nil),             // 10: patternlab.v1.RunSingletonResponse
-	(*RunAdapterRequest)(nil),                // 11: patternlab.v1.RunAdapterRequest
-	(*RunAdapterResponse)(nil),               // 12: patternlab.v1.RunAdapterResponse
-	(*RunBridgeRequest)(nil),                 // 13: patternlab.v1.RunBridgeRequest
-	(*RunBridgeResponse)(nil),                // 14: patternlab.v1.RunBridgeResponse
-	(*RunCompositeRequest)(nil),              // 15: patternlab.v1.RunCompositeRequest
-	(*RunCompositeResponse)(nil),             // 16: patternlab.v1.RunCompositeResponse
-	(*RunDecoratorRequest)(nil),              // 17: patternlab.v1.RunDecoratorRequest
-	(*RunDecoratorResponse)(nil),             // 18: patternlab.v1.RunDecoratorResponse
-	(*RunFacadeRequest)(nil),                 // 19: patternlab.v1.RunFacadeRequest
-	(*RunFacadeResponse)(nil),                // 20: patternlab.v1.RunFacadeResponse
-	(*RunFlyweightRequest)(nil),              // 21: patternlab.v1.RunFlyweightRequest
-	(*RunFlyweightResponse)(nil),             // 22: patternlab.v1.RunFlyweightResponse
-	(*RunProxyRequest)(nil),                  // 23: patternlab.v1.RunProxyRequest
-	(*RunProxyResponse)(nil),                 // 24: patternlab.v1.RunProxyResponse
-	(*RunChainOfResponsibilityRequest)(nil),  // 25: patternlab.v1.RunChainOfResponsibilityRequest
-	(*RunChainOfResponsibilityResponse)(nil), // 26: patternlab.v1.RunChainOfResponsibilityResponse
-	(*RunCommandRequest)(nil),                // 27: patternlab.v1.RunCommandRequest
-	(*RunCommandResponse)(nil),               // 28: patternlab.v1.RunCommandResponse
-	(*RunIteratorRequest)(nil),               // 29: patternlab.v1.RunIteratorRequest
-	(*RunIteratorResponse)(nil),              // 30: patternlab.v1.RunIteratorResponse
-	(*RunMediatorRequest)(nil),               // 31: patternlab.v1.RunMediatorRequest
-	(*RunMediatorResponse)(nil),              // 32: patternlab.v1.RunMediatorResponse
-	(*RunMementoRequest)(nil),                // 33: patternlab.v1.RunMementoRequest
-	(*RunMementoResponse)(nil),               // 34: patternlab.v1.RunMementoResponse
-	(*RunObserverRequest)(nil),               // 35: patternlab.v1.RunObserverRequest
-	(*RunObserverResponse)(nil),              // 36: patternlab.v1.RunObserverResponse
-	(*RunStateRequest)(nil),                  // 37: patternlab.v1.RunStateRequest
-	(*RunStateResponse)(nil),                 // 38: patternlab.v1.RunStateResponse
-	(*RunStrategyRequest)(nil),               // 39: patternlab.v1.RunStrategyRequest
-	(*RunStrategyResponse)(nil),              // 40: patternlab.v1.RunStrategyResponse
-	(*RunTemplateMethodRequest)(nil),         // 41: patternlab.v1.RunTemplateMethodRequest
-	(*RunTemplateMethodResponse)(nil),        // 42: patternlab.v1.RunTemplateMethodResponse
-	(*RunVisitorRequest)(nil),                // 43: patternlab.v1.RunVisitorRequest
-	(*RunVisitorResponse)(nil),               // 44: patternlab.v1.RunVisitorResponse
+	(*AccountingContext)(nil),    // 0: patternlab.v1.AccountingContext
+	(*JournalLine)(nil),          // 1: patternlab.v1.JournalLine
+	(*JournalDraft)(nil),         // 2: patternlab.v1.JournalDraft
+	(*PostingRequest)(nil),       // 3: patternlab.v1.PostingRequest
+	(*TrialBalanceRequest)(nil),  // 4: patternlab.v1.TrialBalanceRequest
+	(*LedgerQueryRequest)(nil),   // 5: patternlab.v1.LedgerQueryRequest
+	(*AccountingResult)(nil),     // 6: patternlab.v1.AccountingResult
+	(*PatternExecutionMeta)(nil), // 7: patternlab.v1.PatternExecutionMeta
+	(*RunPatternRequest)(nil),    // 8: patternlab.v1.RunPatternRequest
+	(*RunPatternResponse)(nil),   // 9: patternlab.v1.RunPatternResponse
 }
 var file_pattern_lab_proto_depIdxs = []int32{
-	0,  // 0: patternlab.v1.RunAbstractFactoryResponse.data:type_name -> patternlab.v1.PatternResponse
-	0,  // 1: patternlab.v1.RunBuilderResponse.data:type_name -> patternlab.v1.PatternResponse
-	0,  // 2: patternlab.v1.RunFactoryMethodResponse.data:type_name -> patternlab.v1.PatternResponse
-	0,  // 3: patternlab.v1.RunPrototypeResponse.data:type_name -> patternlab.v1.PatternResponse
-	0,  // 4: patternlab.v1.RunSingletonResponse.data:type_name -> patternlab.v1.PatternResponse
-	0,  // 5: patternlab.v1.RunAdapterResponse.data:type_name -> patternlab.v1.PatternResponse
-	0,  // 6: patternlab.v1.RunBridgeResponse.data:type_name -> patternlab.v1.PatternResponse
-	0,  // 7: patternlab.v1.RunCompositeResponse.data:type_name -> patternlab.v1.PatternResponse
-	0,  // 8: patternlab.v1.RunDecoratorResponse.data:type_name -> patternlab.v1.PatternResponse
-	0,  // 9: patternlab.v1.RunFacadeResponse.data:type_name -> patternlab.v1.PatternResponse
-	0,  // 10: patternlab.v1.RunFlyweightResponse.data:type_name -> patternlab.v1.PatternResponse
-	0,  // 11: patternlab.v1.RunProxyResponse.data:type_name -> patternlab.v1.PatternResponse
-	0,  // 12: patternlab.v1.RunChainOfResponsibilityResponse.data:type_name -> patternlab.v1.PatternResponse
-	0,  // 13: patternlab.v1.RunCommandResponse.data:type_name -> patternlab.v1.PatternResponse
-	0,  // 14: patternlab.v1.RunIteratorResponse.data:type_name -> patternlab.v1.PatternResponse
-	0,  // 15: patternlab.v1.RunMediatorResponse.data:type_name -> patternlab.v1.PatternResponse
-	0,  // 16: patternlab.v1.RunMementoResponse.data:type_name -> patternlab.v1.PatternResponse
-	0,  // 17: patternlab.v1.RunObserverResponse.data:type_name -> patternlab.v1.PatternResponse
-	0,  // 18: patternlab.v1.RunStateResponse.data:type_name -> patternlab.v1.PatternResponse
-	0,  // 19: patternlab.v1.RunStrategyResponse.data:type_name -> patternlab.v1.PatternResponse
-	0,  // 20: patternlab.v1.RunTemplateMethodResponse.data:type_name -> patternlab.v1.PatternResponse
-	0,  // 21: patternlab.v1.RunVisitorResponse.data:type_name -> patternlab.v1.PatternResponse
-	1,  // 22: patternlab.v1.PatternLabService.RunAbstractFactory:input_type -> patternlab.v1.RunAbstractFactoryRequest
-	3,  // 23: patternlab.v1.PatternLabService.RunBuilder:input_type -> patternlab.v1.RunBuilderRequest
-	5,  // 24: patternlab.v1.PatternLabService.RunFactoryMethod:input_type -> patternlab.v1.RunFactoryMethodRequest
-	7,  // 25: patternlab.v1.PatternLabService.RunPrototype:input_type -> patternlab.v1.RunPrototypeRequest
-	9,  // 26: patternlab.v1.PatternLabService.RunSingleton:input_type -> patternlab.v1.RunSingletonRequest
-	11, // 27: patternlab.v1.PatternLabService.RunAdapter:input_type -> patternlab.v1.RunAdapterRequest
-	13, // 28: patternlab.v1.PatternLabService.RunBridge:input_type -> patternlab.v1.RunBridgeRequest
-	15, // 29: patternlab.v1.PatternLabService.RunComposite:input_type -> patternlab.v1.RunCompositeRequest
-	17, // 30: patternlab.v1.PatternLabService.RunDecorator:input_type -> patternlab.v1.RunDecoratorRequest
-	19, // 31: patternlab.v1.PatternLabService.RunFacade:input_type -> patternlab.v1.RunFacadeRequest
-	21, // 32: patternlab.v1.PatternLabService.RunFlyweight:input_type -> patternlab.v1.RunFlyweightRequest
-	23, // 33: patternlab.v1.PatternLabService.RunProxy:input_type -> patternlab.v1.RunProxyRequest
-	25, // 34: patternlab.v1.PatternLabService.RunChainOfResponsibility:input_type -> patternlab.v1.RunChainOfResponsibilityRequest
-	27, // 35: patternlab.v1.PatternLabService.RunCommand:input_type -> patternlab.v1.RunCommandRequest
-	29, // 36: patternlab.v1.PatternLabService.RunIterator:input_type -> patternlab.v1.RunIteratorRequest
-	31, // 37: patternlab.v1.PatternLabService.RunMediator:input_type -> patternlab.v1.RunMediatorRequest
-	33, // 38: patternlab.v1.PatternLabService.RunMemento:input_type -> patternlab.v1.RunMementoRequest
-	35, // 39: patternlab.v1.PatternLabService.RunObserver:input_type -> patternlab.v1.RunObserverRequest
-	37, // 40: patternlab.v1.PatternLabService.RunState:input_type -> patternlab.v1.RunStateRequest
-	39, // 41: patternlab.v1.PatternLabService.RunStrategy:input_type -> patternlab.v1.RunStrategyRequest
-	41, // 42: patternlab.v1.PatternLabService.RunTemplateMethod:input_type -> patternlab.v1.RunTemplateMethodRequest
-	43, // 43: patternlab.v1.PatternLabService.RunVisitor:input_type -> patternlab.v1.RunVisitorRequest
-	2,  // 44: patternlab.v1.PatternLabService.RunAbstractFactory:output_type -> patternlab.v1.RunAbstractFactoryResponse
-	4,  // 45: patternlab.v1.PatternLabService.RunBuilder:output_type -> patternlab.v1.RunBuilderResponse
-	6,  // 46: patternlab.v1.PatternLabService.RunFactoryMethod:output_type -> patternlab.v1.RunFactoryMethodResponse
-	8,  // 47: patternlab.v1.PatternLabService.RunPrototype:output_type -> patternlab.v1.RunPrototypeResponse
-	10, // 48: patternlab.v1.PatternLabService.RunSingleton:output_type -> patternlab.v1.RunSingletonResponse
-	12, // 49: patternlab.v1.PatternLabService.RunAdapter:output_type -> patternlab.v1.RunAdapterResponse
-	14, // 50: patternlab.v1.PatternLabService.RunBridge:output_type -> patternlab.v1.RunBridgeResponse
-	16, // 51: patternlab.v1.PatternLabService.RunComposite:output_type -> patternlab.v1.RunCompositeResponse
-	18, // 52: patternlab.v1.PatternLabService.RunDecorator:output_type -> patternlab.v1.RunDecoratorResponse
-	20, // 53: patternlab.v1.PatternLabService.RunFacade:output_type -> patternlab.v1.RunFacadeResponse
-	22, // 54: patternlab.v1.PatternLabService.RunFlyweight:output_type -> patternlab.v1.RunFlyweightResponse
-	24, // 55: patternlab.v1.PatternLabService.RunProxy:output_type -> patternlab.v1.RunProxyResponse
-	26, // 56: patternlab.v1.PatternLabService.RunChainOfResponsibility:output_type -> patternlab.v1.RunChainOfResponsibilityResponse
-	28, // 57: patternlab.v1.PatternLabService.RunCommand:output_type -> patternlab.v1.RunCommandResponse
-	30, // 58: patternlab.v1.PatternLabService.RunIterator:output_type -> patternlab.v1.RunIteratorResponse
-	32, // 59: patternlab.v1.PatternLabService.RunMediator:output_type -> patternlab.v1.RunMediatorResponse
-	34, // 60: patternlab.v1.PatternLabService.RunMemento:output_type -> patternlab.v1.RunMementoResponse
-	36, // 61: patternlab.v1.PatternLabService.RunObserver:output_type -> patternlab.v1.RunObserverResponse
-	38, // 62: patternlab.v1.PatternLabService.RunState:output_type -> patternlab.v1.RunStateResponse
-	40, // 63: patternlab.v1.PatternLabService.RunStrategy:output_type -> patternlab.v1.RunStrategyResponse
-	42, // 64: patternlab.v1.PatternLabService.RunTemplateMethod:output_type -> patternlab.v1.RunTemplateMethodResponse
-	44, // 65: patternlab.v1.PatternLabService.RunVisitor:output_type -> patternlab.v1.RunVisitorResponse
-	44, // [44:66] is the sub-list for method output_type
-	22, // [22:44] is the sub-list for method input_type
-	22, // [22:22] is the sub-list for extension type_name
-	22, // [22:22] is the sub-list for extension extendee
-	0,  // [0:22] is the sub-list for field type_name
+	1,  // 0: patternlab.v1.JournalDraft.lines:type_name -> patternlab.v1.JournalLine
+	0,  // 1: patternlab.v1.RunPatternRequest.context:type_name -> patternlab.v1.AccountingContext
+	2,  // 2: patternlab.v1.RunPatternRequest.draft:type_name -> patternlab.v1.JournalDraft
+	3,  // 3: patternlab.v1.RunPatternRequest.posting:type_name -> patternlab.v1.PostingRequest
+	4,  // 4: patternlab.v1.RunPatternRequest.trial_balance:type_name -> patternlab.v1.TrialBalanceRequest
+	5,  // 5: patternlab.v1.RunPatternRequest.ledger_query:type_name -> patternlab.v1.LedgerQueryRequest
+	6,  // 6: patternlab.v1.RunPatternResponse.data:type_name -> patternlab.v1.AccountingResult
+	7,  // 7: patternlab.v1.RunPatternResponse.meta:type_name -> patternlab.v1.PatternExecutionMeta
+	8,  // 8: patternlab.v1.PatternLabService.RunAbstractFactory:input_type -> patternlab.v1.RunPatternRequest
+	8,  // 9: patternlab.v1.PatternLabService.RunBuilder:input_type -> patternlab.v1.RunPatternRequest
+	8,  // 10: patternlab.v1.PatternLabService.RunFactoryMethod:input_type -> patternlab.v1.RunPatternRequest
+	8,  // 11: patternlab.v1.PatternLabService.RunPrototype:input_type -> patternlab.v1.RunPatternRequest
+	8,  // 12: patternlab.v1.PatternLabService.RunSingleton:input_type -> patternlab.v1.RunPatternRequest
+	8,  // 13: patternlab.v1.PatternLabService.RunAdapter:input_type -> patternlab.v1.RunPatternRequest
+	8,  // 14: patternlab.v1.PatternLabService.RunBridge:input_type -> patternlab.v1.RunPatternRequest
+	8,  // 15: patternlab.v1.PatternLabService.RunComposite:input_type -> patternlab.v1.RunPatternRequest
+	8,  // 16: patternlab.v1.PatternLabService.RunDecorator:input_type -> patternlab.v1.RunPatternRequest
+	8,  // 17: patternlab.v1.PatternLabService.RunFacade:input_type -> patternlab.v1.RunPatternRequest
+	8,  // 18: patternlab.v1.PatternLabService.RunFlyweight:input_type -> patternlab.v1.RunPatternRequest
+	8,  // 19: patternlab.v1.PatternLabService.RunProxy:input_type -> patternlab.v1.RunPatternRequest
+	8,  // 20: patternlab.v1.PatternLabService.RunChainOfResponsibility:input_type -> patternlab.v1.RunPatternRequest
+	8,  // 21: patternlab.v1.PatternLabService.RunCommand:input_type -> patternlab.v1.RunPatternRequest
+	8,  // 22: patternlab.v1.PatternLabService.RunIterator:input_type -> patternlab.v1.RunPatternRequest
+	8,  // 23: patternlab.v1.PatternLabService.RunMediator:input_type -> patternlab.v1.RunPatternRequest
+	8,  // 24: patternlab.v1.PatternLabService.RunMemento:input_type -> patternlab.v1.RunPatternRequest
+	8,  // 25: patternlab.v1.PatternLabService.RunObserver:input_type -> patternlab.v1.RunPatternRequest
+	8,  // 26: patternlab.v1.PatternLabService.RunState:input_type -> patternlab.v1.RunPatternRequest
+	8,  // 27: patternlab.v1.PatternLabService.RunStrategy:input_type -> patternlab.v1.RunPatternRequest
+	8,  // 28: patternlab.v1.PatternLabService.RunTemplateMethod:input_type -> patternlab.v1.RunPatternRequest
+	8,  // 29: patternlab.v1.PatternLabService.RunVisitor:input_type -> patternlab.v1.RunPatternRequest
+	9,  // 30: patternlab.v1.PatternLabService.RunAbstractFactory:output_type -> patternlab.v1.RunPatternResponse
+	9,  // 31: patternlab.v1.PatternLabService.RunBuilder:output_type -> patternlab.v1.RunPatternResponse
+	9,  // 32: patternlab.v1.PatternLabService.RunFactoryMethod:output_type -> patternlab.v1.RunPatternResponse
+	9,  // 33: patternlab.v1.PatternLabService.RunPrototype:output_type -> patternlab.v1.RunPatternResponse
+	9,  // 34: patternlab.v1.PatternLabService.RunSingleton:output_type -> patternlab.v1.RunPatternResponse
+	9,  // 35: patternlab.v1.PatternLabService.RunAdapter:output_type -> patternlab.v1.RunPatternResponse
+	9,  // 36: patternlab.v1.PatternLabService.RunBridge:output_type -> patternlab.v1.RunPatternResponse
+	9,  // 37: patternlab.v1.PatternLabService.RunComposite:output_type -> patternlab.v1.RunPatternResponse
+	9,  // 38: patternlab.v1.PatternLabService.RunDecorator:output_type -> patternlab.v1.RunPatternResponse
+	9,  // 39: patternlab.v1.PatternLabService.RunFacade:output_type -> patternlab.v1.RunPatternResponse
+	9,  // 40: patternlab.v1.PatternLabService.RunFlyweight:output_type -> patternlab.v1.RunPatternResponse
+	9,  // 41: patternlab.v1.PatternLabService.RunProxy:output_type -> patternlab.v1.RunPatternResponse
+	9,  // 42: patternlab.v1.PatternLabService.RunChainOfResponsibility:output_type -> patternlab.v1.RunPatternResponse
+	9,  // 43: patternlab.v1.PatternLabService.RunCommand:output_type -> patternlab.v1.RunPatternResponse
+	9,  // 44: patternlab.v1.PatternLabService.RunIterator:output_type -> patternlab.v1.RunPatternResponse
+	9,  // 45: patternlab.v1.PatternLabService.RunMediator:output_type -> patternlab.v1.RunPatternResponse
+	9,  // 46: patternlab.v1.PatternLabService.RunMemento:output_type -> patternlab.v1.RunPatternResponse
+	9,  // 47: patternlab.v1.PatternLabService.RunObserver:output_type -> patternlab.v1.RunPatternResponse
+	9,  // 48: patternlab.v1.PatternLabService.RunState:output_type -> patternlab.v1.RunPatternResponse
+	9,  // 49: patternlab.v1.PatternLabService.RunStrategy:output_type -> patternlab.v1.RunPatternResponse
+	9,  // 50: patternlab.v1.PatternLabService.RunTemplateMethod:output_type -> patternlab.v1.RunPatternResponse
+	9,  // 51: patternlab.v1.PatternLabService.RunVisitor:output_type -> patternlab.v1.RunPatternResponse
+	30, // [30:52] is the sub-list for method output_type
+	8,  // [8:30] is the sub-list for method input_type
+	8,  // [8:8] is the sub-list for extension type_name
+	8,  // [8:8] is the sub-list for extension extendee
+	0,  // [0:8] is the sub-list for field type_name
 }
 
 func init() { file_pattern_lab_proto_init() }
@@ -2334,7 +892,7 @@ func file_pattern_lab_proto_init() {
 			GoPackagePath: reflect.TypeOf(x{}).PkgPath(),
 			RawDescriptor: unsafe.Slice(unsafe.StringData(file_pattern_lab_proto_rawDesc), len(file_pattern_lab_proto_rawDesc)),
 			NumEnums:      0,
-			NumMessages:   45,
+			NumMessages:   10,
 			NumExtensions: 0,
 			NumServices:   1,
 		},

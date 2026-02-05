@@ -6,12 +6,12 @@ import (
 	pb "github.com/agambondan/design-pattern/pkg"
 )
 
-func (u *PatternLabServiceUsecase) RunProxy(ctx context.Context, req *pb.RunProxyRequest) (*pb.RunProxyResponse, error) {
+func (u *PatternLabServiceUsecase) RunProxy(ctx context.Context, req *pb.RunPatternRequest) (*pb.RunPatternResponse, error) {
 	if err := req.Validate(); err != nil {
 		return nil, err
 	}
 	// TODO: implement business logic.
-	resp := &pb.RunProxyResponse{}
+	resp := &pb.RunPatternResponse{}
 	if err := u.store.SaveCall(ctx, "PatternLabService", "RunProxy", req, resp); err != nil {
 		return nil, err
 	}

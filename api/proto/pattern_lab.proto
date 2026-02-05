@@ -4,87 +4,100 @@ package patternlab.v1;
 
 option go_package = "github.com/agambondan/design-pattern/pkg;pkg";
 
-message PatternResponse {
-  string pattern_name = 1;
-  string category = 2;
-  string input = 3;
-  string result = 4;
-  string trace_id = 5;
-  string storage_used = 6;
-  string cache_used = 7;
-  string timestamp = 8;
+message AccountingContext {
+  string tenant_id = 1;
+  string actor_id = 2;
+  string currency = 3;
+  string correlation_id = 4;
 }
 
-message RunAbstractFactoryRequest { string input = 1; }
-message RunAbstractFactoryResponse { PatternResponse data = 1; }
-message RunBuilderRequest { string input = 1; }
-message RunBuilderResponse { PatternResponse data = 1; }
-message RunFactoryMethodRequest { string input = 1; }
-message RunFactoryMethodResponse { PatternResponse data = 1; }
-message RunPrototypeRequest { string input = 1; }
-message RunPrototypeResponse { PatternResponse data = 1; }
-message RunSingletonRequest { string input = 1; }
-message RunSingletonResponse { PatternResponse data = 1; }
+message JournalLine {
+  string account_code = 1;
+  double debit = 2;
+  double credit = 3;
+  string memo = 4;
+}
 
-message RunAdapterRequest { string input = 1; }
-message RunAdapterResponse { PatternResponse data = 1; }
-message RunBridgeRequest { string input = 1; }
-message RunBridgeResponse { PatternResponse data = 1; }
-message RunCompositeRequest { string input = 1; }
-message RunCompositeResponse { PatternResponse data = 1; }
-message RunDecoratorRequest { string input = 1; }
-message RunDecoratorResponse { PatternResponse data = 1; }
-message RunFacadeRequest { string input = 1; }
-message RunFacadeResponse { PatternResponse data = 1; }
-message RunFlyweightRequest { string input = 1; }
-message RunFlyweightResponse { PatternResponse data = 1; }
-message RunProxyRequest { string input = 1; }
-message RunProxyResponse { PatternResponse data = 1; }
+message JournalDraft {
+  string draft_id = 1;
+  string doc_ref = 2;
+  string journal_type = 3;
+  string period = 4;
+  repeated JournalLine lines = 5;
+  string status = 6;
+}
 
-message RunChainOfResponsibilityRequest { string input = 1; }
-message RunChainOfResponsibilityResponse { PatternResponse data = 1; }
-message RunCommandRequest { string input = 1; }
-message RunCommandResponse { PatternResponse data = 1; }
-message RunIteratorRequest { string input = 1; }
-message RunIteratorResponse { PatternResponse data = 1; }
-message RunMediatorRequest { string input = 1; }
-message RunMediatorResponse { PatternResponse data = 1; }
-message RunMementoRequest { string input = 1; }
-message RunMementoResponse { PatternResponse data = 1; }
-message RunObserverRequest { string input = 1; }
-message RunObserverResponse { PatternResponse data = 1; }
-message RunStateRequest { string input = 1; }
-message RunStateResponse { PatternResponse data = 1; }
-message RunStrategyRequest { string input = 1; }
-message RunStrategyResponse { PatternResponse data = 1; }
-message RunTemplateMethodRequest { string input = 1; }
-message RunTemplateMethodResponse { PatternResponse data = 1; }
-message RunVisitorRequest { string input = 1; }
-message RunVisitorResponse { PatternResponse data = 1; }
+message PostingRequest {
+  string doc_ref = 1;
+  string draft_id = 2;
+  bool deferred = 3;
+  string strategy = 4;
+}
+
+message TrialBalanceRequest {
+  string period = 1;
+}
+
+message LedgerQueryRequest {
+  string account_code = 1;
+  string period = 2;
+}
+
+message AccountingResult {
+  string journal_no = 1;
+  string status = 2;
+  double debits = 3;
+  double credits = 4;
+  string posted_at = 5;
+  repeated string validations = 6;
+  repeated string messages = 7;
+  string storage_used = 8;
+  string cache_used = 9;
+}
+
+message PatternExecutionMeta {
+  repeated string patterns_used = 1;
+  repeated string decision_trace = 2;
+  string execution_stage = 3;
+}
+
+message RunPatternRequest {
+  AccountingContext context = 1;
+  JournalDraft draft = 2;
+  PostingRequest posting = 3;
+  TrialBalanceRequest trial_balance = 4;
+  LedgerQueryRequest ledger_query = 5;
+  string operation = 6;
+}
+
+message RunPatternResponse {
+  AccountingResult data = 1;
+  PatternExecutionMeta meta = 2;
+}
 
 service PatternLabService {
-  rpc RunAbstractFactory(RunAbstractFactoryRequest) returns (RunAbstractFactoryResponse);
-  rpc RunBuilder(RunBuilderRequest) returns (RunBuilderResponse);
-  rpc RunFactoryMethod(RunFactoryMethodRequest) returns (RunFactoryMethodResponse);
-  rpc RunPrototype(RunPrototypeRequest) returns (RunPrototypeResponse);
-  rpc RunSingleton(RunSingletonRequest) returns (RunSingletonResponse);
+  rpc RunAbstractFactory(RunPatternRequest) returns (RunPatternResponse);
+  rpc RunBuilder(RunPatternRequest) returns (RunPatternResponse);
+  rpc RunFactoryMethod(RunPatternRequest) returns (RunPatternResponse);
+  rpc RunPrototype(RunPatternRequest) returns (RunPatternResponse);
+  rpc RunSingleton(RunPatternRequest) returns (RunPatternResponse);
 
-  rpc RunAdapter(RunAdapterRequest) returns (RunAdapterResponse);
-  rpc RunBridge(RunBridgeRequest) returns (RunBridgeResponse);
-  rpc RunComposite(RunCompositeRequest) returns (RunCompositeResponse);
-  rpc RunDecorator(RunDecoratorRequest) returns (RunDecoratorResponse);
-  rpc RunFacade(RunFacadeRequest) returns (RunFacadeResponse);
-  rpc RunFlyweight(RunFlyweightRequest) returns (RunFlyweightResponse);
-  rpc RunProxy(RunProxyRequest) returns (RunProxyResponse);
+  rpc RunAdapter(RunPatternRequest) returns (RunPatternResponse);
+  rpc RunBridge(RunPatternRequest) returns (RunPatternResponse);
+  rpc RunComposite(RunPatternRequest) returns (RunPatternResponse);
+  rpc RunDecorator(RunPatternRequest) returns (RunPatternResponse);
+  rpc RunFacade(RunPatternRequest) returns (RunPatternResponse);
+  rpc RunFlyweight(RunPatternRequest) returns (RunPatternResponse);
+  rpc RunProxy(RunPatternRequest) returns (RunPatternResponse);
 
-  rpc RunChainOfResponsibility(RunChainOfResponsibilityRequest) returns (RunChainOfResponsibilityResponse);
-  rpc RunCommand(RunCommandRequest) returns (RunCommandResponse);
-  rpc RunIterator(RunIteratorRequest) returns (RunIteratorResponse);
-  rpc RunMediator(RunMediatorRequest) returns (RunMediatorResponse);
-  rpc RunMemento(RunMementoRequest) returns (RunMementoResponse);
-  rpc RunObserver(RunObserverRequest) returns (RunObserverResponse);
-  rpc RunState(RunStateRequest) returns (RunStateResponse);
-  rpc RunStrategy(RunStrategyRequest) returns (RunStrategyResponse);
-  rpc RunTemplateMethod(RunTemplateMethodRequest) returns (RunTemplateMethodResponse);
-  rpc RunVisitor(RunVisitorRequest) returns (RunVisitorResponse);
+  rpc RunChainOfResponsibility(RunPatternRequest) returns (RunPatternResponse);
+  rpc RunCommand(RunPatternRequest) returns (RunPatternResponse);
+  rpc RunIterator(RunPatternRequest) returns (RunPatternResponse);
+  rpc RunMediator(RunPatternRequest) returns (RunPatternResponse);
+  rpc RunMemento(RunPatternRequest) returns (RunPatternResponse);
+  rpc RunObserver(RunPatternRequest) returns (RunPatternResponse);
+  rpc RunState(RunPatternRequest) returns (RunPatternResponse);
+  rpc RunStrategy(RunPatternRequest) returns (RunPatternResponse);
+  rpc RunTemplateMethod(RunPatternRequest) returns (RunPatternResponse);
+  rpc RunVisitor(RunPatternRequest) returns (RunPatternResponse);
 }

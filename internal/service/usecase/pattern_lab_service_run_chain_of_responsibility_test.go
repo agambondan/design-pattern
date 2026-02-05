@@ -24,7 +24,7 @@ func TestPatternLabServiceUsecase_RunChainOfResponsibility(t *testing.T) {
 		t.Run(tt.name, func(t *testing.T) {
 			store := mocks.NewStore(t)
 			usecase := NewPatternLabServiceUsecase(store)
-			req := &pb.RunChainOfResponsibilityRequest{}
+			req := &pb.RunPatternRequest{}
 
 			store.On("SaveCall", mock.Anything, "PatternLabService", "RunChainOfResponsibility", req, mock.Anything).
 				Return(tt.saveErr).

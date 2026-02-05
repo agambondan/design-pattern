@@ -24,7 +24,7 @@ func TestPatternLabServiceUsecase_RunSingleton(t *testing.T) {
 		t.Run(tt.name, func(t *testing.T) {
 			store := mocks.NewStore(t)
 			usecase := NewPatternLabServiceUsecase(store)
-			req := &pb.RunSingletonRequest{}
+			req := &pb.RunPatternRequest{}
 
 			store.On("SaveCall", mock.Anything, "PatternLabService", "RunSingleton", req, mock.Anything).
 				Return(tt.saveErr).
