@@ -200,6 +200,11 @@ Integration optional env:
   - inbound: `internal/adapter/inbound/...`
   - outbound grpc client: `internal/adapter/outbound/grpcclient`
   - ports: `internal/port/pattern_lab_service`
+- Entrypoint yang dipakai hanya:
+  - `cmd/api` (grpc + gateway)
+  - `cmd/grpc`
+  - `cmd/gateway`
+  - `cmd/worker`
 
 ---
 
