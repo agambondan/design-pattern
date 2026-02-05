@@ -1,0 +1,19 @@
+package usecase
+
+import (
+	"context"
+
+	pb "github.com/agambondan/design-pattern/pkg"
+)
+
+func (u *PatternLabServiceUsecase) RunBridge(ctx context.Context, req *pb.RunBridgeRequest) (*pb.RunBridgeResponse, error) {
+	if err := req.Validate(); err != nil {
+		return nil, err
+	}
+	// TODO: implement business logic.
+	resp := &pb.RunBridgeResponse{}
+	if err := u.store.SaveCall(ctx, "PatternLabService", "RunBridge", req, resp); err != nil {
+		return nil, err
+	}
+	return resp, nil
+}

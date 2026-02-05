@@ -1,0 +1,283 @@
+package app
+
+import (
+	"context"
+	"errors"
+	"net"
+	"os"
+	"os/signal"
+	"strings"
+	"syscall"
+	"time"
+
+	grpcin "github.com/agambondan/design-pattern/internal/adapter/inbound/grpcserver"
+	httpin "github.com/agambondan/design-pattern/internal/adapter/inbound/httpfiber"
+	"github.com/agambondan/design-pattern/internal/adapter/inbound/middleware"
+	grpcclient "github.com/agambondan/design-pattern/internal/adapter/outbound/grpcclient"
+	cachehybrid "github.com/agambondan/design-pattern/internal/adapters/outbound/cache/hybrid"
+	inmemcache "github.com/agambondan/design-pattern/internal/adapters/outbound/cache/inmem"
+	rediscache "github.com/agambondan/design-pattern/internal/adapters/outbound/cache/redis"
+	postgresgorm "github.com/agambondan/design-pattern/internal/adapters/outbound/postgresgorm"
+	postgresnative "github.com/agambondan/design-pattern/internal/adapters/outbound/postgresnative"
+	sqlaudit "github.com/agambondan/design-pattern/internal/adapters/outbound/sqlite"
+	"github.com/agambondan/design-pattern/internal/common/config"
+	"github.com/agambondan/design-pattern/internal/common/logger"
+	"github.com/agambondan/design-pattern/internal/common/observability"
+	port "github.com/agambondan/design-pattern/internal/port/pattern_lab_service"
+	usecase "github.com/agambondan/design-pattern/internal/service/usecase"
+	"github.com/gofiber/fiber/v3"
+	"go.uber.org/zap"
+	"google.golang.org/grpc"
+	"google.golang.org/grpc/health"
+	healthpb "google.golang.org/grpc/health/grpc_health_v1"
+)
+
+type Container struct {
+	Config config.Config
+}
+
+func NewContainer() (*Container, error) {
+	cfg := config.Load()
+	if err := cfg.Validate(); err != nil {
+		return nil, err
+	}
+	return &Container{Config: cfg}, nil
+}
+
+type noopStore struct{}
+
+func (noopStore) SaveResult(context.Context, port.PatternResult) error { return nil }
+func (noopStore) Ping(context.Context) error                           { return nil }
+func (noopStore) Close() error                                         { return nil }
+func (noopStore) Name() string                                         { return "noop" }
+
+type noopAudit struct{}
+
+func (noopAudit) SaveCall(context.Context, string, string, any, any) error { return nil }
+func (noopAudit) Ping(context.Context) error                               { return nil }
+func (noopAudit) Close() error                                             { return nil }
+func (noopAudit) Name() string                                             { return "noop" }
+
+func buildStore(cfg config.Config) (port.PatternResultStore, func(), error) {
+	switch cfg.DBMode {
+	case "gorm":
+		s, err := postgresgorm.New(cfg.PostgresDSN)
+		if err != nil {
+			return nil, nil, err
+		}
+		return s, func() { _ = s.Close() }, nil
+	case "native":
+		s, err := postgresnative.New(cfg.PostgresDSN)
+		if err != nil {
+			return nil, nil, err
+		}
+		return s, func() { _ = s.Close() }, nil
+	default:
+		return nil, nil, errors.New("unsupported db mode")
+	}
+}
+
+func buildCache(cfg config.Config) (port.CachePort, func(), error) {
+	inmem := inmemcache.New()
+	switch cfg.CacheMode {
+	case "inmem":
+		return inmem, func() { _ = inmem.Close() }, nil
+	case "redis":
+		rc, err := rediscache.New(cfg.RedisAddr, cfg.RedisPass, cfg.RedisDB, cfg.RedisPrefix)
+		if err != nil {
+			return nil, nil, err
+		}
+		return rc, func() { _ = rc.Close() }, nil
+	case "hybrid":
+		rc, err := rediscache.New(cfg.RedisAddr, cfg.RedisPass, cfg.RedisDB, cfg.RedisPrefix)
+		if err != nil {
+			// graceful fallback when redis is down
+			return inmem, func() { _ = inmem.Close() }, nil
+		}
+		h := cachehybrid.New(rc, inmem)
+		return h, func() { _ = h.Close() }, nil
+	default:
+		return nil, nil, errors.New("unsupported cache mode")
+	}
+}
+
+func buildAudit(cfg config.Config) (port.AuditPort, func(), error) {
+	switch cfg.AuditMode {
+	case "noop":
+		n := noopAudit{}
+		return n, func() {}, nil
+	case "sqlite":
+		a, err := sqlaudit.New(cfg.SQLiteDSN)
+		if err != nil {
+			return nil, nil, err
+		}
+		return a, func() { _ = a.Close() }, nil
+	default:
+		return nil, nil, errors.New("unsupported audit mode")
+	}
+}
+
+func buildUsecase(cfg config.Config) (*usecase.PatternLabServiceUsecase, func(), error) {
+	store, closeStore, err := buildStore(cfg)
+	if err != nil {
+		zap.L().Warn("store init failed, fallback noop", zap.Error(err))
+		store = noopStore{}
+		closeStore = func() {}
+	}
+	cache, closeCache, err := buildCache(cfg)
+	if err != nil {
+		zap.L().Warn("cache init failed, fallback inmem", zap.Error(err))
+		fallback := inmemcache.New()
+		cache = fallback
+		closeCache = func() { _ = fallback.Close() }
+	}
+	audit, closeAudit, err := buildAudit(cfg)
+	if err != nil {
+		zap.L().Warn("audit init failed, fallback noop", zap.Error(err))
+		audit = noopAudit{}
+		closeAudit = func() {}
+	}
+	uc := usecase.NewPatternLabServiceUsecaseWithDeps(usecase.Deps{
+		Store:    store,
+		Cache:    cache,
+		Audit:    audit,
+		CacheTTL: 2 * time.Minute,
+	})
+	cleanup := func() {
+		closeAudit()
+		closeCache()
+		closeStore()
+	}
+	return uc, cleanup, nil
+}
+
+func RunAPI() {
+	c, err := NewContainer()
+	if err != nil {
+		panic(err)
+	}
+	logShutdown, err := logger.Init(c.Config.LogLevel, c.Config.AppName, c.Config.AppVersion)
+	if err != nil {
+		panic(err)
+	}
+	defer logShutdown()
+	obsShutdown := observability.Init(c.Config.ObservabilityEnabled())
+	defer obsShutdown()
+
+	uc, closeDeps, err := buildUsecase(c.Config)
+	if err != nil {
+		zap.L().Fatal("build usecase", zap.Error(err))
+	}
+	defer closeDeps()
+
+	lis, err := net.Listen("tcp", c.Config.GRPCAddr)
+	if err != nil {
+		zap.L().Fatal("listen", zap.Error(err))
+	}
+	grpcSrv := grpc.NewServer(
+		grpc.StatsHandler(observability.ServerStatsHandler()),
+		grpc.ChainUnaryInterceptor(
+			middleware.UnaryServerRequestIDInterceptor(),
+			middleware.UnaryServerLoggerInterceptor(),
+			middleware.UnaryServerAuthInterceptor(c.Config.AuthMode, c.Config.AuthAPIKey, c.Config.AuthJWTSecret, strings.Split(c.Config.AuthPublicMethods, ","), strings.Split(c.Config.AuthRequiredMethods, ",")),
+			middleware.UnaryServerRateLimitInterceptor(c.Config.RateLimitRPS, c.Config.RateLimitBurst, c.Config.RateLimitKeyOrder),
+			observability.UnaryServerMetricsInterceptor(),
+		),
+	)
+	healthpb.RegisterHealthServer(grpcSrv, health.NewServer())
+	grpcin.Register(grpcSrv, grpcin.Deps{PatternLabService: uc})
+
+	app := fiber.New()
+	middleware.RegisterMiddlewares(app, c.Config, zap.L())
+	handler, err := httpin.New(c.Config.GRPCAddr, grpcclient.Options{
+		Timeout:       c.Config.GRPCTimeout,
+		RetryAttempts: c.Config.GRPCRetryAttempts,
+		RetryBackoff:  c.Config.GRPCRetryBackoff,
+	})
+	if err != nil {
+		zap.L().Fatal("grpc client", zap.Error(err))
+	}
+	defer handler.Close()
+	RegisterRoutes(app, handler)
+
+	errCh := make(chan error, 2)
+	go func() { errCh <- grpcSrv.Serve(lis) }()
+	go func() { errCh <- app.Listen(c.Config.GatewayAddr) }()
+
+	sigCh := make(chan os.Signal, 1)
+	signal.Notify(sigCh, os.Interrupt, syscall.SIGTERM)
+
+	select {
+	case err := <-errCh:
+		if err != nil {
+			zap.L().Error("server error", zap.Error(err))
+		}
+	case <-sigCh:
+		zap.L().Info("shutdown signal")
+	}
+	grpcSrv.GracefulStop()
+	_ = app.Shutdown()
+}
+
+func RunGRPC() {
+	c, err := NewContainer()
+	if err != nil {
+		panic(err)
+	}
+	logShutdown, err := logger.Init(c.Config.LogLevel, c.Config.AppName, c.Config.AppVersion)
+	if err != nil {
+		panic(err)
+	}
+	defer logShutdown()
+	obsShutdown := observability.Init(c.Config.ObservabilityEnabled())
+	defer obsShutdown()
+
+	uc, closeDeps, err := buildUsecase(c.Config)
+	if err != nil {
+		zap.L().Fatal("build usecase", zap.Error(err))
+	}
+	defer closeDeps()
+
+	lis, err := net.Listen("tcp", c.Config.GRPCAddr)
+	if err != nil {
+		zap.L().Fatal("listen", zap.Error(err))
+	}
+	srv := grpc.NewServer()
+	grpcin.Register(srv, grpcin.Deps{PatternLabService: uc})
+	healthpb.RegisterHealthServer(srv, health.NewServer())
+
+	errCh := make(chan error, 1)
+	go func() { errCh <- srv.Serve(lis) }()
+	sigCh := make(chan os.Signal, 1)
+	signal.Notify(sigCh, os.Interrupt, syscall.SIGTERM)
+	select {
+	case <-sigCh:
+	case <-errCh:
+	}
+	srv.GracefulStop()
+}
+
+func RunWorker() {
+	c, err := NewContainer()
+	if err != nil {
+		panic(err)
+	}
+	logShutdown, err := logger.Init(c.Config.LogLevel, c.Config.AppName, c.Config.AppVersion)
+	if err != nil {
+		panic(err)
+	}
+	defer logShutdown()
+	ctx, cancel := signal.NotifyContext(context.Background(), os.Interrupt, syscall.SIGTERM)
+	defer cancel()
+
+	ticker := time.NewTicker(2 * time.Second)
+	defer ticker.Stop()
+	for {
+		select {
+		case <-ctx.Done():
+			return
+		case <-ticker.C:
+			zap.L().Info("worker tick")
+		}
+	}
+}

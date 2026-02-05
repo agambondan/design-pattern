@@ -1,0 +1,209 @@
+# Design Pattern Lab (22 GoF) - Hexagonal v2 + Fiber REST + gRPC
+
+> Repo contoh edukasi untuk 22 design pattern (GoF minus Interpreter) dalam arsitektur hexagonal/clean-style scaffold v2 dari `fiber-grpc-gateway`.
+
+## EN Summary
+This repository demonstrates 22 classic design patterns in one service (`PatternLabService`) with:
+- gRPC API + Fiber REST mirror
+- Hexagonal-style ports/adapters (v2 layout)
+- Runtime-switchable persistence/cache/audit:
+  - PostgreSQL native SQL (`pgx` + `database/sql`)
+  - PostgreSQL ORM (`GORM`)
+  - Redis / in-memory / hybrid cache
+  - SQLite audit store
+
+---
+
+## Fitur Utama (ID)
+- 22 RPC + REST mirror otomatis (1 endpoint per pattern)
+- Struktur v2: `internal/app` sebagai composition root
+- Port per service: `internal/port/pattern_lab_service`
+- Worker scaffold tersedia: `cmd/worker`
+- Mode runtime via env:
+  - `APP_DB_MODE=native|gorm`
+  - `APP_CACHE_MODE=redis|inmem|hybrid`
+  - `APP_AUDIT_MODE=sqlite|noop`
+
+## 22 Pattern yang Dicontohkan
+### Creational
+1. Abstract Factory
+2. Builder
+3. Factory Method
+4. Prototype
+5. Singleton
+
+### Structural
+6. Adapter
+7. Bridge
+8. Composite
+9. Decorator
+10. Facade
+11. Flyweight
+12. Proxy
+
+### Behavioral
+13. Chain of Responsibility
+14. Command
+15. Iterator
+16. Mediator
+17. Memento
+18. Observer
+19. State
+20. Strategy
+21. Template Method
+22. Visitor
+
+---
+
+## Struktur Folder (v2)
+```text
+.
+├── api/
+│   ├── proto/pattern_lab.proto
+│   └── openapi/
+├── cmd/
+│   ├── api/
+│   ├── grpc/
+│   ├── gateway/
+│   └── worker/
+├── internal/
+│   ├── app/
+│   │   ├── container.go
+│   │   ├── routes.go
+│   │   └── routes_pattern_lab_service.go
+│   ├── port/pattern_lab_service/
+│   │   ├── inbound.go
+│   │   └── outbound.go
+│   ├── adapter/
+│   │   ├── inbound/
+│   │   │   ├── grpcserver/
+│   │   │   └── httpfiber/
+│   │   └── outbound/
+│   │       └── grpcclient/
+│   ├── adapters/outbound/
+│   │   ├── postgresnative/
+│   │   ├── postgresgorm/
+│   │   ├── cache/{redis,inmem,hybrid}/
+│   │   └── sqlite/
+│   ├── service/usecase/
+│   ├── domain/patterns/
+│   └── worker/pattern_lab_service/
+├── migrations/postgres/
+├── deployments/
+└── pkg/
+```
+
+> Catatan: repo ini sudah **v2-only**. Struktur legacy dihapus agar import graph tetap bersih.
+
+---
+
+## Konfigurasi Environment
+Contoh variabel utama:
+
+```bash
+# server
+GATEWAY_ADDR=:8080
+GRPC_ADDR=:50051
+
+# runtime mode
+APP_DB_MODE=native        # native|gorm
+APP_CACHE_MODE=hybrid     # redis|inmem|hybrid
+APP_AUDIT_MODE=sqlite     # sqlite|noop
+
+# postgres
+POSTGRES_DSN=postgres://postgres:postgres@localhost:5432/pattern_lab?sslmode=disable
+
+# redis
+REDIS_ADDR=localhost:6379
+REDIS_PASSWORD=
+REDIS_DB=0
+REDIS_PREFIX=pattern-lab
+
+# sqlite
+SQLITE_DSN=file:data.db?_pragma=busy_timeout(5000)&_pragma=journal_mode(WAL)
+```
+
+---
+
+## Menjalankan Project
+
+### Local
+```bash
+make generate
+go mod tidy
+go test ./...
+
+# start api (grpc + fiber gateway)
+go run ./cmd/api
+```
+
+### Jalankan mode terpisah
+```bash
+go run ./cmd/grpc
+go run ./cmd/gateway
+go run ./cmd/worker
+```
+
+### Docker Compose (Postgres + Redis)
+```bash
+docker compose -f deployments/docker-compose.yml up -d
+```
+
+---
+
+## Endpoint
+- Health:
+  - `GET /healthz`
+  - `GET /readyz`
+- OpenAPI:
+  - `GET /openapi.json`
+  - `GET /openapi.yaml`
+- Pattern REST mirror:
+  - `POST /v1/patternlabservice/<method>`
+  - contoh: `POST /v1/patternlabservice/runbuilder`
+
+> gRPC service: `patternlab.v1.PatternLabService`.
+
+---
+
+## Testing Guide
+```bash
+# all tests
+go test ./...
+
+# usecase only
+go test ./internal/service/usecase -run PatternLab
+
+# e2e parity grpc/rest
+go test ./internal/e2e -run Parity
+```
+
+Integration optional env:
+- `TEST_POSTGRES_DSN` for postgres adapter tests
+- `TEST_REDIS_ADDR` for redis adapter tests
+
+---
+
+## Troubleshooting
+1. `make generate` gagal `go_package`:
+   - pastikan `api/proto/pattern_lab.proto` berisi `option go_package = "github.com/agambondan/design-pattern/pkg;pkg"`.
+2. Mode runtime invalid:
+   - cek `APP_DB_MODE`, `APP_CACHE_MODE`, `APP_AUDIT_MODE` sesuai enum valid.
+3. Redis down pada mode hybrid:
+   - otomatis fallback ke in-memory cache.
+
+---
+
+## Migration to v2-only
+- Legacy folder `internal/transport/*`, `internal/repository/*`, dan `internal/service/ports/*` tidak dipakai lagi.
+- Import standar:
+  - inbound: `internal/adapter/inbound/...`
+  - outbound grpc client: `internal/adapter/outbound/grpcclient`
+  - ports: `internal/port/pattern_lab_service`
+
+---
+
+## Roadmap
+- Tambah fixture data per pattern agar output lebih representatif
+- Tambah benchmark compare native SQL vs GORM
+- Tambah queue adapter real (Redis stream / NATS / RabbitMQ) untuk worker

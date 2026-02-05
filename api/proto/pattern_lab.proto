@@ -1,0 +1,90 @@
+syntax = "proto3";
+
+package patternlab.v1;
+
+option go_package = "github.com/agambondan/design-pattern/pkg;pkg";
+
+message PatternResponse {
+  string pattern_name = 1;
+  string category = 2;
+  string input = 3;
+  string result = 4;
+  string trace_id = 5;
+  string storage_used = 6;
+  string cache_used = 7;
+  string timestamp = 8;
+}
+
+message RunAbstractFactoryRequest { string input = 1; }
+message RunAbstractFactoryResponse { PatternResponse data = 1; }
+message RunBuilderRequest { string input = 1; }
+message RunBuilderResponse { PatternResponse data = 1; }
+message RunFactoryMethodRequest { string input = 1; }
+message RunFactoryMethodResponse { PatternResponse data = 1; }
+message RunPrototypeRequest { string input = 1; }
+message RunPrototypeResponse { PatternResponse data = 1; }
+message RunSingletonRequest { string input = 1; }
+message RunSingletonResponse { PatternResponse data = 1; }
+
+message RunAdapterRequest { string input = 1; }
+message RunAdapterResponse { PatternResponse data = 1; }
+message RunBridgeRequest { string input = 1; }
+message RunBridgeResponse { PatternResponse data = 1; }
+message RunCompositeRequest { string input = 1; }
+message RunCompositeResponse { PatternResponse data = 1; }
+message RunDecoratorRequest { string input = 1; }
+message RunDecoratorResponse { PatternResponse data = 1; }
+message RunFacadeRequest { string input = 1; }
+message RunFacadeResponse { PatternResponse data = 1; }
+message RunFlyweightRequest { string input = 1; }
+message RunFlyweightResponse { PatternResponse data = 1; }
+message RunProxyRequest { string input = 1; }
+message RunProxyResponse { PatternResponse data = 1; }
+
+message RunChainOfResponsibilityRequest { string input = 1; }
+message RunChainOfResponsibilityResponse { PatternResponse data = 1; }
+message RunCommandRequest { string input = 1; }
+message RunCommandResponse { PatternResponse data = 1; }
+message RunIteratorRequest { string input = 1; }
+message RunIteratorResponse { PatternResponse data = 1; }
+message RunMediatorRequest { string input = 1; }
+message RunMediatorResponse { PatternResponse data = 1; }
+message RunMementoRequest { string input = 1; }
+message RunMementoResponse { PatternResponse data = 1; }
+message RunObserverRequest { string input = 1; }
+message RunObserverResponse { PatternResponse data = 1; }
+message RunStateRequest { string input = 1; }
+message RunStateResponse { PatternResponse data = 1; }
+message RunStrategyRequest { string input = 1; }
+message RunStrategyResponse { PatternResponse data = 1; }
+message RunTemplateMethodRequest { string input = 1; }
+message RunTemplateMethodResponse { PatternResponse data = 1; }
+message RunVisitorRequest { string input = 1; }
+message RunVisitorResponse { PatternResponse data = 1; }
+
+service PatternLabService {
+  rpc RunAbstractFactory(RunAbstractFactoryRequest) returns (RunAbstractFactoryResponse);
+  rpc RunBuilder(RunBuilderRequest) returns (RunBuilderResponse);
+  rpc RunFactoryMethod(RunFactoryMethodRequest) returns (RunFactoryMethodResponse);
+  rpc RunPrototype(RunPrototypeRequest) returns (RunPrototypeResponse);
+  rpc RunSingleton(RunSingletonRequest) returns (RunSingletonResponse);
+
+  rpc RunAdapter(RunAdapterRequest) returns (RunAdapterResponse);
+  rpc RunBridge(RunBridgeRequest) returns (RunBridgeResponse);
+  rpc RunComposite(RunCompositeRequest) returns (RunCompositeResponse);
+  rpc RunDecorator(RunDecoratorRequest) returns (RunDecoratorResponse);
+  rpc RunFacade(RunFacadeRequest) returns (RunFacadeResponse);
+  rpc RunFlyweight(RunFlyweightRequest) returns (RunFlyweightResponse);
+  rpc RunProxy(RunProxyRequest) returns (RunProxyResponse);
+
+  rpc RunChainOfResponsibility(RunChainOfResponsibilityRequest) returns (RunChainOfResponsibilityResponse);
+  rpc RunCommand(RunCommandRequest) returns (RunCommandResponse);
+  rpc RunIterator(RunIteratorRequest) returns (RunIteratorResponse);
+  rpc RunMediator(RunMediatorRequest) returns (RunMediatorResponse);
+  rpc RunMemento(RunMementoRequest) returns (RunMementoResponse);
+  rpc RunObserver(RunObserverRequest) returns (RunObserverResponse);
+  rpc RunState(RunStateRequest) returns (RunStateResponse);
+  rpc RunStrategy(RunStrategyRequest) returns (RunStrategyResponse);
+  rpc RunTemplateMethod(RunTemplateMethodRequest) returns (RunTemplateMethodResponse);
+  rpc RunVisitor(RunVisitorRequest) returns (RunVisitorResponse);
+}

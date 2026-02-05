@@ -1,0 +1,19 @@
+package grpcserver
+
+import (
+	"context"
+
+	apperrors "github.com/agambondan/design-pattern/internal/common/errors"
+	pb "github.com/agambondan/design-pattern/pkg"
+)
+
+func (s *PatternLabServiceHandler) RunProxy(ctx context.Context, req *pb.RunProxyRequest) (*pb.RunProxyResponse, error) {
+	if err := req.Validate(); err != nil {
+		return nil, apperrors.ToStatus(err)
+	}
+	resp, err := s.usecase.RunProxy(ctx, req)
+	if err != nil {
+		return nil, apperrors.ToStatus(err)
+	}
+	return resp, nil
+}
