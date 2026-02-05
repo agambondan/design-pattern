@@ -18,7 +18,9 @@ import (
 	inmemcache "github.com/agambondan/design-pattern/internal/adapters/outbound/cache/inmem"
 	rediscache "github.com/agambondan/design-pattern/internal/adapters/outbound/cache/redis"
 	postgresgorm "github.com/agambondan/design-pattern/internal/adapters/outbound/postgresgorm"
+	gormacc "github.com/agambondan/design-pattern/internal/adapters/outbound/postgresgorm/accounting"
 	postgresnative "github.com/agambondan/design-pattern/internal/adapters/outbound/postgresnative"
+	nativeacc "github.com/agambondan/design-pattern/internal/adapters/outbound/postgresnative/accounting"
 	sqlaudit "github.com/agambondan/design-pattern/internal/adapters/outbound/sqlite"
 	"github.com/agambondan/design-pattern/internal/common/config"
 	"github.com/agambondan/design-pattern/internal/common/logger"
@@ -137,12 +139,33 @@ func buildUsecase(cfg config.Config) (*usecase.PatternLabServiceUsecase, func(),
 		audit = noopAudit{}
 		closeAudit = func() {}
 	}
-	uc := usecase.NewPatternLabServiceUsecaseWithDeps(usecase.Deps{
+	deps := usecase.Deps{
 		Store:    store,
 		Cache:    cache,
 		Audit:    audit,
 		CacheTTL: 2 * time.Minute,
-	})
+	}
+	switch s := store.(type) {
+	case *postgresnative.Store:
+		repo := nativeacc.New(s.DB())
+		if err := repo.Migrate(context.Background()); err != nil {
+			zap.L().Warn("native accounting migrate failed; fallback memory engine", zap.Error(err))
+		} else {
+			deps.AccountRepo = repo
+			deps.JournalRepo = repo
+			deps.LedgerRepo = repo
+		}
+	case *postgresgorm.Store:
+		repo := gormacc.New(s.DB())
+		if err := repo.Migrate(); err != nil {
+			zap.L().Warn("gorm accounting migrate failed; fallback memory engine", zap.Error(err))
+		} else {
+			deps.AccountRepo = repo
+			deps.JournalRepo = repo
+			deps.LedgerRepo = repo
+		}
+	}
+	uc := usecase.NewPatternLabServiceUsecaseWithDeps(deps)
 	cleanup := func() {
 		closeAudit()
 		closeCache()

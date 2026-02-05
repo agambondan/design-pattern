@@ -59,3 +59,4 @@ VALUES ($1,$2,$3,$4,$5,$6,$7,$8)`,
 func (s *Store) Ping(ctx context.Context) error { return s.db.PingContext(ctx) }
 func (s *Store) Close() error                   { return s.db.Close() }
 func (s *Store) Name() string                   { return "postgres-native" }
+func (s *Store) DB() *sql.DB                    { return s.db }

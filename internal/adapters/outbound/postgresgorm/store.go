@@ -69,3 +69,4 @@ func (s *Store) Close() error {
 }
 
 func (s *Store) Name() string { return "postgres-gorm" }
+func (s *Store) DB() *gorm.DB { return s.db }

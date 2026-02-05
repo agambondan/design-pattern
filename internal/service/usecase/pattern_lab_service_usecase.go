@@ -2,13 +2,11 @@ package usecase
 
 import (
 	"context"
-	"encoding/json"
-	"fmt"
-	"reflect"
-	"strings"
+	"errors"
 	"time"
 
 	port "github.com/agambondan/design-pattern/internal/port/pattern_lab_service"
+	accuc "github.com/agambondan/design-pattern/internal/service/usecase/accounting"
 	pb "github.com/agambondan/design-pattern/pkg"
 )
 
@@ -32,10 +30,13 @@ type PatternLabServiceUsecase struct {
 
 // Deps configures usecase dependencies for v2 runtime wiring.
 type Deps struct {
-	Store    port.PatternResultStore
-	Cache    port.CachePort
-	Audit    port.AuditPort
-	CacheTTL time.Duration
+	Store       port.PatternResultStore
+	Cache       port.CachePort
+	Audit       port.AuditPort
+	AccountRepo port.AccountRepository
+	JournalRepo port.JournalRepository
+	LedgerRepo  port.LedgerRepository
+	CacheTTL    time.Duration
 }
 
 // NewPatternLabServiceUsecase creates a usecase using Store-like contract.
@@ -51,13 +52,22 @@ func NewPatternLabServiceUsecaseWithDeps(deps Deps) *PatternLabServiceUsecase {
 	if deps.CacheTTL <= 0 {
 		deps.CacheTTL = 2 * time.Minute
 	}
-	return &PatternLabServiceUsecase{store: &resultStoreAdapter{deps: deps}}
+	adapter := &resultStoreAdapter{
+		deps: deps,
+		orchestrator: accuc.NewOrchestrator(accuc.RepoDeps{
+			AccountRepo: deps.AccountRepo,
+			JournalRepo: deps.JournalRepo,
+			LedgerRepo:  deps.LedgerRepo,
+		}),
+	}
+	return &PatternLabServiceUsecase{store: adapter}
 }
 
 var _ port.PatternLabServiceUsecase = (*PatternLabServiceUsecase)(nil)
 
 type resultStoreAdapter struct {
-	deps Deps
+	deps         Deps
+	orchestrator *accuc.Orchestrator
 }
 
 func (a *resultStoreAdapter) Ping(ctx context.Context) error {
@@ -81,52 +91,44 @@ func (a *resultStoreAdapter) Close() error {
 }
 
 func (a *resultStoreAdapter) SaveCall(ctx context.Context, service, method string, request, response any) error {
-	patternName := strings.TrimPrefix(method, "Run")
-	category := patternCategory(patternName)
-	input := readInput(request)
-	cacheKey := strings.ToLower(patternName) + ":" + input
-
-	resultText := "executed " + patternName
-	cacheUsed := "none"
+	req, ok := request.(*pb.RunPatternRequest)
+	if !ok {
+		return errors.New("unexpected request type")
+	}
+	resp, ok := response.(*pb.RunPatternResponse)
+	if !ok {
+		return errors.New("unexpected response type")
+	}
+	patternName := method
+	if len(method) > 3 && method[:3] == "Run" {
+		patternName = method[3:]
+	}
+	result, meta, err := a.orchestrator.Execute(ctx, patternName, req)
+	if err != nil {
+		return err
+	}
+	result.StorageUsed = "noop"
+	if a.deps.Store != nil {
+		result.StorageUsed = a.deps.Store.Name()
+	}
+	result.CacheUsed = "none"
 	if a.deps.Cache != nil {
-		if cached, found, err := a.deps.Cache.Get(ctx, cacheKey); err == nil && found {
-			resultText = cached
-			cacheUsed = a.deps.Cache.Name() + "(hit)"
-		} else {
-			cacheUsed = a.deps.Cache.Name() + "(miss)"
-			_ = a.deps.Cache.Set(ctx, cacheKey, resultText, a.deps.CacheTTL)
-		}
+		result.CacheUsed = a.deps.Cache.Name()
 	}
-
-	payload := &pb.PatternResponse{
-		PatternName: patternName,
-		Category:    category,
-		Input:       input,
-		Result:      resultText,
-		TraceId:     newTraceID(),
-		Timestamp:   time.Now().UTC().Format(time.RFC3339),
-	}
-	if a.deps.Store != nil {
-		payload.StorageUsed = a.deps.Store.Name()
-	} else {
-		payload.StorageUsed = "noop"
-	}
-	payload.CacheUsed = cacheUsed
-
-	setResponseData(response, payload)
+	resp.Data = result
+	resp.Meta = meta
 
 	if a.deps.Store != nil {
-		err := a.deps.Store.SaveResult(ctx, port.PatternResult{
-			PatternName: payload.PatternName,
-			Category:    payload.Category,
-			Input:       payload.Input,
-			Result:      payload.Result,
-			TraceID:     payload.TraceId,
-			StorageUsed: payload.StorageUsed,
-			CacheUsed:   payload.CacheUsed,
+		if err := a.deps.Store.SaveResult(ctx, port.PatternResult{
+			PatternName: patternName,
+			Category:    patternCategory(patternName),
+			Input:       req.GetOperation(),
+			Result:      result.GetStatus(),
+			TraceID:     newTraceID(),
+			StorageUsed: result.GetStorageUsed(),
+			CacheUsed:   result.GetCacheUsed(),
 			Timestamp:   time.Now().UTC(),
-		})
-		if err != nil {
+		}); err != nil {
 			return err
 		}
 	}
@@ -138,55 +140,6 @@ func (a *resultStoreAdapter) SaveCall(ctx context.Context, service, method strin
 	return nil
 }
 
-func readInput(request any) string {
-	if request == nil {
-		return ""
-	}
-	v := reflect.ValueOf(request)
-	if v.Kind() == reflect.Pointer && !v.IsNil() {
-		v = v.Elem()
-	}
-	if v.Kind() == reflect.Struct {
-		f := v.FieldByName("Input")
-		if f.IsValid() && f.Kind() == reflect.String {
-			return f.String()
-		}
-	}
-	data, err := json.Marshal(request)
-	if err != nil {
-		return ""
-	}
-	var m map[string]any
-	if err := json.Unmarshal(data, &m); err != nil {
-		return ""
-	}
-	if s, ok := m["input"].(string); ok {
-		return s
-	}
-	return ""
-}
-
-func setResponseData(response any, payload *pb.PatternResponse) {
-	if response == nil {
-		return
-	}
-	v := reflect.ValueOf(response)
-	if v.Kind() != reflect.Pointer || v.IsNil() {
-		return
-	}
-	v = v.Elem()
-	if v.Kind() != reflect.Struct {
-		return
-	}
-	field := v.FieldByName("Data")
-	if !field.IsValid() || !field.CanSet() {
-		return
-	}
-	if field.Type() == reflect.TypeOf(&pb.PatternResponse{}) {
-		field.Set(reflect.ValueOf(payload))
-	}
-}
-
 func patternCategory(pattern string) string {
 	switch pattern {
 	case "AbstractFactory", "Builder", "FactoryMethod", "Prototype", "Singleton":
@@ -196,6 +149,6 @@ func patternCategory(pattern string) string {
 	case "ChainOfResponsibility", "Command", "Iterator", "Mediator", "Memento", "Observer", "State", "Strategy", "TemplateMethod", "Visitor":
 		return "behavioral"
 	default:
-		return fmt.Sprintf("unknown:%s", pattern)
+		return "unknown"
 	}
 }

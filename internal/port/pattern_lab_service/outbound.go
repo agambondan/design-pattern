@@ -3,6 +3,8 @@ package port
 import (
 	"context"
 	"time"
+
+	acc "github.com/agambondan/design-pattern/internal/domain/accounting"
 )
 
 // PatternResult is the canonical persisted payload for pattern execution.
@@ -40,6 +42,42 @@ type AuditPort interface {
 	Ping(ctx context.Context) error
 	Close() error
 	Name() string
+}
+
+// AccountRepository handles chart-of-account retrieval/management.
+type AccountRepository interface {
+	GetByCode(ctx context.Context, tenantID, code string) (acc.Account, error)
+	Upsert(ctx context.Context, tenantID string, account acc.Account) error
+}
+
+// JournalRepository handles journal drafts and posted entries.
+type JournalRepository interface {
+	SaveDraft(ctx context.Context, draft acc.JournalDraft) error
+	GetDraft(ctx context.Context, tenantID, draftID string) (acc.JournalDraft, error)
+	SaveEntry(ctx context.Context, entry acc.JournalEntry) error
+	GetEntryByDocRef(ctx context.Context, tenantID, docRef string) (acc.JournalEntry, bool, error)
+}
+
+// LedgerRepository handles ledger balance projection and reporting reads.
+type LedgerRepository interface {
+	ApplyEntry(ctx context.Context, entry acc.JournalEntry) error
+	TrialBalance(ctx context.Context, tenantID, period string) ([]acc.LedgerBalance, error)
+	Movements(ctx context.Context, tenantID, period, accountCode string) ([]acc.JournalLine, error)
+}
+
+// PostingPolicyPort controls if and how posting is allowed.
+type PostingPolicyPort interface {
+	CanPost(ctx context.Context, tenantID, period string) error
+}
+
+// ExchangeRatePort provides conversion rate stubs for future multi-currency support.
+type ExchangeRatePort interface {
+	Rate(ctx context.Context, base, quote, period string) (float64, error)
+}
+
+// EventBusPort emits domain events (observer/command integration).
+type EventBusPort interface {
+	Publish(ctx context.Context, topic string, payload any) error
 }
 
 // Queue is a generic worker queue contract for PatternLabService.
