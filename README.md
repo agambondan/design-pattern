@@ -16,6 +16,7 @@ This repository demonstrates 22 classic design patterns in one service (`Pattern
 
 ## Fitur Utama (ID)
 - 22 RPC + REST mirror otomatis (1 endpoint per pattern)
+- Contract API sudah upgraded (breaking) ke typed accounting payload (`RunPatternRequest/RunPatternResponse`)
 - Struktur v2: `internal/app` sebagai composition root
 - Port per service: `internal/port/pattern_lab_service`
 - Worker scaffold tersedia: `cmd/worker`
@@ -52,6 +53,8 @@ This repository demonstrates 22 classic design patterns in one service (`Pattern
 20. Strategy
 21. Template Method
 22. Visitor
+
+> Implementasi sekarang bukan lagi placeholder string; pattern diterapkan komposit pada alur GL: draft -> validate -> post -> report.
 
 ---
 
@@ -164,6 +167,50 @@ docker compose -f deployments/docker-compose.yml up -d
 
 > gRPC service: `patternlab.v1.PatternLabService`.
 
+## Operation Contract
+`RunPatternRequest.operation` menentukan behavior GL core:
+- `create_draft`
+- `validate_draft`
+- `post_journal`
+- `trial_balance`
+- `ledger_query`
+
+Default mapping (jika `operation` kosong):
+- Creational -> `create_draft`
+- Structural -> `validate_draft`
+- Behavioral (except visitor/iterator/template) -> `post_journal`
+- `Visitor` -> `trial_balance`
+- `Iterator`/`TemplateMethod` -> `ledger_query`
+
+Contoh payload:
+```json
+{
+  "context": {
+    "tenantId": "tenant-a",
+    "actorId": "user-1",
+    "currency": "IDR",
+    "correlationId": "req-123"
+  },
+  "operation": "post_journal",
+  "draft": {
+    "draftId": "DRAFT-000001",
+    "docRef": "INV-001",
+    "journalType": "general",
+    "period": "2026-02",
+    "lines": [
+      {"accountCode": "1000", "debit": 100000},
+      {"accountCode": "2000", "credit": 100000}
+    ]
+  },
+  "posting": {
+    "docRef": "INV-001",
+    "draftId": "DRAFT-000001",
+    "deferred": false,
+    "strategy": "immediate"
+  }
+}
+```
+
 ---
 
 ## Testing Guide
@@ -209,6 +256,4 @@ Integration optional env:
 ---
 
 ## Roadmap
-- Tambah fixture data per pattern agar output lebih representatif
-- Tambah benchmark compare native SQL vs GORM
-- Tambah queue adapter real (Redis stream / NATS / RabbitMQ) untuk worker
+- Lihat detail roadmap accounting di `docs/accounting-roadmap.md`
