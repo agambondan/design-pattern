@@ -26,6 +26,7 @@ type Config struct {
 	DBMode      string
 	CacheMode   string
 	AuditMode   string
+	QueueMode   string
 	PostgresDSN string
 	RedisAddr   string
 	RedisPass   string
@@ -67,6 +68,7 @@ func Load() Config {
 		DBMode:      strings.ToLower(getEnv("APP_DB_MODE", "native")),
 		CacheMode:   strings.ToLower(getEnv("APP_CACHE_MODE", "inmem")),
 		AuditMode:   strings.ToLower(getEnv("APP_AUDIT_MODE", "sqlite")),
+		QueueMode:   strings.ToLower(getEnv("APP_QUEUE_MODE", "dual")),
 		PostgresDSN: getEnv("POSTGRES_DSN", "postgres://postgres:postgres@localhost:5432/pattern_lab?sslmode=disable"),
 		RedisAddr:   getEnv("REDIS_ADDR", "localhost:6379"),
 		RedisPass:   getEnv("REDIS_PASSWORD", ""),
@@ -166,6 +168,7 @@ func loadFromFile(path string) (Config, error) {
 		DBMode:              strings.ToLower(getMapString(fc, "db_mode")),
 		CacheMode:           strings.ToLower(getMapString(fc, "cache_mode")),
 		AuditMode:           strings.ToLower(getMapString(fc, "audit_mode")),
+		QueueMode:           strings.ToLower(getMapString(fc, "queue_mode")),
 		PostgresDSN:         getMapString(fc, "postgres_dsn"),
 		RedisAddr:           getMapString(fc, "redis_addr"),
 		RedisPass:           getMapString(fc, "redis_password"),
@@ -324,6 +327,9 @@ func mergeConfig(base Config, override Config) Config {
 	if override.AuditMode != "" {
 		base.AuditMode = override.AuditMode
 	}
+	if override.QueueMode != "" {
+		base.QueueMode = override.QueueMode
+	}
 	if override.PostgresDSN != "" {
 		base.PostgresDSN = override.PostgresDSN
 	}
@@ -419,6 +425,16 @@ func (c Config) Validate() error {
 	}
 	if auditMode == "sqlite" && strings.TrimSpace(c.SQLiteDSN) == "" {
 		return errors.New("SQLITE_DSN is required when APP_AUDIT_MODE is sqlite")
+	}
+
+	queueMode := strings.ToLower(strings.TrimSpace(c.QueueMode))
+	switch queueMode {
+	case "inmem", "redis", "dual":
+	default:
+		return errors.New("APP_QUEUE_MODE must be inmem, redis, or dual")
+	}
+	if (queueMode == "redis" || queueMode == "dual") && strings.TrimSpace(c.RedisAddr) == "" {
+		return errors.New("REDIS_ADDR is required when APP_QUEUE_MODE is redis or dual")
 	}
 
 	authMode := strings.ToLower(strings.TrimSpace(c.AuthMode))

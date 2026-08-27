@@ -14,19 +14,25 @@ import (
 	httpin "github.com/agambondan/design-pattern/internal/adapter/inbound/httpfiber"
 	"github.com/agambondan/design-pattern/internal/adapter/inbound/middleware"
 	grpcclient "github.com/agambondan/design-pattern/internal/adapter/outbound/grpcclient"
-	cachehybrid "github.com/agambondan/design-pattern/internal/adapters/outbound/cache/hybrid"
+	"github.com/agambondan/design-pattern/internal/adapters/outbound/cache/hybrid"
 	inmemcache "github.com/agambondan/design-pattern/internal/adapters/outbound/cache/inmem"
 	rediscache "github.com/agambondan/design-pattern/internal/adapters/outbound/cache/redis"
+	"github.com/agambondan/design-pattern/internal/adapters/outbound/eventbus"
+	"github.com/agambondan/design-pattern/internal/adapters/outbound/exchangerate"
 	postgresgorm "github.com/agambondan/design-pattern/internal/adapters/outbound/postgresgorm"
 	gormacc "github.com/agambondan/design-pattern/internal/adapters/outbound/postgresgorm/accounting"
 	postgresnative "github.com/agambondan/design-pattern/internal/adapters/outbound/postgresnative"
 	nativeacc "github.com/agambondan/design-pattern/internal/adapters/outbound/postgresnative/accounting"
+	dualqueue "github.com/agambondan/design-pattern/internal/adapters/outbound/queue/dual"
+	inmemqueue "github.com/agambondan/design-pattern/internal/adapters/outbound/queue/inmem"
+	redisqueue "github.com/agambondan/design-pattern/internal/adapters/outbound/queue/redis"
 	sqlaudit "github.com/agambondan/design-pattern/internal/adapters/outbound/sqlite"
 	"github.com/agambondan/design-pattern/internal/common/config"
 	"github.com/agambondan/design-pattern/internal/common/logger"
 	"github.com/agambondan/design-pattern/internal/common/observability"
 	port "github.com/agambondan/design-pattern/internal/port/pattern_lab_service"
 	usecase "github.com/agambondan/design-pattern/internal/service/usecase"
+	worker "github.com/agambondan/design-pattern/internal/worker/pattern_lab_service"
 	"github.com/gofiber/fiber/v3"
 	"go.uber.org/zap"
 	"google.golang.org/grpc"
@@ -93,13 +99,34 @@ func buildCache(cfg config.Config) (port.CachePort, func(), error) {
 	case "hybrid":
 		rc, err := rediscache.New(cfg.RedisAddr, cfg.RedisPass, cfg.RedisDB, cfg.RedisPrefix)
 		if err != nil {
-			// graceful fallback when redis is down
 			return inmem, func() { _ = inmem.Close() }, nil
 		}
-		h := cachehybrid.New(rc, inmem)
+		h := hybrid.New(rc, inmem)
 		return h, func() { _ = h.Close() }, nil
 	default:
 		return nil, nil, errors.New("unsupported cache mode")
+	}
+}
+
+func buildQueue(cfg config.Config) (port.Queue, func(), error) {
+	inmem := inmemqueue.New()
+	switch cfg.QueueMode {
+	case "inmem":
+		return inmem, func() {}, nil
+	case "redis":
+		rq, err := redisqueue.New(cfg.RedisAddr, cfg.RedisPass, cfg.RedisDB)
+		if err != nil {
+			return nil, nil, err
+		}
+		return rq, func() {}, nil
+	case "dual":
+		rq, err := redisqueue.New(cfg.RedisAddr, cfg.RedisPass, cfg.RedisDB)
+		if err != nil {
+			return inmem, func() {}, nil
+		}
+		return dualqueue.New(rq, inmem), func() {}, nil
+	default:
+		return nil, nil, errors.New("unsupported queue mode")
 	}
 }
 
@@ -119,7 +146,7 @@ func buildAudit(cfg config.Config) (port.AuditPort, func(), error) {
 	}
 }
 
-func buildUsecase(cfg config.Config) (*usecase.PatternLabServiceUsecase, func(), error) {
+func buildUsecase(cfg config.Config, queue port.Queue) (*usecase.PatternLabServiceUsecase, func(), error) {
 	store, closeStore, err := buildStore(cfg)
 	if err != nil {
 		zap.L().Warn("store init failed, fallback noop", zap.Error(err))
@@ -143,8 +170,12 @@ func buildUsecase(cfg config.Config) (*usecase.PatternLabServiceUsecase, func(),
 		Store:    store,
 		Cache:    cache,
 		Audit:    audit,
+		Queue:    queue,
+		EventBus: eventbus.New(),
+		Exchange: exchangerate.New(),
 		CacheTTL: 2 * time.Minute,
 	}
+	// attach accounting repositories if using postgres
 	switch s := store.(type) {
 	case *postgresnative.Store:
 		repo := nativeacc.New(s.DB())
@@ -154,6 +185,10 @@ func buildUsecase(cfg config.Config) (*usecase.PatternLabServiceUsecase, func(),
 			deps.AccountRepo = repo
 			deps.JournalRepo = repo
 			deps.LedgerRepo = repo
+			deps.PeriodRepo = repo
+			deps.InvoiceRepo = repo
+			deps.BillRepo = repo
+			deps.PaymentRepo = repo
 		}
 	case *postgresgorm.Store:
 		repo := gormacc.New(s.DB())
@@ -163,6 +198,10 @@ func buildUsecase(cfg config.Config) (*usecase.PatternLabServiceUsecase, func(),
 			deps.AccountRepo = repo
 			deps.JournalRepo = repo
 			deps.LedgerRepo = repo
+			deps.PeriodRepo = repo
+			deps.InvoiceRepo = repo
+			deps.BillRepo = repo
+			deps.PaymentRepo = repo
 		}
 	}
 	uc := usecase.NewPatternLabServiceUsecaseWithDeps(deps)
@@ -187,7 +226,15 @@ func RunAPI() {
 	obsShutdown := observability.Init(c.Config.ObservabilityEnabled())
 	defer obsShutdown()
 
-	uc, closeDeps, err := buildUsecase(c.Config)
+	queue, closeQueue, err := buildQueue(c.Config)
+	if err != nil {
+		zap.L().Warn("queue init failed, fallback inmem", zap.Error(err))
+		queue = inmemqueue.New()
+		closeQueue = func() {}
+	}
+	defer closeQueue()
+
+	uc, closeDeps, err := buildUsecase(c.Config, queue)
 	if err != nil {
 		zap.L().Fatal("build usecase", zap.Error(err))
 	}
@@ -255,7 +302,15 @@ func RunGRPC() {
 	obsShutdown := observability.Init(c.Config.ObservabilityEnabled())
 	defer obsShutdown()
 
-	uc, closeDeps, err := buildUsecase(c.Config)
+	queue, closeQueue, err := buildQueue(c.Config)
+	if err != nil {
+		zap.L().Warn("queue init failed, fallback inmem", zap.Error(err))
+		queue = inmemqueue.New()
+		closeQueue = func() {}
+	}
+	defer closeQueue()
+
+	uc, closeDeps, err := buildUsecase(c.Config, queue)
 	if err != nil {
 		zap.L().Fatal("build usecase", zap.Error(err))
 	}
@@ -293,14 +348,20 @@ func RunWorker() {
 	ctx, cancel := signal.NotifyContext(context.Background(), os.Interrupt, syscall.SIGTERM)
 	defer cancel()
 
-	ticker := time.NewTicker(2 * time.Second)
-	defer ticker.Stop()
-	for {
-		select {
-		case <-ctx.Done():
-			return
-		case <-ticker.C:
-			zap.L().Info("worker tick")
-		}
+	queue, closeQueue, err := buildQueue(c.Config)
+	if err != nil {
+		zap.L().Warn("queue init failed, fallback inmem", zap.Error(err))
+		queue = inmemqueue.New()
+		closeQueue = func() {}
 	}
+	defer closeQueue()
+
+	uc, closeDeps, err := buildUsecase(c.Config, queue)
+	if err != nil {
+		zap.L().Fatal("build usecase", zap.Error(err))
+	}
+	defer closeDeps()
+
+	processor := worker.New(uc, queue)
+	_ = processor.Process(ctx)
 }

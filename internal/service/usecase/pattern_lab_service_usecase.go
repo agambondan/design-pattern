@@ -36,6 +36,13 @@ type Deps struct {
 	AccountRepo port.AccountRepository
 	JournalRepo port.JournalRepository
 	LedgerRepo  port.LedgerRepository
+	PeriodRepo  port.PeriodLockRepository
+	InvoiceRepo port.InvoiceRepository
+	BillRepo    port.BillRepository
+	PaymentRepo port.PaymentRepository
+	Queue       port.Queue
+	EventBus    port.EventBusPort
+	Exchange    port.ExchangeRatePort
 	CacheTTL    time.Duration
 }
 
@@ -58,6 +65,13 @@ func NewPatternLabServiceUsecaseWithDeps(deps Deps) *PatternLabServiceUsecase {
 			AccountRepo: deps.AccountRepo,
 			JournalRepo: deps.JournalRepo,
 			LedgerRepo:  deps.LedgerRepo,
+			PeriodRepo:  deps.PeriodRepo,
+			InvoiceRepo: deps.InvoiceRepo,
+			BillRepo:    deps.BillRepo,
+			PaymentRepo: deps.PaymentRepo,
+			Queue:       deps.Queue,
+			EventBus:    deps.EventBus,
+			Exchange:    deps.Exchange,
 		}),
 	}
 	return &PatternLabServiceUsecase{store: adapter}

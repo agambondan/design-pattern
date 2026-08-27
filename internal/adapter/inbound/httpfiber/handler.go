@@ -1051,13 +1051,8 @@ func validateRequest(req protoreflect.ProtoMessage) error {
 	if req == nil {
 		return fmt.Errorf("request is required")
 	}
-	ref := req.ProtoReflect()
-	fields := ref.Descriptor().Fields()
-	for i := 0; i < fields.Len(); i++ {
-		field := fields.Get(i)
-		if field.HasPresence() && !ref.Has(field) {
-			return fmt.Errorf("missing field: %s", field.Name())
-		}
+	if v, ok := req.(interface{ Validate() error }); ok {
+		return v.Validate()
 	}
 	return nil
 }

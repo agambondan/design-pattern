@@ -51,7 +51,10 @@ type Repository struct{ db *gorm.DB }
 func New(db *gorm.DB) *Repository { return &Repository{db: db} }
 
 func (r *Repository) Migrate() error {
-	return r.db.AutoMigrate(&accountModel{}, &draftModel{}, &entryModel{}, &ledgerModel{})
+	if err := r.db.AutoMigrate(&accountModel{}, &draftModel{}, &entryModel{}, &ledgerModel{}); err != nil {
+		return err
+	}
+	return r.MigrateExtra()
 }
 
 func (r *Repository) GetByCode(ctx context.Context, tenantID, code string) (acc.Account, error) {

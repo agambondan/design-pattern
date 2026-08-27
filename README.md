@@ -174,6 +174,12 @@ docker compose -f deployments/docker-compose.yml up -d
 - `post_journal`
 - `trial_balance`
 - `ledger_query`
+- `create_invoice`
+- `create_bill`
+- `apply_payment`
+- `reverse_entry`
+- `lock_period`
+- `close_period`
 
 Default mapping (jika `operation` kosong):
 - Creational -> `create_draft`
@@ -182,7 +188,7 @@ Default mapping (jika `operation` kosong):
 - `Visitor` -> `trial_balance`
 - `Iterator`/`TemplateMethod` -> `ledger_query`
 
-Contoh payload:
+Contoh payload (post journal):
 ```json
 {
   "context": {
@@ -199,7 +205,7 @@ Contoh payload:
     "period": "2026-02",
     "lines": [
       {"accountCode": "1000", "debit": 100000},
-      {"accountCode": "2000", "credit": 100000}
+      {"accountCode": "4000", "credit": 100000}
     ]
   },
   "posting": {
@@ -209,6 +215,88 @@ Contoh payload:
     "strategy": "immediate"
   }
 }
+```
+
+Contoh payload (AR/AP):
+```json
+{
+  "context": {"tenantId": "tenant-a", "actorId": "user-1", "currency": "IDR"},
+  "operation": "create_invoice",
+  "invoice": {
+    "invoiceId": "INV-001",
+    "customerId": "CUST-1",
+    "docRef": "INV-001",
+    "period": "2026-02",
+    "lines": [{"item": "Subscription", "amount": 1500000}],
+    "taxAmount": 150000
+  }
+}
+```
+
+```json
+{
+  "context": {"tenantId": "tenant-a", "actorId": "user-1", "currency": "IDR"},
+  "operation": "create_bill",
+  "bill": {
+    "billId": "BILL-001",
+    "vendorId": "VEND-1",
+    "docRef": "BILL-001",
+    "period": "2026-02",
+    "lines": [{"item": "Hosting", "amount": 750000}]
+  }
+}
+```
+
+```json
+{
+  "context": {"tenantId": "tenant-a", "actorId": "user-1", "currency": "IDR"},
+  "operation": "apply_payment",
+  "payment": {
+    "paymentId": "PAY-001",
+    "docRef": "PAY-001",
+    "amount": 1500000,
+    "withholdingAmount": 50000,
+    "allocations": [{"referenceType": "invoice", "referenceId": "INV-001", "amount": 1500000}]
+  }
+}
+```
+
+Worker flow:
+- jika `posting.deferred=true` maka request akan di-enqueue ke worker topic `post_journal`.
+
+Reversal:
+- gunakan `operation=reverse_entry` dan isi `posting.docRef` yang ingin direverse.
+
+Period lock:
+- gunakan `operation=lock_period`/`close_period` dengan `period.period` dan `period.lockedBy`.
+
+
+### cURL Examples
+```bash
+# create invoice (AR)
+curl -s -X POST http://localhost:8080/v1/patternlabservice/runfacade \
+  -H 'Content-Type: application/json' \
+  -d '{"context":{"tenantId":"tenant-a","actorId":"user-1","currency":"IDR"},"operation":"create_invoice","invoice":{"invoiceId":"INV-001","customerId":"CUST-1","docRef":"INV-001","period":"2026-02","lines":[{"item":"Subscription","amount":1500000}]}}'
+
+# create bill (AP)
+curl -s -X POST http://localhost:8080/v1/patternlabservice/runfacade \
+  -H 'Content-Type: application/json' \
+  -d '{"context":{"tenantId":"tenant-a","actorId":"user-1","currency":"IDR"},"operation":"create_bill","bill":{"billId":"BILL-001","vendorId":"VEND-1","docRef":"BILL-001","period":"2026-02","lines":[{"item":"Hosting","amount":750000}]}}'
+
+# apply payment
+curl -s -X POST http://localhost:8080/v1/patternlabservice/runcommand \
+  -H 'Content-Type: application/json' \
+  -d '{"context":{"tenantId":"tenant-a","actorId":"user-1","currency":"IDR"},"operation":"apply_payment","payment":{"paymentId":"PAY-001","docRef":"PAY-001","amount":1500000,"allocations":[{"referenceType":"invoice","referenceId":"INV-001","amount":1500000}]}}'
+
+# reverse entry
+curl -s -X POST http://localhost:8080/v1/patternlabservice/runstate \
+  -H 'Content-Type: application/json' \
+  -d '{"context":{"tenantId":"tenant-a","actorId":"user-1","currency":"IDR"},"operation":"reverse_entry","posting":{"docRef":"INV-001"}}'
+
+# deferred posting (enqueue to worker)
+curl -s -X POST http://localhost:8080/v1/patternlabservice/runcommand \
+  -H 'Content-Type: application/json' \
+  -d '{"context":{"tenantId":"tenant-a","actorId":"user-1","currency":"IDR"},"operation":"post_journal","draft":{"draftId":"DRAFT-001","docRef":"INV-001","journalType":"general","period":"2026-02","lines":[{"accountCode":"1000","debit":100000},{"accountCode":"4000","credit":100000}]},"posting":{"docRef":"INV-001","draftId":"DRAFT-001","deferred":true,"strategy":"deferred"}}'
 ```
 
 ---
@@ -235,7 +323,7 @@ Integration optional env:
 1. `make generate` gagal `go_package`:
    - pastikan `api/proto/pattern_lab.proto` berisi `option go_package = "github.com/agambondan/design-pattern/pkg;pkg"`.
 2. Mode runtime invalid:
-   - cek `APP_DB_MODE`, `APP_CACHE_MODE`, `APP_AUDIT_MODE` sesuai enum valid.
+   - cek `APP_DB_MODE`, `APP_CACHE_MODE`, `APP_AUDIT_MODE`, `APP_QUEUE_MODE` sesuai enum valid.
 3. Redis down pada mode hybrid:
    - otomatis fallback ke in-memory cache.
 

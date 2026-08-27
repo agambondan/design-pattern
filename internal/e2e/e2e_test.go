@@ -28,13 +28,52 @@ func (memStore) Ping(context.Context) error                           { return n
 func (memStore) Close() error                                         { return nil }
 func (memStore) Name() string                                         { return "mem" }
 
+func sampleInvoiceReq() *pb.RunPatternRequest {
+	return &pb.RunPatternRequest{
+		Context:   &pb.AccountingContext{TenantId: "t1", ActorId: "u1", Currency: "IDR", CorrelationId: "c1"},
+		Operation: "create_invoice",
+		Invoice: &pb.InvoiceRequest{
+			InvoiceId:  "INV-1",
+			CustomerId: "C1",
+			DocRef:     "INV-1",
+			Period:     "2026-02",
+			Lines:      []*pb.InvoiceLine{{Item: "Item", Amount: 1000}},
+		},
+	}
+}
+
+func samplePaymentReq() *pb.RunPatternRequest {
+	return &pb.RunPatternRequest{
+		Context:   &pb.AccountingContext{TenantId: "t1", ActorId: "u1", Currency: "IDR", CorrelationId: "c1"},
+		Operation: "apply_payment",
+		Payment: &pb.PaymentRequest{
+			PaymentId: "PAY-1",
+			DocRef:    "PAY-1",
+			Amount:    1000,
+			Allocations: []*pb.PaymentAllocation{{
+				ReferenceType: "invoice",
+				ReferenceId:   "INV-1",
+				Amount:        1000,
+			}},
+		},
+	}
+}
+
+func sampleReverseReq(docRef string) *pb.RunPatternRequest {
+	return &pb.RunPatternRequest{
+		Context:   &pb.AccountingContext{TenantId: "t1", ActorId: "u1", Currency: "IDR", CorrelationId: "c1"},
+		Operation: "reverse_entry",
+		Posting:   &pb.PostingRequest{DocRef: docRef},
+	}
+}
+
 func sampleReq() *pb.RunPatternRequest {
 	return &pb.RunPatternRequest{
 		Context: &pb.AccountingContext{TenantId: "t1", ActorId: "u1", Currency: "IDR", CorrelationId: "c1"},
 		Draft: &pb.JournalDraft{
 			DocRef: "DOC-1",
 			Period: "2026-02",
-			Lines:  []*pb.JournalLine{{AccountCode: "1000", Debit: 1000}, {AccountCode: "2000", Credit: 1000}},
+			Lines:  []*pb.JournalLine{{AccountCode: "1000", Debit: 1000}, {AccountCode: "4000", Credit: 1000}},
 		},
 		Posting:      &pb.PostingRequest{DocRef: "DOC-1", DraftId: "DRAFT-000001"},
 		TrialBalance: &pb.TrialBalanceRequest{Period: "2026-02"},
@@ -80,6 +119,13 @@ func TestGRPCAndRESTParity_All22Patterns(t *testing.T) {
 
 	app := fiber.New()
 	h.Register(app)
+
+	postReq := sampleReq()
+	postReq.Operation = "post_journal"
+	postReq.Draft.DraftId = "DRAFT-REV"
+	postReq.Draft.DocRef = "REV-1"
+	postReq.Posting = &pb.PostingRequest{DocRef: "REV-1", DraftId: "DRAFT-REV"}
+	_, _ = gclient.PatternLabServiceRunCommand(context.Background(), postReq)
 
 	tests := []struct {
 		name string

@@ -41,7 +41,7 @@ func sampleReq() *pb.RunPatternRequest {
 			Period: "2026-02",
 			Lines: []*pb.JournalLine{
 				{AccountCode: "1000", Debit: 1000},
-				{AccountCode: "2000", Credit: 1000},
+				{AccountCode: "4000", Credit: 1000},
 			},
 		},
 		Posting:      &pb.PostingRequest{DocRef: "DOC-UT", DraftId: "DRAFT-000001"},

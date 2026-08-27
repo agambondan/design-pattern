@@ -5,6 +5,9 @@ import (
 	"time"
 
 	acc "github.com/agambondan/design-pattern/internal/domain/accounting"
+	ap "github.com/agambondan/design-pattern/internal/domain/ap"
+	ar "github.com/agambondan/design-pattern/internal/domain/ar"
+	payment "github.com/agambondan/design-pattern/internal/domain/payment"
 )
 
 // PatternResult is the canonical persisted payload for pattern execution.
@@ -78,6 +81,30 @@ type ExchangeRatePort interface {
 // EventBusPort emits domain events (observer/command integration).
 type EventBusPort interface {
 	Publish(ctx context.Context, topic string, payload any) error
+}
+
+// PeriodLockRepository handles accounting period locks.
+type PeriodLockRepository interface {
+	IsLocked(ctx context.Context, tenantID, period string) (bool, error)
+	Lock(ctx context.Context, tenantID, period, lockedBy string) error
+}
+
+// InvoiceRepository handles AR invoices.
+type InvoiceRepository interface {
+	SaveInvoice(ctx context.Context, inv ar.Invoice) error
+	GetInvoiceByID(ctx context.Context, tenantID, invoiceID string) (ar.Invoice, error)
+}
+
+// BillRepository handles AP bills.
+type BillRepository interface {
+	SaveBill(ctx context.Context, bill ap.Bill) error
+	GetBillByID(ctx context.Context, tenantID, billID string) (ap.Bill, error)
+}
+
+// PaymentRepository handles payments and allocations.
+type PaymentRepository interface {
+	SavePayment(ctx context.Context, pay payment.Payment) error
+	GetPaymentByID(ctx context.Context, tenantID, paymentID string) (payment.Payment, error)
 }
 
 // Queue is a generic worker queue contract for PatternLabService.

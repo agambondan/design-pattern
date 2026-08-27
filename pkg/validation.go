@@ -16,5 +16,15 @@ func (x *RunPatternRequest) Validate() error {
 	if x.Context.Currency == "" {
 		x.Context.Currency = "IDR"
 	}
+	switch x.Operation {
+	case "reverse_entry":
+		if x.Posting == nil || x.Posting.DocRef == "" {
+			return errors.New("posting.doc_ref is required for reverse_entry")
+		}
+	case "lock_period", "close_period":
+		if x.Period == nil || x.Period.Period == "" {
+			return errors.New("period.period is required for lock/close period")
+		}
+	}
 	return nil
 }

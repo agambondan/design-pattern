@@ -405,6 +405,466 @@ func (x *LedgerQueryRequest) GetPeriod() string {
 	return ""
 }
 
+type PeriodRequest struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	Period        string                 `protobuf:"bytes,1,opt,name=period,proto3" json:"period,omitempty"`
+	LockedBy      string                 `protobuf:"bytes,2,opt,name=locked_by,json=lockedBy,proto3" json:"locked_by,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *PeriodRequest) Reset() {
+	*x = PeriodRequest{}
+	mi := &file_pattern_lab_proto_msgTypes[6]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *PeriodRequest) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*PeriodRequest) ProtoMessage() {}
+
+func (x *PeriodRequest) ProtoReflect() protoreflect.Message {
+	mi := &file_pattern_lab_proto_msgTypes[6]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use PeriodRequest.ProtoReflect.Descriptor instead.
+func (*PeriodRequest) Descriptor() ([]byte, []int) {
+	return file_pattern_lab_proto_rawDescGZIP(), []int{6}
+}
+
+func (x *PeriodRequest) GetPeriod() string {
+	if x != nil {
+		return x.Period
+	}
+	return ""
+}
+
+func (x *PeriodRequest) GetLockedBy() string {
+	if x != nil {
+		return x.LockedBy
+	}
+	return ""
+}
+
+type InvoiceLine struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	Item          string                 `protobuf:"bytes,1,opt,name=item,proto3" json:"item,omitempty"`
+	Amount        float64                `protobuf:"fixed64,2,opt,name=amount,proto3" json:"amount,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *InvoiceLine) Reset() {
+	*x = InvoiceLine{}
+	mi := &file_pattern_lab_proto_msgTypes[7]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *InvoiceLine) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*InvoiceLine) ProtoMessage() {}
+
+func (x *InvoiceLine) ProtoReflect() protoreflect.Message {
+	mi := &file_pattern_lab_proto_msgTypes[7]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use InvoiceLine.ProtoReflect.Descriptor instead.
+func (*InvoiceLine) Descriptor() ([]byte, []int) {
+	return file_pattern_lab_proto_rawDescGZIP(), []int{7}
+}
+
+func (x *InvoiceLine) GetItem() string {
+	if x != nil {
+		return x.Item
+	}
+	return ""
+}
+
+func (x *InvoiceLine) GetAmount() float64 {
+	if x != nil {
+		return x.Amount
+	}
+	return 0
+}
+
+type InvoiceRequest struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	InvoiceId     string                 `protobuf:"bytes,1,opt,name=invoice_id,json=invoiceId,proto3" json:"invoice_id,omitempty"`
+	CustomerId    string                 `protobuf:"bytes,2,opt,name=customer_id,json=customerId,proto3" json:"customer_id,omitempty"`
+	DocRef        string                 `protobuf:"bytes,3,opt,name=doc_ref,json=docRef,proto3" json:"doc_ref,omitempty"`
+	Period        string                 `protobuf:"bytes,4,opt,name=period,proto3" json:"period,omitempty"`
+	Lines         []*InvoiceLine         `protobuf:"bytes,5,rep,name=lines,proto3" json:"lines,omitempty"`
+	TaxAmount     float64                `protobuf:"fixed64,6,opt,name=tax_amount,json=taxAmount,proto3" json:"tax_amount,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *InvoiceRequest) Reset() {
+	*x = InvoiceRequest{}
+	mi := &file_pattern_lab_proto_msgTypes[8]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *InvoiceRequest) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*InvoiceRequest) ProtoMessage() {}
+
+func (x *InvoiceRequest) ProtoReflect() protoreflect.Message {
+	mi := &file_pattern_lab_proto_msgTypes[8]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use InvoiceRequest.ProtoReflect.Descriptor instead.
+func (*InvoiceRequest) Descriptor() ([]byte, []int) {
+	return file_pattern_lab_proto_rawDescGZIP(), []int{8}
+}
+
+func (x *InvoiceRequest) GetInvoiceId() string {
+	if x != nil {
+		return x.InvoiceId
+	}
+	return ""
+}
+
+func (x *InvoiceRequest) GetCustomerId() string {
+	if x != nil {
+		return x.CustomerId
+	}
+	return ""
+}
+
+func (x *InvoiceRequest) GetDocRef() string {
+	if x != nil {
+		return x.DocRef
+	}
+	return ""
+}
+
+func (x *InvoiceRequest) GetPeriod() string {
+	if x != nil {
+		return x.Period
+	}
+	return ""
+}
+
+func (x *InvoiceRequest) GetLines() []*InvoiceLine {
+	if x != nil {
+		return x.Lines
+	}
+	return nil
+}
+
+func (x *InvoiceRequest) GetTaxAmount() float64 {
+	if x != nil {
+		return x.TaxAmount
+	}
+	return 0
+}
+
+type BillLine struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	Item          string                 `protobuf:"bytes,1,opt,name=item,proto3" json:"item,omitempty"`
+	Amount        float64                `protobuf:"fixed64,2,opt,name=amount,proto3" json:"amount,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *BillLine) Reset() {
+	*x = BillLine{}
+	mi := &file_pattern_lab_proto_msgTypes[9]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *BillLine) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*BillLine) ProtoMessage() {}
+
+func (x *BillLine) ProtoReflect() protoreflect.Message {
+	mi := &file_pattern_lab_proto_msgTypes[9]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use BillLine.ProtoReflect.Descriptor instead.
+func (*BillLine) Descriptor() ([]byte, []int) {
+	return file_pattern_lab_proto_rawDescGZIP(), []int{9}
+}
+
+func (x *BillLine) GetItem() string {
+	if x != nil {
+		return x.Item
+	}
+	return ""
+}
+
+func (x *BillLine) GetAmount() float64 {
+	if x != nil {
+		return x.Amount
+	}
+	return 0
+}
+
+type BillRequest struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	BillId        string                 `protobuf:"bytes,1,opt,name=bill_id,json=billId,proto3" json:"bill_id,omitempty"`
+	VendorId      string                 `protobuf:"bytes,2,opt,name=vendor_id,json=vendorId,proto3" json:"vendor_id,omitempty"`
+	DocRef        string                 `protobuf:"bytes,3,opt,name=doc_ref,json=docRef,proto3" json:"doc_ref,omitempty"`
+	Period        string                 `protobuf:"bytes,4,opt,name=period,proto3" json:"period,omitempty"`
+	Lines         []*BillLine            `protobuf:"bytes,5,rep,name=lines,proto3" json:"lines,omitempty"`
+	TaxAmount     float64                `protobuf:"fixed64,6,opt,name=tax_amount,json=taxAmount,proto3" json:"tax_amount,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *BillRequest) Reset() {
+	*x = BillRequest{}
+	mi := &file_pattern_lab_proto_msgTypes[10]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *BillRequest) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*BillRequest) ProtoMessage() {}
+
+func (x *BillRequest) ProtoReflect() protoreflect.Message {
+	mi := &file_pattern_lab_proto_msgTypes[10]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use BillRequest.ProtoReflect.Descriptor instead.
+func (*BillRequest) Descriptor() ([]byte, []int) {
+	return file_pattern_lab_proto_rawDescGZIP(), []int{10}
+}
+
+func (x *BillRequest) GetBillId() string {
+	if x != nil {
+		return x.BillId
+	}
+	return ""
+}
+
+func (x *BillRequest) GetVendorId() string {
+	if x != nil {
+		return x.VendorId
+	}
+	return ""
+}
+
+func (x *BillRequest) GetDocRef() string {
+	if x != nil {
+		return x.DocRef
+	}
+	return ""
+}
+
+func (x *BillRequest) GetPeriod() string {
+	if x != nil {
+		return x.Period
+	}
+	return ""
+}
+
+func (x *BillRequest) GetLines() []*BillLine {
+	if x != nil {
+		return x.Lines
+	}
+	return nil
+}
+
+func (x *BillRequest) GetTaxAmount() float64 {
+	if x != nil {
+		return x.TaxAmount
+	}
+	return 0
+}
+
+type PaymentAllocation struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	ReferenceType string                 `protobuf:"bytes,1,opt,name=reference_type,json=referenceType,proto3" json:"reference_type,omitempty"` // invoice|bill
+	ReferenceId   string                 `protobuf:"bytes,2,opt,name=reference_id,json=referenceId,proto3" json:"reference_id,omitempty"`
+	Amount        float64                `protobuf:"fixed64,3,opt,name=amount,proto3" json:"amount,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *PaymentAllocation) Reset() {
+	*x = PaymentAllocation{}
+	mi := &file_pattern_lab_proto_msgTypes[11]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *PaymentAllocation) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*PaymentAllocation) ProtoMessage() {}
+
+func (x *PaymentAllocation) ProtoReflect() protoreflect.Message {
+	mi := &file_pattern_lab_proto_msgTypes[11]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use PaymentAllocation.ProtoReflect.Descriptor instead.
+func (*PaymentAllocation) Descriptor() ([]byte, []int) {
+	return file_pattern_lab_proto_rawDescGZIP(), []int{11}
+}
+
+func (x *PaymentAllocation) GetReferenceType() string {
+	if x != nil {
+		return x.ReferenceType
+	}
+	return ""
+}
+
+func (x *PaymentAllocation) GetReferenceId() string {
+	if x != nil {
+		return x.ReferenceId
+	}
+	return ""
+}
+
+func (x *PaymentAllocation) GetAmount() float64 {
+	if x != nil {
+		return x.Amount
+	}
+	return 0
+}
+
+type PaymentRequest struct {
+	state             protoimpl.MessageState `protogen:"open.v1"`
+	PaymentId         string                 `protobuf:"bytes,1,opt,name=payment_id,json=paymentId,proto3" json:"payment_id,omitempty"`
+	DocRef            string                 `protobuf:"bytes,2,opt,name=doc_ref,json=docRef,proto3" json:"doc_ref,omitempty"`
+	Amount            float64                `protobuf:"fixed64,3,opt,name=amount,proto3" json:"amount,omitempty"`
+	Allocations       []*PaymentAllocation   `protobuf:"bytes,4,rep,name=allocations,proto3" json:"allocations,omitempty"`
+	WithholdingAmount float64                `protobuf:"fixed64,5,opt,name=withholding_amount,json=withholdingAmount,proto3" json:"withholding_amount,omitempty"`
+	unknownFields     protoimpl.UnknownFields
+	sizeCache         protoimpl.SizeCache
+}
+
+func (x *PaymentRequest) Reset() {
+	*x = PaymentRequest{}
+	mi := &file_pattern_lab_proto_msgTypes[12]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *PaymentRequest) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*PaymentRequest) ProtoMessage() {}
+
+func (x *PaymentRequest) ProtoReflect() protoreflect.Message {
+	mi := &file_pattern_lab_proto_msgTypes[12]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use PaymentRequest.ProtoReflect.Descriptor instead.
+func (*PaymentRequest) Descriptor() ([]byte, []int) {
+	return file_pattern_lab_proto_rawDescGZIP(), []int{12}
+}
+
+func (x *PaymentRequest) GetPaymentId() string {
+	if x != nil {
+		return x.PaymentId
+	}
+	return ""
+}
+
+func (x *PaymentRequest) GetDocRef() string {
+	if x != nil {
+		return x.DocRef
+	}
+	return ""
+}
+
+func (x *PaymentRequest) GetAmount() float64 {
+	if x != nil {
+		return x.Amount
+	}
+	return 0
+}
+
+func (x *PaymentRequest) GetAllocations() []*PaymentAllocation {
+	if x != nil {
+		return x.Allocations
+	}
+	return nil
+}
+
+func (x *PaymentRequest) GetWithholdingAmount() float64 {
+	if x != nil {
+		return x.WithholdingAmount
+	}
+	return 0
+}
+
 type AccountingResult struct {
 	state         protoimpl.MessageState `protogen:"open.v1"`
 	JournalNo     string                 `protobuf:"bytes,1,opt,name=journal_no,json=journalNo,proto3" json:"journal_no,omitempty"`
@@ -416,13 +876,16 @@ type AccountingResult struct {
 	Messages      []string               `protobuf:"bytes,7,rep,name=messages,proto3" json:"messages,omitempty"`
 	StorageUsed   string                 `protobuf:"bytes,8,opt,name=storage_used,json=storageUsed,proto3" json:"storage_used,omitempty"`
 	CacheUsed     string                 `protobuf:"bytes,9,opt,name=cache_used,json=cacheUsed,proto3" json:"cache_used,omitempty"`
+	ReferenceType string                 `protobuf:"bytes,10,opt,name=reference_type,json=referenceType,proto3" json:"reference_type,omitempty"`
+	ReferenceId   string                 `protobuf:"bytes,11,opt,name=reference_id,json=referenceId,proto3" json:"reference_id,omitempty"`
+	ReversedOf    string                 `protobuf:"bytes,12,opt,name=reversed_of,json=reversedOf,proto3" json:"reversed_of,omitempty"`
 	unknownFields protoimpl.UnknownFields
 	sizeCache     protoimpl.SizeCache
 }
 
 func (x *AccountingResult) Reset() {
 	*x = AccountingResult{}
-	mi := &file_pattern_lab_proto_msgTypes[6]
+	mi := &file_pattern_lab_proto_msgTypes[13]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -434,7 +897,7 @@ func (x *AccountingResult) String() string {
 func (*AccountingResult) ProtoMessage() {}
 
 func (x *AccountingResult) ProtoReflect() protoreflect.Message {
-	mi := &file_pattern_lab_proto_msgTypes[6]
+	mi := &file_pattern_lab_proto_msgTypes[13]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -447,7 +910,7 @@ func (x *AccountingResult) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use AccountingResult.ProtoReflect.Descriptor instead.
 func (*AccountingResult) Descriptor() ([]byte, []int) {
-	return file_pattern_lab_proto_rawDescGZIP(), []int{6}
+	return file_pattern_lab_proto_rawDescGZIP(), []int{13}
 }
 
 func (x *AccountingResult) GetJournalNo() string {
@@ -513,6 +976,27 @@ func (x *AccountingResult) GetCacheUsed() string {
 	return ""
 }
 
+func (x *AccountingResult) GetReferenceType() string {
+	if x != nil {
+		return x.ReferenceType
+	}
+	return ""
+}
+
+func (x *AccountingResult) GetReferenceId() string {
+	if x != nil {
+		return x.ReferenceId
+	}
+	return ""
+}
+
+func (x *AccountingResult) GetReversedOf() string {
+	if x != nil {
+		return x.ReversedOf
+	}
+	return ""
+}
+
 type PatternExecutionMeta struct {
 	state          protoimpl.MessageState `protogen:"open.v1"`
 	PatternsUsed   []string               `protobuf:"bytes,1,rep,name=patterns_used,json=patternsUsed,proto3" json:"patterns_used,omitempty"`
@@ -524,7 +1008,7 @@ type PatternExecutionMeta struct {
 
 func (x *PatternExecutionMeta) Reset() {
 	*x = PatternExecutionMeta{}
-	mi := &file_pattern_lab_proto_msgTypes[7]
+	mi := &file_pattern_lab_proto_msgTypes[14]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -536,7 +1020,7 @@ func (x *PatternExecutionMeta) String() string {
 func (*PatternExecutionMeta) ProtoMessage() {}
 
 func (x *PatternExecutionMeta) ProtoReflect() protoreflect.Message {
-	mi := &file_pattern_lab_proto_msgTypes[7]
+	mi := &file_pattern_lab_proto_msgTypes[14]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -549,7 +1033,7 @@ func (x *PatternExecutionMeta) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use PatternExecutionMeta.ProtoReflect.Descriptor instead.
 func (*PatternExecutionMeta) Descriptor() ([]byte, []int) {
-	return file_pattern_lab_proto_rawDescGZIP(), []int{7}
+	return file_pattern_lab_proto_rawDescGZIP(), []int{14}
 }
 
 func (x *PatternExecutionMeta) GetPatternsUsed() []string {
@@ -580,14 +1064,18 @@ type RunPatternRequest struct {
 	Posting       *PostingRequest        `protobuf:"bytes,3,opt,name=posting,proto3" json:"posting,omitempty"`
 	TrialBalance  *TrialBalanceRequest   `protobuf:"bytes,4,opt,name=trial_balance,json=trialBalance,proto3" json:"trial_balance,omitempty"`
 	LedgerQuery   *LedgerQueryRequest    `protobuf:"bytes,5,opt,name=ledger_query,json=ledgerQuery,proto3" json:"ledger_query,omitempty"`
-	Operation     string                 `protobuf:"bytes,6,opt,name=operation,proto3" json:"operation,omitempty"`
+	Period        *PeriodRequest         `protobuf:"bytes,6,opt,name=period,proto3" json:"period,omitempty"`
+	Operation     string                 `protobuf:"bytes,7,opt,name=operation,proto3" json:"operation,omitempty"`
+	Invoice       *InvoiceRequest        `protobuf:"bytes,8,opt,name=invoice,proto3" json:"invoice,omitempty"`
+	Bill          *BillRequest           `protobuf:"bytes,9,opt,name=bill,proto3" json:"bill,omitempty"`
+	Payment       *PaymentRequest        `protobuf:"bytes,10,opt,name=payment,proto3" json:"payment,omitempty"`
 	unknownFields protoimpl.UnknownFields
 	sizeCache     protoimpl.SizeCache
 }
 
 func (x *RunPatternRequest) Reset() {
 	*x = RunPatternRequest{}
-	mi := &file_pattern_lab_proto_msgTypes[8]
+	mi := &file_pattern_lab_proto_msgTypes[15]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -599,7 +1087,7 @@ func (x *RunPatternRequest) String() string {
 func (*RunPatternRequest) ProtoMessage() {}
 
 func (x *RunPatternRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_pattern_lab_proto_msgTypes[8]
+	mi := &file_pattern_lab_proto_msgTypes[15]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -612,7 +1100,7 @@ func (x *RunPatternRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use RunPatternRequest.ProtoReflect.Descriptor instead.
 func (*RunPatternRequest) Descriptor() ([]byte, []int) {
-	return file_pattern_lab_proto_rawDescGZIP(), []int{8}
+	return file_pattern_lab_proto_rawDescGZIP(), []int{15}
 }
 
 func (x *RunPatternRequest) GetContext() *AccountingContext {
@@ -650,11 +1138,39 @@ func (x *RunPatternRequest) GetLedgerQuery() *LedgerQueryRequest {
 	return nil
 }
 
+func (x *RunPatternRequest) GetPeriod() *PeriodRequest {
+	if x != nil {
+		return x.Period
+	}
+	return nil
+}
+
 func (x *RunPatternRequest) GetOperation() string {
 	if x != nil {
 		return x.Operation
 	}
 	return ""
+}
+
+func (x *RunPatternRequest) GetInvoice() *InvoiceRequest {
+	if x != nil {
+		return x.Invoice
+	}
+	return nil
+}
+
+func (x *RunPatternRequest) GetBill() *BillRequest {
+	if x != nil {
+		return x.Bill
+	}
+	return nil
+}
+
+func (x *RunPatternRequest) GetPayment() *PaymentRequest {
+	if x != nil {
+		return x.Payment
+	}
+	return nil
 }
 
 type RunPatternResponse struct {
@@ -667,7 +1183,7 @@ type RunPatternResponse struct {
 
 func (x *RunPatternResponse) Reset() {
 	*x = RunPatternResponse{}
-	mi := &file_pattern_lab_proto_msgTypes[9]
+	mi := &file_pattern_lab_proto_msgTypes[16]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -679,7 +1195,7 @@ func (x *RunPatternResponse) String() string {
 func (*RunPatternResponse) ProtoMessage() {}
 
 func (x *RunPatternResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_pattern_lab_proto_msgTypes[9]
+	mi := &file_pattern_lab_proto_msgTypes[16]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -692,7 +1208,7 @@ func (x *RunPatternResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use RunPatternResponse.ProtoReflect.Descriptor instead.
 func (*RunPatternResponse) Descriptor() ([]byte, []int) {
-	return file_pattern_lab_proto_rawDescGZIP(), []int{9}
+	return file_pattern_lab_proto_rawDescGZIP(), []int{16}
 }
 
 func (x *RunPatternResponse) GetData() *AccountingResult {
@@ -740,7 +1256,45 @@ const file_pattern_lab_proto_rawDesc = "" +
 	"\x06period\x18\x01 \x01(\tR\x06period\"O\n" +
 	"\x12LedgerQueryRequest\x12!\n" +
 	"\faccount_code\x18\x01 \x01(\tR\vaccountCode\x12\x16\n" +
-	"\x06period\x18\x02 \x01(\tR\x06period\"\x98\x02\n" +
+	"\x06period\x18\x02 \x01(\tR\x06period\"D\n" +
+	"\rPeriodRequest\x12\x16\n" +
+	"\x06period\x18\x01 \x01(\tR\x06period\x12\x1b\n" +
+	"\tlocked_by\x18\x02 \x01(\tR\blockedBy\"9\n" +
+	"\vInvoiceLine\x12\x12\n" +
+	"\x04item\x18\x01 \x01(\tR\x04item\x12\x16\n" +
+	"\x06amount\x18\x02 \x01(\x01R\x06amount\"\xd2\x01\n" +
+	"\x0eInvoiceRequest\x12\x1d\n" +
+	"\n" +
+	"invoice_id\x18\x01 \x01(\tR\tinvoiceId\x12\x1f\n" +
+	"\vcustomer_id\x18\x02 \x01(\tR\n" +
+	"customerId\x12\x17\n" +
+	"\adoc_ref\x18\x03 \x01(\tR\x06docRef\x12\x16\n" +
+	"\x06period\x18\x04 \x01(\tR\x06period\x120\n" +
+	"\x05lines\x18\x05 \x03(\v2\x1a.patternlab.v1.InvoiceLineR\x05lines\x12\x1d\n" +
+	"\n" +
+	"tax_amount\x18\x06 \x01(\x01R\ttaxAmount\"6\n" +
+	"\bBillLine\x12\x12\n" +
+	"\x04item\x18\x01 \x01(\tR\x04item\x12\x16\n" +
+	"\x06amount\x18\x02 \x01(\x01R\x06amount\"\xc2\x01\n" +
+	"\vBillRequest\x12\x17\n" +
+	"\abill_id\x18\x01 \x01(\tR\x06billId\x12\x1b\n" +
+	"\tvendor_id\x18\x02 \x01(\tR\bvendorId\x12\x17\n" +
+	"\adoc_ref\x18\x03 \x01(\tR\x06docRef\x12\x16\n" +
+	"\x06period\x18\x04 \x01(\tR\x06period\x12-\n" +
+	"\x05lines\x18\x05 \x03(\v2\x17.patternlab.v1.BillLineR\x05lines\x12\x1d\n" +
+	"\n" +
+	"tax_amount\x18\x06 \x01(\x01R\ttaxAmount\"u\n" +
+	"\x11PaymentAllocation\x12%\n" +
+	"\x0ereference_type\x18\x01 \x01(\tR\rreferenceType\x12!\n" +
+	"\freference_id\x18\x02 \x01(\tR\vreferenceId\x12\x16\n" +
+	"\x06amount\x18\x03 \x01(\x01R\x06amount\"\xd3\x01\n" +
+	"\x0ePaymentRequest\x12\x1d\n" +
+	"\n" +
+	"payment_id\x18\x01 \x01(\tR\tpaymentId\x12\x17\n" +
+	"\adoc_ref\x18\x02 \x01(\tR\x06docRef\x12\x16\n" +
+	"\x06amount\x18\x03 \x01(\x01R\x06amount\x12B\n" +
+	"\vallocations\x18\x04 \x03(\v2 .patternlab.v1.PaymentAllocationR\vallocations\x12-\n" +
+	"\x12withholding_amount\x18\x05 \x01(\x01R\x11withholdingAmount\"\x83\x03\n" +
 	"\x10AccountingResult\x12\x1d\n" +
 	"\n" +
 	"journal_no\x18\x01 \x01(\tR\tjournalNo\x12\x16\n" +
@@ -752,18 +1306,28 @@ const file_pattern_lab_proto_rawDesc = "" +
 	"\bmessages\x18\a \x03(\tR\bmessages\x12!\n" +
 	"\fstorage_used\x18\b \x01(\tR\vstorageUsed\x12\x1d\n" +
 	"\n" +
-	"cache_used\x18\t \x01(\tR\tcacheUsed\"\x8b\x01\n" +
+	"cache_used\x18\t \x01(\tR\tcacheUsed\x12%\n" +
+	"\x0ereference_type\x18\n" +
+	" \x01(\tR\rreferenceType\x12!\n" +
+	"\freference_id\x18\v \x01(\tR\vreferenceId\x12\x1f\n" +
+	"\vreversed_of\x18\f \x01(\tR\n" +
+	"reversedOf\"\x8b\x01\n" +
 	"\x14PatternExecutionMeta\x12#\n" +
 	"\rpatterns_used\x18\x01 \x03(\tR\fpatternsUsed\x12%\n" +
 	"\x0edecision_trace\x18\x02 \x03(\tR\rdecisionTrace\x12'\n" +
-	"\x0fexecution_stage\x18\x03 \x01(\tR\x0eexecutionStage\"\xe8\x02\n" +
+	"\x0fexecution_stage\x18\x03 \x01(\tR\x0eexecutionStage\"\xc0\x04\n" +
 	"\x11RunPatternRequest\x12:\n" +
 	"\acontext\x18\x01 \x01(\v2 .patternlab.v1.AccountingContextR\acontext\x121\n" +
 	"\x05draft\x18\x02 \x01(\v2\x1b.patternlab.v1.JournalDraftR\x05draft\x127\n" +
 	"\aposting\x18\x03 \x01(\v2\x1d.patternlab.v1.PostingRequestR\aposting\x12G\n" +
 	"\rtrial_balance\x18\x04 \x01(\v2\".patternlab.v1.TrialBalanceRequestR\ftrialBalance\x12D\n" +
-	"\fledger_query\x18\x05 \x01(\v2!.patternlab.v1.LedgerQueryRequestR\vledgerQuery\x12\x1c\n" +
-	"\toperation\x18\x06 \x01(\tR\toperation\"\x82\x01\n" +
+	"\fledger_query\x18\x05 \x01(\v2!.patternlab.v1.LedgerQueryRequestR\vledgerQuery\x124\n" +
+	"\x06period\x18\x06 \x01(\v2\x1c.patternlab.v1.PeriodRequestR\x06period\x12\x1c\n" +
+	"\toperation\x18\a \x01(\tR\toperation\x127\n" +
+	"\ainvoice\x18\b \x01(\v2\x1d.patternlab.v1.InvoiceRequestR\ainvoice\x12.\n" +
+	"\x04bill\x18\t \x01(\v2\x1a.patternlab.v1.BillRequestR\x04bill\x127\n" +
+	"\apayment\x18\n" +
+	" \x01(\v2\x1d.patternlab.v1.PaymentRequestR\apayment\"\x82\x01\n" +
 	"\x12RunPatternResponse\x123\n" +
 	"\x04data\x18\x01 \x01(\v2\x1f.patternlab.v1.AccountingResultR\x04data\x127\n" +
 	"\x04meta\x18\x02 \x01(\v2#.patternlab.v1.PatternExecutionMetaR\x04meta2\xe0\x0e\n" +
@@ -808,7 +1372,7 @@ func file_pattern_lab_proto_rawDescGZIP() []byte {
 	return file_pattern_lab_proto_rawDescData
 }
 
-var file_pattern_lab_proto_msgTypes = make([]protoimpl.MessageInfo, 10)
+var file_pattern_lab_proto_msgTypes = make([]protoimpl.MessageInfo, 17)
 var file_pattern_lab_proto_goTypes = []any{
 	(*AccountingContext)(nil),    // 0: patternlab.v1.AccountingContext
 	(*JournalLine)(nil),          // 1: patternlab.v1.JournalLine
@@ -816,69 +1380,83 @@ var file_pattern_lab_proto_goTypes = []any{
 	(*PostingRequest)(nil),       // 3: patternlab.v1.PostingRequest
 	(*TrialBalanceRequest)(nil),  // 4: patternlab.v1.TrialBalanceRequest
 	(*LedgerQueryRequest)(nil),   // 5: patternlab.v1.LedgerQueryRequest
-	(*AccountingResult)(nil),     // 6: patternlab.v1.AccountingResult
-	(*PatternExecutionMeta)(nil), // 7: patternlab.v1.PatternExecutionMeta
-	(*RunPatternRequest)(nil),    // 8: patternlab.v1.RunPatternRequest
-	(*RunPatternResponse)(nil),   // 9: patternlab.v1.RunPatternResponse
+	(*PeriodRequest)(nil),        // 6: patternlab.v1.PeriodRequest
+	(*InvoiceLine)(nil),          // 7: patternlab.v1.InvoiceLine
+	(*InvoiceRequest)(nil),       // 8: patternlab.v1.InvoiceRequest
+	(*BillLine)(nil),             // 9: patternlab.v1.BillLine
+	(*BillRequest)(nil),          // 10: patternlab.v1.BillRequest
+	(*PaymentAllocation)(nil),    // 11: patternlab.v1.PaymentAllocation
+	(*PaymentRequest)(nil),       // 12: patternlab.v1.PaymentRequest
+	(*AccountingResult)(nil),     // 13: patternlab.v1.AccountingResult
+	(*PatternExecutionMeta)(nil), // 14: patternlab.v1.PatternExecutionMeta
+	(*RunPatternRequest)(nil),    // 15: patternlab.v1.RunPatternRequest
+	(*RunPatternResponse)(nil),   // 16: patternlab.v1.RunPatternResponse
 }
 var file_pattern_lab_proto_depIdxs = []int32{
 	1,  // 0: patternlab.v1.JournalDraft.lines:type_name -> patternlab.v1.JournalLine
-	0,  // 1: patternlab.v1.RunPatternRequest.context:type_name -> patternlab.v1.AccountingContext
-	2,  // 2: patternlab.v1.RunPatternRequest.draft:type_name -> patternlab.v1.JournalDraft
-	3,  // 3: patternlab.v1.RunPatternRequest.posting:type_name -> patternlab.v1.PostingRequest
-	4,  // 4: patternlab.v1.RunPatternRequest.trial_balance:type_name -> patternlab.v1.TrialBalanceRequest
-	5,  // 5: patternlab.v1.RunPatternRequest.ledger_query:type_name -> patternlab.v1.LedgerQueryRequest
-	6,  // 6: patternlab.v1.RunPatternResponse.data:type_name -> patternlab.v1.AccountingResult
-	7,  // 7: patternlab.v1.RunPatternResponse.meta:type_name -> patternlab.v1.PatternExecutionMeta
-	8,  // 8: patternlab.v1.PatternLabService.RunAbstractFactory:input_type -> patternlab.v1.RunPatternRequest
-	8,  // 9: patternlab.v1.PatternLabService.RunBuilder:input_type -> patternlab.v1.RunPatternRequest
-	8,  // 10: patternlab.v1.PatternLabService.RunFactoryMethod:input_type -> patternlab.v1.RunPatternRequest
-	8,  // 11: patternlab.v1.PatternLabService.RunPrototype:input_type -> patternlab.v1.RunPatternRequest
-	8,  // 12: patternlab.v1.PatternLabService.RunSingleton:input_type -> patternlab.v1.RunPatternRequest
-	8,  // 13: patternlab.v1.PatternLabService.RunAdapter:input_type -> patternlab.v1.RunPatternRequest
-	8,  // 14: patternlab.v1.PatternLabService.RunBridge:input_type -> patternlab.v1.RunPatternRequest
-	8,  // 15: patternlab.v1.PatternLabService.RunComposite:input_type -> patternlab.v1.RunPatternRequest
-	8,  // 16: patternlab.v1.PatternLabService.RunDecorator:input_type -> patternlab.v1.RunPatternRequest
-	8,  // 17: patternlab.v1.PatternLabService.RunFacade:input_type -> patternlab.v1.RunPatternRequest
-	8,  // 18: patternlab.v1.PatternLabService.RunFlyweight:input_type -> patternlab.v1.RunPatternRequest
-	8,  // 19: patternlab.v1.PatternLabService.RunProxy:input_type -> patternlab.v1.RunPatternRequest
-	8,  // 20: patternlab.v1.PatternLabService.RunChainOfResponsibility:input_type -> patternlab.v1.RunPatternRequest
-	8,  // 21: patternlab.v1.PatternLabService.RunCommand:input_type -> patternlab.v1.RunPatternRequest
-	8,  // 22: patternlab.v1.PatternLabService.RunIterator:input_type -> patternlab.v1.RunPatternRequest
-	8,  // 23: patternlab.v1.PatternLabService.RunMediator:input_type -> patternlab.v1.RunPatternRequest
-	8,  // 24: patternlab.v1.PatternLabService.RunMemento:input_type -> patternlab.v1.RunPatternRequest
-	8,  // 25: patternlab.v1.PatternLabService.RunObserver:input_type -> patternlab.v1.RunPatternRequest
-	8,  // 26: patternlab.v1.PatternLabService.RunState:input_type -> patternlab.v1.RunPatternRequest
-	8,  // 27: patternlab.v1.PatternLabService.RunStrategy:input_type -> patternlab.v1.RunPatternRequest
-	8,  // 28: patternlab.v1.PatternLabService.RunTemplateMethod:input_type -> patternlab.v1.RunPatternRequest
-	8,  // 29: patternlab.v1.PatternLabService.RunVisitor:input_type -> patternlab.v1.RunPatternRequest
-	9,  // 30: patternlab.v1.PatternLabService.RunAbstractFactory:output_type -> patternlab.v1.RunPatternResponse
-	9,  // 31: patternlab.v1.PatternLabService.RunBuilder:output_type -> patternlab.v1.RunPatternResponse
-	9,  // 32: patternlab.v1.PatternLabService.RunFactoryMethod:output_type -> patternlab.v1.RunPatternResponse
-	9,  // 33: patternlab.v1.PatternLabService.RunPrototype:output_type -> patternlab.v1.RunPatternResponse
-	9,  // 34: patternlab.v1.PatternLabService.RunSingleton:output_type -> patternlab.v1.RunPatternResponse
-	9,  // 35: patternlab.v1.PatternLabService.RunAdapter:output_type -> patternlab.v1.RunPatternResponse
-	9,  // 36: patternlab.v1.PatternLabService.RunBridge:output_type -> patternlab.v1.RunPatternResponse
-	9,  // 37: patternlab.v1.PatternLabService.RunComposite:output_type -> patternlab.v1.RunPatternResponse
-	9,  // 38: patternlab.v1.PatternLabService.RunDecorator:output_type -> patternlab.v1.RunPatternResponse
-	9,  // 39: patternlab.v1.PatternLabService.RunFacade:output_type -> patternlab.v1.RunPatternResponse
-	9,  // 40: patternlab.v1.PatternLabService.RunFlyweight:output_type -> patternlab.v1.RunPatternResponse
-	9,  // 41: patternlab.v1.PatternLabService.RunProxy:output_type -> patternlab.v1.RunPatternResponse
-	9,  // 42: patternlab.v1.PatternLabService.RunChainOfResponsibility:output_type -> patternlab.v1.RunPatternResponse
-	9,  // 43: patternlab.v1.PatternLabService.RunCommand:output_type -> patternlab.v1.RunPatternResponse
-	9,  // 44: patternlab.v1.PatternLabService.RunIterator:output_type -> patternlab.v1.RunPatternResponse
-	9,  // 45: patternlab.v1.PatternLabService.RunMediator:output_type -> patternlab.v1.RunPatternResponse
-	9,  // 46: patternlab.v1.PatternLabService.RunMemento:output_type -> patternlab.v1.RunPatternResponse
-	9,  // 47: patternlab.v1.PatternLabService.RunObserver:output_type -> patternlab.v1.RunPatternResponse
-	9,  // 48: patternlab.v1.PatternLabService.RunState:output_type -> patternlab.v1.RunPatternResponse
-	9,  // 49: patternlab.v1.PatternLabService.RunStrategy:output_type -> patternlab.v1.RunPatternResponse
-	9,  // 50: patternlab.v1.PatternLabService.RunTemplateMethod:output_type -> patternlab.v1.RunPatternResponse
-	9,  // 51: patternlab.v1.PatternLabService.RunVisitor:output_type -> patternlab.v1.RunPatternResponse
-	30, // [30:52] is the sub-list for method output_type
-	8,  // [8:30] is the sub-list for method input_type
-	8,  // [8:8] is the sub-list for extension type_name
-	8,  // [8:8] is the sub-list for extension extendee
-	0,  // [0:8] is the sub-list for field type_name
+	7,  // 1: patternlab.v1.InvoiceRequest.lines:type_name -> patternlab.v1.InvoiceLine
+	9,  // 2: patternlab.v1.BillRequest.lines:type_name -> patternlab.v1.BillLine
+	11, // 3: patternlab.v1.PaymentRequest.allocations:type_name -> patternlab.v1.PaymentAllocation
+	0,  // 4: patternlab.v1.RunPatternRequest.context:type_name -> patternlab.v1.AccountingContext
+	2,  // 5: patternlab.v1.RunPatternRequest.draft:type_name -> patternlab.v1.JournalDraft
+	3,  // 6: patternlab.v1.RunPatternRequest.posting:type_name -> patternlab.v1.PostingRequest
+	4,  // 7: patternlab.v1.RunPatternRequest.trial_balance:type_name -> patternlab.v1.TrialBalanceRequest
+	5,  // 8: patternlab.v1.RunPatternRequest.ledger_query:type_name -> patternlab.v1.LedgerQueryRequest
+	6,  // 9: patternlab.v1.RunPatternRequest.period:type_name -> patternlab.v1.PeriodRequest
+	8,  // 10: patternlab.v1.RunPatternRequest.invoice:type_name -> patternlab.v1.InvoiceRequest
+	10, // 11: patternlab.v1.RunPatternRequest.bill:type_name -> patternlab.v1.BillRequest
+	12, // 12: patternlab.v1.RunPatternRequest.payment:type_name -> patternlab.v1.PaymentRequest
+	13, // 13: patternlab.v1.RunPatternResponse.data:type_name -> patternlab.v1.AccountingResult
+	14, // 14: patternlab.v1.RunPatternResponse.meta:type_name -> patternlab.v1.PatternExecutionMeta
+	15, // 15: patternlab.v1.PatternLabService.RunAbstractFactory:input_type -> patternlab.v1.RunPatternRequest
+	15, // 16: patternlab.v1.PatternLabService.RunBuilder:input_type -> patternlab.v1.RunPatternRequest
+	15, // 17: patternlab.v1.PatternLabService.RunFactoryMethod:input_type -> patternlab.v1.RunPatternRequest
+	15, // 18: patternlab.v1.PatternLabService.RunPrototype:input_type -> patternlab.v1.RunPatternRequest
+	15, // 19: patternlab.v1.PatternLabService.RunSingleton:input_type -> patternlab.v1.RunPatternRequest
+	15, // 20: patternlab.v1.PatternLabService.RunAdapter:input_type -> patternlab.v1.RunPatternRequest
+	15, // 21: patternlab.v1.PatternLabService.RunBridge:input_type -> patternlab.v1.RunPatternRequest
+	15, // 22: patternlab.v1.PatternLabService.RunComposite:input_type -> patternlab.v1.RunPatternRequest
+	15, // 23: patternlab.v1.PatternLabService.RunDecorator:input_type -> patternlab.v1.RunPatternRequest
+	15, // 24: patternlab.v1.PatternLabService.RunFacade:input_type -> patternlab.v1.RunPatternRequest
+	15, // 25: patternlab.v1.PatternLabService.RunFlyweight:input_type -> patternlab.v1.RunPatternRequest
+	15, // 26: patternlab.v1.PatternLabService.RunProxy:input_type -> patternlab.v1.RunPatternRequest
+	15, // 27: patternlab.v1.PatternLabService.RunChainOfResponsibility:input_type -> patternlab.v1.RunPatternRequest
+	15, // 28: patternlab.v1.PatternLabService.RunCommand:input_type -> patternlab.v1.RunPatternRequest
+	15, // 29: patternlab.v1.PatternLabService.RunIterator:input_type -> patternlab.v1.RunPatternRequest
+	15, // 30: patternlab.v1.PatternLabService.RunMediator:input_type -> patternlab.v1.RunPatternRequest
+	15, // 31: patternlab.v1.PatternLabService.RunMemento:input_type -> patternlab.v1.RunPatternRequest
+	15, // 32: patternlab.v1.PatternLabService.RunObserver:input_type -> patternlab.v1.RunPatternRequest
+	15, // 33: patternlab.v1.PatternLabService.RunState:input_type -> patternlab.v1.RunPatternRequest
+	15, // 34: patternlab.v1.PatternLabService.RunStrategy:input_type -> patternlab.v1.RunPatternRequest
+	15, // 35: patternlab.v1.PatternLabService.RunTemplateMethod:input_type -> patternlab.v1.RunPatternRequest
+	15, // 36: patternlab.v1.PatternLabService.RunVisitor:input_type -> patternlab.v1.RunPatternRequest
+	16, // 37: patternlab.v1.PatternLabService.RunAbstractFactory:output_type -> patternlab.v1.RunPatternResponse
+	16, // 38: patternlab.v1.PatternLabService.RunBuilder:output_type -> patternlab.v1.RunPatternResponse
+	16, // 39: patternlab.v1.PatternLabService.RunFactoryMethod:output_type -> patternlab.v1.RunPatternResponse
+	16, // 40: patternlab.v1.PatternLabService.RunPrototype:output_type -> patternlab.v1.RunPatternResponse
+	16, // 41: patternlab.v1.PatternLabService.RunSingleton:output_type -> patternlab.v1.RunPatternResponse
+	16, // 42: patternlab.v1.PatternLabService.RunAdapter:output_type -> patternlab.v1.RunPatternResponse
+	16, // 43: patternlab.v1.PatternLabService.RunBridge:output_type -> patternlab.v1.RunPatternResponse
+	16, // 44: patternlab.v1.PatternLabService.RunComposite:output_type -> patternlab.v1.RunPatternResponse
+	16, // 45: patternlab.v1.PatternLabService.RunDecorator:output_type -> patternlab.v1.RunPatternResponse
+	16, // 46: patternlab.v1.PatternLabService.RunFacade:output_type -> patternlab.v1.RunPatternResponse
+	16, // 47: patternlab.v1.PatternLabService.RunFlyweight:output_type -> patternlab.v1.RunPatternResponse
+	16, // 48: patternlab.v1.PatternLabService.RunProxy:output_type -> patternlab.v1.RunPatternResponse
+	16, // 49: patternlab.v1.PatternLabService.RunChainOfResponsibility:output_type -> patternlab.v1.RunPatternResponse
+	16, // 50: patternlab.v1.PatternLabService.RunCommand:output_type -> patternlab.v1.RunPatternResponse
+	16, // 51: patternlab.v1.PatternLabService.RunIterator:output_type -> patternlab.v1.RunPatternResponse
+	16, // 52: patternlab.v1.PatternLabService.RunMediator:output_type -> patternlab.v1.RunPatternResponse
+	16, // 53: patternlab.v1.PatternLabService.RunMemento:output_type -> patternlab.v1.RunPatternResponse
+	16, // 54: patternlab.v1.PatternLabService.RunObserver:output_type -> patternlab.v1.RunPatternResponse
+	16, // 55: patternlab.v1.PatternLabService.RunState:output_type -> patternlab.v1.RunPatternResponse
+	16, // 56: patternlab.v1.PatternLabService.RunStrategy:output_type -> patternlab.v1.RunPatternResponse
+	16, // 57: patternlab.v1.PatternLabService.RunTemplateMethod:output_type -> patternlab.v1.RunPatternResponse
+	16, // 58: patternlab.v1.PatternLabService.RunVisitor:output_type -> patternlab.v1.RunPatternResponse
+	37, // [37:59] is the sub-list for method output_type
+	15, // [15:37] is the sub-list for method input_type
+	15, // [15:15] is the sub-list for extension type_name
+	15, // [15:15] is the sub-list for extension extendee
+	0,  // [0:15] is the sub-list for field type_name
 }
 
 func init() { file_pattern_lab_proto_init() }
@@ -892,7 +1470,7 @@ func file_pattern_lab_proto_init() {
 			GoPackagePath: reflect.TypeOf(x{}).PkgPath(),
 			RawDescriptor: unsafe.Slice(unsafe.StringData(file_pattern_lab_proto_rawDesc), len(file_pattern_lab_proto_rawDesc)),
 			NumEnums:      0,
-			NumMessages:   10,
+			NumMessages:   17,
 			NumExtensions: 0,
 			NumServices:   1,
 		},

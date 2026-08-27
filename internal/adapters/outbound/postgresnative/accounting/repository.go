@@ -22,6 +22,10 @@ func (r *Repository) Migrate(ctx context.Context) error {
 		`CREATE TABLE IF NOT EXISTS journal_drafts (tenant_id TEXT NOT NULL, draft_id TEXT NOT NULL, doc_ref TEXT NOT NULL, journal_type TEXT NOT NULL, period TEXT NOT NULL, status TEXT NOT NULL, lines_json JSONB NOT NULL, PRIMARY KEY(tenant_id, draft_id))`,
 		`CREATE TABLE IF NOT EXISTS journal_entries (tenant_id TEXT NOT NULL, doc_ref TEXT NOT NULL, journal_no TEXT NOT NULL, period TEXT NOT NULL, posted_at TIMESTAMPTZ NOT NULL, lines_json JSONB NOT NULL, PRIMARY KEY(tenant_id, doc_ref))`,
 		`CREATE TABLE IF NOT EXISTS ledger_balances (tenant_id TEXT NOT NULL, period TEXT NOT NULL, account_code TEXT NOT NULL, debit DOUBLE PRECISION NOT NULL, credit DOUBLE PRECISION NOT NULL, PRIMARY KEY(tenant_id, period, account_code))`,
+		`CREATE TABLE IF NOT EXISTS period_locks (tenant_id TEXT NOT NULL, period TEXT NOT NULL, locked_by TEXT NOT NULL, locked_at TIMESTAMPTZ NOT NULL, PRIMARY KEY(tenant_id, period))`,
+		`CREATE TABLE IF NOT EXISTS invoices (tenant_id TEXT NOT NULL, invoice_id TEXT NOT NULL, customer_id TEXT NOT NULL, doc_ref TEXT NOT NULL, period TEXT NOT NULL, amount DOUBLE PRECISION NOT NULL, status TEXT NOT NULL, lines_json JSONB NOT NULL, created_at TIMESTAMPTZ NOT NULL, PRIMARY KEY(tenant_id, invoice_id))`,
+		`CREATE TABLE IF NOT EXISTS bills (tenant_id TEXT NOT NULL, bill_id TEXT NOT NULL, vendor_id TEXT NOT NULL, doc_ref TEXT NOT NULL, period TEXT NOT NULL, amount DOUBLE PRECISION NOT NULL, status TEXT NOT NULL, lines_json JSONB NOT NULL, created_at TIMESTAMPTZ NOT NULL, PRIMARY KEY(tenant_id, bill_id))`,
+		`CREATE TABLE IF NOT EXISTS payments (tenant_id TEXT NOT NULL, payment_id TEXT NOT NULL, doc_ref TEXT NOT NULL, amount DOUBLE PRECISION NOT NULL, allocations_json JSONB NOT NULL, created_at TIMESTAMPTZ NOT NULL, PRIMARY KEY(tenant_id, payment_id))`,
 	}
 	for _, q := range queries {
 		if _, err := r.db.ExecContext(ctx, q); err != nil {

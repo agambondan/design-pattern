@@ -43,6 +43,53 @@ message LedgerQueryRequest {
   string period = 2;
 }
 
+message PeriodRequest {
+  string period = 1;
+  string locked_by = 2;
+}
+
+message InvoiceLine {
+  string item = 1;
+  double amount = 2;
+}
+
+message InvoiceRequest {
+  string invoice_id = 1;
+  string customer_id = 2;
+  string doc_ref = 3;
+  string period = 4;
+  repeated InvoiceLine lines = 5;
+  double tax_amount = 6;
+}
+
+message BillLine {
+  string item = 1;
+  double amount = 2;
+}
+
+message BillRequest {
+  string bill_id = 1;
+  string vendor_id = 2;
+  string doc_ref = 3;
+  string period = 4;
+  repeated BillLine lines = 5;
+  double tax_amount = 6;
+}
+
+message PaymentAllocation {
+  string reference_type = 1; // invoice|bill
+  string reference_id = 2;
+  double amount = 3;
+}
+
+message PaymentRequest {
+  string payment_id = 1;
+  string doc_ref = 2;
+  double amount = 3;
+  repeated PaymentAllocation allocations = 4;
+  double withholding_amount = 5;
+}
+
 message AccountingResult {
   string journal_no = 1;
   string status = 2;
@@ -53,6 +100,9 @@ message AccountingResult {
   repeated string messages = 7;
   string storage_used = 8;
   string cache_used = 9;
+  string reference_type = 10;
+  string reference_id = 11;
+  string reversed_of = 12;
 }
 
 message PatternExecutionMeta {
@@ -67,7 +117,11 @@ message RunPatternRequest {
   PostingRequest posting = 3;
   TrialBalanceRequest trial_balance = 4;
   LedgerQueryRequest ledger_query = 5;
-  string operation = 6;
+  PeriodRequest period = 6;
+  string operation = 7;
+  InvoiceRequest invoice = 8;
+  BillRequest bill = 9;
+  PaymentRequest payment = 10;
 }
 
 message RunPatternResponse {

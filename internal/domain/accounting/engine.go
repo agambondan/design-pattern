@@ -14,6 +14,7 @@ type Engine struct {
 	drafts   map[string]JournalDraft
 	entries  map[string]JournalEntry
 	ledger   map[string]LedgerBalance
+	locks    map[string]bool
 	seq      int64
 }
 
@@ -23,12 +24,27 @@ func NewEngine() *Engine {
 		drafts:   map[string]JournalDraft{},
 		entries:  map[string]JournalEntry{},
 		ledger:   map[string]LedgerBalance{},
+		locks:    map[string]bool{},
 	}
 	// flyweight-ish shared account metadata registry
 	e.accounts["1000"] = Account{Code: "1000", Name: "Cash", Type: "asset", NormalBalance: "debit", IsActive: true}
-	e.accounts["2000"] = Account{Code: "2000", Name: "Revenue", Type: "income", NormalBalance: "credit", IsActive: true}
-	e.accounts["3000"] = Account{Code: "3000", Name: "Expense", Type: "expense", NormalBalance: "debit", IsActive: true}
+	e.accounts["1100"] = Account{Code: "1100", Name: "Accounts Receivable", Type: "asset", NormalBalance: "debit", IsActive: true}
+	e.accounts["2100"] = Account{Code: "2100", Name: "Accounts Payable", Type: "liability", NormalBalance: "credit", IsActive: true}
+	e.accounts["4000"] = Account{Code: "4000", Name: "Revenue", Type: "income", NormalBalance: "credit", IsActive: true}
+	e.accounts["5000"] = Account{Code: "5000", Name: "Expense", Type: "expense", NormalBalance: "debit", IsActive: true}
 	return e
+}
+
+func (e *Engine) IsLocked(period string) bool {
+	e.mu.Lock()
+	defer e.mu.Unlock()
+	return e.locks[period]
+}
+
+func (e *Engine) LockPeriod(period string) {
+	e.mu.Lock()
+	e.locks[period] = true
+	e.mu.Unlock()
 }
 
 func (e *Engine) CreateDraft(d JournalDraft) (JournalDraft, []string, error) {
@@ -91,6 +107,9 @@ func (e *Engine) Post(docRef, draftID string) (JournalEntry, []string, bool, err
 	if err := d.ValidateBalance(); err != nil {
 		return JournalEntry{}, []string{"balance-check:failed"}, false, err
 	}
+	if e.locks[d.Period] {
+		return JournalEntry{}, []string{"period-lock:locked"}, false, fmt.Errorf("period locked")
+	}
 	e.seq++
 	entry := JournalEntry{
 		JournalNo: fmt.Sprintf("JRN-%06d", e.seq),
@@ -117,6 +136,39 @@ func (e *Engine) Post(docRef, draftID string) (JournalEntry, []string, bool, err
 	d.Status = "posted"
 	e.drafts[draftID] = d
 	return entry, []string{"idempotency:miss", "state:posted", "observer:event-published"}, false, nil
+}
+
+func (e *Engine) Reverse(docRef string) (JournalEntry, error) {
+	e.mu.Lock()
+	defer e.mu.Unlock()
+	entry, ok := e.entries[docRef]
+	if !ok {
+		return JournalEntry{}, fmt.Errorf("entry %s not found", docRef)
+	}
+	lines := make([]JournalLine, 0, len(entry.Lines))
+	for _, l := range entry.Lines {
+		lines = append(lines, JournalLine{AccountCode: l.AccountCode, Debit: l.Credit, Credit: l.Debit, Memo: "reversal"})
+	}
+	e.seq++
+	rev := JournalEntry{
+		JournalNo: fmt.Sprintf("REV-%06d", e.seq),
+		TenantID:  entry.TenantID,
+		DocRef:    entry.DocRef + ":REV",
+		Period:    entry.Period,
+		Lines:     lines,
+		PostedAt:  time.Now().UTC(),
+	}
+	e.entries[rev.DocRef] = rev
+	for _, l := range rev.Lines {
+		key := rev.Period + ":" + l.AccountCode
+		bal := e.ledger[key]
+		bal.AccountCode = l.AccountCode
+		bal.Period = rev.Period
+		bal.Debit += l.Debit
+		bal.Credit += l.Credit
+		e.ledger[key] = bal
+	}
+	return rev, nil
 }
 
 func (e *Engine) TrialBalance(period string) ([]LedgerBalance, error) {
