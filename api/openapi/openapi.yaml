@@ -1,524 +1,524 @@
 openapi: 3.0.3
 info:
-  title: V1 API
-  version: 0.1.0
+    title: V1 API
+    version: 0.1.0
 components:
-  schemas:
-    Error:
-      type: object
-      properties:
-        code:
-          type: string
-        message:
-          type: string
-        request_id:
-          type: string
-        details:
-          type: object
+    schemas:
+        Error:
+            type: object
+            properties:
+                code:
+                    type: string
+                message:
+                    type: string
+                request_id:
+                    type: string
+                details:
+                    type: object
 paths:
-  /v1/patternlabservice/runabstractfactory:
-    post:
-      operationId: PatternLabService_RunAbstractFactory
-      summary: PatternLabService RunAbstractFactory
-      requestBody:
-        required: true
-        content:
-          application/json:
-            schema:
-              type: object
-      responses:
-        "200":
-          description: OK
-          content:
-            application/json:
-              schema:
-                type: object
-        "default":
-          description: Error
-          content:
-            application/json:
-              schema:
-                $ref: "#/components/schemas/Error"
-  /v1/patternlabservice/runbuilder:
-    post:
-      operationId: PatternLabService_RunBuilder
-      summary: PatternLabService RunBuilder
-      requestBody:
-        required: true
-        content:
-          application/json:
-            schema:
-              type: object
-      responses:
-        "200":
-          description: OK
-          content:
-            application/json:
-              schema:
-                type: object
-        "default":
-          description: Error
-          content:
-            application/json:
-              schema:
-                $ref: "#/components/schemas/Error"
-  /v1/patternlabservice/runfactorymethod:
-    post:
-      operationId: PatternLabService_RunFactoryMethod
-      summary: PatternLabService RunFactoryMethod
-      requestBody:
-        required: true
-        content:
-          application/json:
-            schema:
-              type: object
-      responses:
-        "200":
-          description: OK
-          content:
-            application/json:
-              schema:
-                type: object
-        "default":
-          description: Error
-          content:
-            application/json:
-              schema:
-                $ref: "#/components/schemas/Error"
-  /v1/patternlabservice/runprototype:
-    post:
-      operationId: PatternLabService_RunPrototype
-      summary: PatternLabService RunPrototype
-      requestBody:
-        required: true
-        content:
-          application/json:
-            schema:
-              type: object
-      responses:
-        "200":
-          description: OK
-          content:
-            application/json:
-              schema:
-                type: object
-        "default":
-          description: Error
-          content:
-            application/json:
-              schema:
-                $ref: "#/components/schemas/Error"
-  /v1/patternlabservice/runsingleton:
-    post:
-      operationId: PatternLabService_RunSingleton
-      summary: PatternLabService RunSingleton
-      requestBody:
-        required: true
-        content:
-          application/json:
-            schema:
-              type: object
-      responses:
-        "200":
-          description: OK
-          content:
-            application/json:
-              schema:
-                type: object
-        "default":
-          description: Error
-          content:
-            application/json:
-              schema:
-                $ref: "#/components/schemas/Error"
-  /v1/patternlabservice/runadapter:
-    post:
-      operationId: PatternLabService_RunAdapter
-      summary: PatternLabService RunAdapter
-      requestBody:
-        required: true
-        content:
-          application/json:
-            schema:
-              type: object
-      responses:
-        "200":
-          description: OK
-          content:
-            application/json:
-              schema:
-                type: object
-        "default":
-          description: Error
-          content:
-            application/json:
-              schema:
-                $ref: "#/components/schemas/Error"
-  /v1/patternlabservice/runbridge:
-    post:
-      operationId: PatternLabService_RunBridge
-      summary: PatternLabService RunBridge
-      requestBody:
-        required: true
-        content:
-          application/json:
-            schema:
-              type: object
-      responses:
-        "200":
-          description: OK
-          content:
-            application/json:
-              schema:
-                type: object
-        "default":
-          description: Error
-          content:
-            application/json:
-              schema:
-                $ref: "#/components/schemas/Error"
-  /v1/patternlabservice/runcomposite:
-    post:
-      operationId: PatternLabService_RunComposite
-      summary: PatternLabService RunComposite
-      requestBody:
-        required: true
-        content:
-          application/json:
-            schema:
-              type: object
-      responses:
-        "200":
-          description: OK
-          content:
-            application/json:
-              schema:
-                type: object
-        "default":
-          description: Error
-          content:
-            application/json:
-              schema:
-                $ref: "#/components/schemas/Error"
-  /v1/patternlabservice/rundecorator:
-    post:
-      operationId: PatternLabService_RunDecorator
-      summary: PatternLabService RunDecorator
-      requestBody:
-        required: true
-        content:
-          application/json:
-            schema:
-              type: object
-      responses:
-        "200":
-          description: OK
-          content:
-            application/json:
-              schema:
-                type: object
-        "default":
-          description: Error
-          content:
-            application/json:
-              schema:
-                $ref: "#/components/schemas/Error"
-  /v1/patternlabservice/runfacade:
-    post:
-      operationId: PatternLabService_RunFacade
-      summary: PatternLabService RunFacade
-      requestBody:
-        required: true
-        content:
-          application/json:
-            schema:
-              type: object
-      responses:
-        "200":
-          description: OK
-          content:
-            application/json:
-              schema:
-                type: object
-        "default":
-          description: Error
-          content:
-            application/json:
-              schema:
-                $ref: "#/components/schemas/Error"
-  /v1/patternlabservice/runflyweight:
-    post:
-      operationId: PatternLabService_RunFlyweight
-      summary: PatternLabService RunFlyweight
-      requestBody:
-        required: true
-        content:
-          application/json:
-            schema:
-              type: object
-      responses:
-        "200":
-          description: OK
-          content:
-            application/json:
-              schema:
-                type: object
-        "default":
-          description: Error
-          content:
-            application/json:
-              schema:
-                $ref: "#/components/schemas/Error"
-  /v1/patternlabservice/runproxy:
-    post:
-      operationId: PatternLabService_RunProxy
-      summary: PatternLabService RunProxy
-      requestBody:
-        required: true
-        content:
-          application/json:
-            schema:
-              type: object
-      responses:
-        "200":
-          description: OK
-          content:
-            application/json:
-              schema:
-                type: object
-        "default":
-          description: Error
-          content:
-            application/json:
-              schema:
-                $ref: "#/components/schemas/Error"
-  /v1/patternlabservice/runchainofresponsibility:
-    post:
-      operationId: PatternLabService_RunChainOfResponsibility
-      summary: PatternLabService RunChainOfResponsibility
-      requestBody:
-        required: true
-        content:
-          application/json:
-            schema:
-              type: object
-      responses:
-        "200":
-          description: OK
-          content:
-            application/json:
-              schema:
-                type: object
-        "default":
-          description: Error
-          content:
-            application/json:
-              schema:
-                $ref: "#/components/schemas/Error"
-  /v1/patternlabservice/runcommand:
-    post:
-      operationId: PatternLabService_RunCommand
-      summary: PatternLabService RunCommand
-      requestBody:
-        required: true
-        content:
-          application/json:
-            schema:
-              type: object
-      responses:
-        "200":
-          description: OK
-          content:
-            application/json:
-              schema:
-                type: object
-        "default":
-          description: Error
-          content:
-            application/json:
-              schema:
-                $ref: "#/components/schemas/Error"
-  /v1/patternlabservice/runiterator:
-    post:
-      operationId: PatternLabService_RunIterator
-      summary: PatternLabService RunIterator
-      requestBody:
-        required: true
-        content:
-          application/json:
-            schema:
-              type: object
-      responses:
-        "200":
-          description: OK
-          content:
-            application/json:
-              schema:
-                type: object
-        "default":
-          description: Error
-          content:
-            application/json:
-              schema:
-                $ref: "#/components/schemas/Error"
-  /v1/patternlabservice/runmediator:
-    post:
-      operationId: PatternLabService_RunMediator
-      summary: PatternLabService RunMediator
-      requestBody:
-        required: true
-        content:
-          application/json:
-            schema:
-              type: object
-      responses:
-        "200":
-          description: OK
-          content:
-            application/json:
-              schema:
-                type: object
-        "default":
-          description: Error
-          content:
-            application/json:
-              schema:
-                $ref: "#/components/schemas/Error"
-  /v1/patternlabservice/runmemento:
-    post:
-      operationId: PatternLabService_RunMemento
-      summary: PatternLabService RunMemento
-      requestBody:
-        required: true
-        content:
-          application/json:
-            schema:
-              type: object
-      responses:
-        "200":
-          description: OK
-          content:
-            application/json:
-              schema:
-                type: object
-        "default":
-          description: Error
-          content:
-            application/json:
-              schema:
-                $ref: "#/components/schemas/Error"
-  /v1/patternlabservice/runobserver:
-    post:
-      operationId: PatternLabService_RunObserver
-      summary: PatternLabService RunObserver
-      requestBody:
-        required: true
-        content:
-          application/json:
-            schema:
-              type: object
-      responses:
-        "200":
-          description: OK
-          content:
-            application/json:
-              schema:
-                type: object
-        "default":
-          description: Error
-          content:
-            application/json:
-              schema:
-                $ref: "#/components/schemas/Error"
-  /v1/patternlabservice/runstate:
-    post:
-      operationId: PatternLabService_RunState
-      summary: PatternLabService RunState
-      requestBody:
-        required: true
-        content:
-          application/json:
-            schema:
-              type: object
-      responses:
-        "200":
-          description: OK
-          content:
-            application/json:
-              schema:
-                type: object
-        "default":
-          description: Error
-          content:
-            application/json:
-              schema:
-                $ref: "#/components/schemas/Error"
-  /v1/patternlabservice/runstrategy:
-    post:
-      operationId: PatternLabService_RunStrategy
-      summary: PatternLabService RunStrategy
-      requestBody:
-        required: true
-        content:
-          application/json:
-            schema:
-              type: object
-      responses:
-        "200":
-          description: OK
-          content:
-            application/json:
-              schema:
-                type: object
-        "default":
-          description: Error
-          content:
-            application/json:
-              schema:
-                $ref: "#/components/schemas/Error"
-  /v1/patternlabservice/runtemplatemethod:
-    post:
-      operationId: PatternLabService_RunTemplateMethod
-      summary: PatternLabService RunTemplateMethod
-      requestBody:
-        required: true
-        content:
-          application/json:
-            schema:
-              type: object
-      responses:
-        "200":
-          description: OK
-          content:
-            application/json:
-              schema:
-                type: object
-        "default":
-          description: Error
-          content:
-            application/json:
-              schema:
-                $ref: "#/components/schemas/Error"
-  /v1/patternlabservice/runvisitor:
-    post:
-      operationId: PatternLabService_RunVisitor
-      summary: PatternLabService RunVisitor
-      requestBody:
-        required: true
-        content:
-          application/json:
-            schema:
-              type: object
-      responses:
-        "200":
-          description: OK
-          content:
-            application/json:
-              schema:
-                type: object
-        "default":
-          description: Error
-          content:
-            application/json:
-              schema:
-                $ref: "#/components/schemas/Error"
+    /v1/patternlabservice/runabstractfactory:
+        post:
+            operationId: PatternLabService_RunAbstractFactory
+            summary: PatternLabService RunAbstractFactory
+            requestBody:
+                required: true
+                content:
+                    application/json:
+                        schema:
+                            type: object
+            responses:
+                "200":
+                    description: OK
+                    content:
+                        application/json:
+                            schema:
+                                type: object
+                "default":
+                    description: Error
+                    content:
+                        application/json:
+                            schema:
+                                $ref: "#/components/schemas/Error"
+    /v1/patternlabservice/runbuilder:
+        post:
+            operationId: PatternLabService_RunBuilder
+            summary: PatternLabService RunBuilder
+            requestBody:
+                required: true
+                content:
+                    application/json:
+                        schema:
+                            type: object
+            responses:
+                "200":
+                    description: OK
+                    content:
+                        application/json:
+                            schema:
+                                type: object
+                "default":
+                    description: Error
+                    content:
+                        application/json:
+                            schema:
+                                $ref: "#/components/schemas/Error"
+    /v1/patternlabservice/runfactorymethod:
+        post:
+            operationId: PatternLabService_RunFactoryMethod
+            summary: PatternLabService RunFactoryMethod
+            requestBody:
+                required: true
+                content:
+                    application/json:
+                        schema:
+                            type: object
+            responses:
+                "200":
+                    description: OK
+                    content:
+                        application/json:
+                            schema:
+                                type: object
+                "default":
+                    description: Error
+                    content:
+                        application/json:
+                            schema:
+                                $ref: "#/components/schemas/Error"
+    /v1/patternlabservice/runprototype:
+        post:
+            operationId: PatternLabService_RunPrototype
+            summary: PatternLabService RunPrototype
+            requestBody:
+                required: true
+                content:
+                    application/json:
+                        schema:
+                            type: object
+            responses:
+                "200":
+                    description: OK
+                    content:
+                        application/json:
+                            schema:
+                                type: object
+                "default":
+                    description: Error
+                    content:
+                        application/json:
+                            schema:
+                                $ref: "#/components/schemas/Error"
+    /v1/patternlabservice/runsingleton:
+        post:
+            operationId: PatternLabService_RunSingleton
+            summary: PatternLabService RunSingleton
+            requestBody:
+                required: true
+                content:
+                    application/json:
+                        schema:
+                            type: object
+            responses:
+                "200":
+                    description: OK
+                    content:
+                        application/json:
+                            schema:
+                                type: object
+                "default":
+                    description: Error
+                    content:
+                        application/json:
+                            schema:
+                                $ref: "#/components/schemas/Error"
+    /v1/patternlabservice/runadapter:
+        post:
+            operationId: PatternLabService_RunAdapter
+            summary: PatternLabService RunAdapter
+            requestBody:
+                required: true
+                content:
+                    application/json:
+                        schema:
+                            type: object
+            responses:
+                "200":
+                    description: OK
+                    content:
+                        application/json:
+                            schema:
+                                type: object
+                "default":
+                    description: Error
+                    content:
+                        application/json:
+                            schema:
+                                $ref: "#/components/schemas/Error"
+    /v1/patternlabservice/runbridge:
+        post:
+            operationId: PatternLabService_RunBridge
+            summary: PatternLabService RunBridge
+            requestBody:
+                required: true
+                content:
+                    application/json:
+                        schema:
+                            type: object
+            responses:
+                "200":
+                    description: OK
+                    content:
+                        application/json:
+                            schema:
+                                type: object
+                "default":
+                    description: Error
+                    content:
+                        application/json:
+                            schema:
+                                $ref: "#/components/schemas/Error"
+    /v1/patternlabservice/runcomposite:
+        post:
+            operationId: PatternLabService_RunComposite
+            summary: PatternLabService RunComposite
+            requestBody:
+                required: true
+                content:
+                    application/json:
+                        schema:
+                            type: object
+            responses:
+                "200":
+                    description: OK
+                    content:
+                        application/json:
+                            schema:
+                                type: object
+                "default":
+                    description: Error
+                    content:
+                        application/json:
+                            schema:
+                                $ref: "#/components/schemas/Error"
+    /v1/patternlabservice/rundecorator:
+        post:
+            operationId: PatternLabService_RunDecorator
+            summary: PatternLabService RunDecorator
+            requestBody:
+                required: true
+                content:
+                    application/json:
+                        schema:
+                            type: object
+            responses:
+                "200":
+                    description: OK
+                    content:
+                        application/json:
+                            schema:
+                                type: object
+                "default":
+                    description: Error
+                    content:
+                        application/json:
+                            schema:
+                                $ref: "#/components/schemas/Error"
+    /v1/patternlabservice/runfacade:
+        post:
+            operationId: PatternLabService_RunFacade
+            summary: PatternLabService RunFacade
+            requestBody:
+                required: true
+                content:
+                    application/json:
+                        schema:
+                            type: object
+            responses:
+                "200":
+                    description: OK
+                    content:
+                        application/json:
+                            schema:
+                                type: object
+                "default":
+                    description: Error
+                    content:
+                        application/json:
+                            schema:
+                                $ref: "#/components/schemas/Error"
+    /v1/patternlabservice/runflyweight:
+        post:
+            operationId: PatternLabService_RunFlyweight
+            summary: PatternLabService RunFlyweight
+            requestBody:
+                required: true
+                content:
+                    application/json:
+                        schema:
+                            type: object
+            responses:
+                "200":
+                    description: OK
+                    content:
+                        application/json:
+                            schema:
+                                type: object
+                "default":
+                    description: Error
+                    content:
+                        application/json:
+                            schema:
+                                $ref: "#/components/schemas/Error"
+    /v1/patternlabservice/runproxy:
+        post:
+            operationId: PatternLabService_RunProxy
+            summary: PatternLabService RunProxy
+            requestBody:
+                required: true
+                content:
+                    application/json:
+                        schema:
+                            type: object
+            responses:
+                "200":
+                    description: OK
+                    content:
+                        application/json:
+                            schema:
+                                type: object
+                "default":
+                    description: Error
+                    content:
+                        application/json:
+                            schema:
+                                $ref: "#/components/schemas/Error"
+    /v1/patternlabservice/runchainofresponsibility:
+        post:
+            operationId: PatternLabService_RunChainOfResponsibility
+            summary: PatternLabService RunChainOfResponsibility
+            requestBody:
+                required: true
+                content:
+                    application/json:
+                        schema:
+                            type: object
+            responses:
+                "200":
+                    description: OK
+                    content:
+                        application/json:
+                            schema:
+                                type: object
+                "default":
+                    description: Error
+                    content:
+                        application/json:
+                            schema:
+                                $ref: "#/components/schemas/Error"
+    /v1/patternlabservice/runcommand:
+        post:
+            operationId: PatternLabService_RunCommand
+            summary: PatternLabService RunCommand
+            requestBody:
+                required: true
+                content:
+                    application/json:
+                        schema:
+                            type: object
+            responses:
+                "200":
+                    description: OK
+                    content:
+                        application/json:
+                            schema:
+                                type: object
+                "default":
+                    description: Error
+                    content:
+                        application/json:
+                            schema:
+                                $ref: "#/components/schemas/Error"
+    /v1/patternlabservice/runiterator:
+        post:
+            operationId: PatternLabService_RunIterator
+            summary: PatternLabService RunIterator
+            requestBody:
+                required: true
+                content:
+                    application/json:
+                        schema:
+                            type: object
+            responses:
+                "200":
+                    description: OK
+                    content:
+                        application/json:
+                            schema:
+                                type: object
+                "default":
+                    description: Error
+                    content:
+                        application/json:
+                            schema:
+                                $ref: "#/components/schemas/Error"
+    /v1/patternlabservice/runmediator:
+        post:
+            operationId: PatternLabService_RunMediator
+            summary: PatternLabService RunMediator
+            requestBody:
+                required: true
+                content:
+                    application/json:
+                        schema:
+                            type: object
+            responses:
+                "200":
+                    description: OK
+                    content:
+                        application/json:
+                            schema:
+                                type: object
+                "default":
+                    description: Error
+                    content:
+                        application/json:
+                            schema:
+                                $ref: "#/components/schemas/Error"
+    /v1/patternlabservice/runmemento:
+        post:
+            operationId: PatternLabService_RunMemento
+            summary: PatternLabService RunMemento
+            requestBody:
+                required: true
+                content:
+                    application/json:
+                        schema:
+                            type: object
+            responses:
+                "200":
+                    description: OK
+                    content:
+                        application/json:
+                            schema:
+                                type: object
+                "default":
+                    description: Error
+                    content:
+                        application/json:
+                            schema:
+                                $ref: "#/components/schemas/Error"
+    /v1/patternlabservice/runobserver:
+        post:
+            operationId: PatternLabService_RunObserver
+            summary: PatternLabService RunObserver
+            requestBody:
+                required: true
+                content:
+                    application/json:
+                        schema:
+                            type: object
+            responses:
+                "200":
+                    description: OK
+                    content:
+                        application/json:
+                            schema:
+                                type: object
+                "default":
+                    description: Error
+                    content:
+                        application/json:
+                            schema:
+                                $ref: "#/components/schemas/Error"
+    /v1/patternlabservice/runstate:
+        post:
+            operationId: PatternLabService_RunState
+            summary: PatternLabService RunState
+            requestBody:
+                required: true
+                content:
+                    application/json:
+                        schema:
+                            type: object
+            responses:
+                "200":
+                    description: OK
+                    content:
+                        application/json:
+                            schema:
+                                type: object
+                "default":
+                    description: Error
+                    content:
+                        application/json:
+                            schema:
+                                $ref: "#/components/schemas/Error"
+    /v1/patternlabservice/runstrategy:
+        post:
+            operationId: PatternLabService_RunStrategy
+            summary: PatternLabService RunStrategy
+            requestBody:
+                required: true
+                content:
+                    application/json:
+                        schema:
+                            type: object
+            responses:
+                "200":
+                    description: OK
+                    content:
+                        application/json:
+                            schema:
+                                type: object
+                "default":
+                    description: Error
+                    content:
+                        application/json:
+                            schema:
+                                $ref: "#/components/schemas/Error"
+    /v1/patternlabservice/runtemplatemethod:
+        post:
+            operationId: PatternLabService_RunTemplateMethod
+            summary: PatternLabService RunTemplateMethod
+            requestBody:
+                required: true
+                content:
+                    application/json:
+                        schema:
+                            type: object
+            responses:
+                "200":
+                    description: OK
+                    content:
+                        application/json:
+                            schema:
+                                type: object
+                "default":
+                    description: Error
+                    content:
+                        application/json:
+                            schema:
+                                $ref: "#/components/schemas/Error"
+    /v1/patternlabservice/runvisitor:
+        post:
+            operationId: PatternLabService_RunVisitor
+            summary: PatternLabService RunVisitor
+            requestBody:
+                required: true
+                content:
+                    application/json:
+                        schema:
+                            type: object
+            responses:
+                "200":
+                    description: OK
+                    content:
+                        application/json:
+                            schema:
+                                type: object
+                "default":
+                    description: Error
+                    content:
+                        application/json:
+                            schema:
+                                $ref: "#/components/schemas/Error"

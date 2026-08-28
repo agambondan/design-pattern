@@ -12,10 +12,10 @@ grpc_retry_backoff: "200ms"
 observability: "otel"
 
 # runtime modes
-db_mode: "native"      # native|gorm
-cache_mode: "hybrid"   # redis|inmem|hybrid
-audit_mode: "sqlite"   # sqlite|noop
-queue_mode: "dual"     # inmem|redis|dual
+db_mode: "native" # native|gorm
+cache_mode: "hybrid" # redis|inmem|hybrid
+audit_mode: "sqlite" # sqlite|noop
+queue_mode: "dual" # inmem|redis|dual
 
 # storage/cache backends
 postgres_dsn: "postgres://postgres:postgres@localhost:5432/pattern_lab?sslmode=disable"

@@ -2,12 +2,11 @@ package httpfiber
 
 import (
 	"context"
+	"fmt"
 	"os"
+	"strconv"
 	"strings"
 	"time"
-
-	"fmt"
-	"strconv"
 
 	grpcclient "github.com/agambondan/design-pattern/internal/adapter/outbound/grpcclient"
 	"github.com/agambondan/design-pattern/internal/common/logger"
@@ -993,7 +992,6 @@ func (h *Handler) Register(app *fiber.App) {
 		}
 		return c.Type("json").Send(payload)
 	})
-
 }
 
 func serveOpenAPI(c fiber.Ctx, path string) error {

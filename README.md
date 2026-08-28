@@ -3,30 +3,35 @@
 > Repo contoh edukasi untuk 22 design pattern (GoF minus Interpreter) dalam arsitektur hexagonal/clean-style scaffold v2 dari `fiber-grpc-gateway`.
 
 ## EN Summary
+
 This repository demonstrates 22 classic design patterns in one service (`PatternLabService`) with:
+
 - gRPC API + Fiber REST mirror
 - Hexagonal-style ports/adapters (v2 layout)
 - Runtime-switchable persistence/cache/audit:
-  - PostgreSQL native SQL (`pgx` + `database/sql`)
-  - PostgreSQL ORM (`GORM`)
-  - Redis / in-memory / hybrid cache
-  - SQLite audit store
+    - PostgreSQL native SQL (`pgx` + `database/sql`)
+    - PostgreSQL ORM (`GORM`)
+    - Redis / in-memory / hybrid cache
+    - SQLite audit store
 
 ---
 
 ## Fitur Utama (ID)
+
 - 22 RPC + REST mirror otomatis (1 endpoint per pattern)
 - Contract API sudah upgraded (breaking) ke typed accounting payload (`RunPatternRequest/RunPatternResponse`)
 - Struktur v2: `internal/app` sebagai composition root
 - Port per service: `internal/port/pattern_lab_service`
 - Worker scaffold tersedia: `cmd/worker`
 - Mode runtime via env:
-  - `APP_DB_MODE=native|gorm`
-  - `APP_CACHE_MODE=redis|inmem|hybrid`
-  - `APP_AUDIT_MODE=sqlite|noop`
+    - `APP_DB_MODE=native|gorm`
+    - `APP_CACHE_MODE=redis|inmem|hybrid`
+    - `APP_AUDIT_MODE=sqlite|noop`
 
 ## 22 Pattern yang Dicontohkan
+
 ### Creational
+
 1. Abstract Factory
 2. Builder
 3. Factory Method
@@ -34,6 +39,7 @@ This repository demonstrates 22 classic design patterns in one service (`Pattern
 5. Singleton
 
 ### Structural
+
 6. Adapter
 7. Bridge
 8. Composite
@@ -43,6 +49,7 @@ This repository demonstrates 22 classic design patterns in one service (`Pattern
 12. Proxy
 
 ### Behavioral
+
 13. Chain of Responsibility
 14. Command
 15. Iterator
@@ -59,6 +66,7 @@ This repository demonstrates 22 classic design patterns in one service (`Pattern
 ---
 
 ## Struktur Folder (v2)
+
 ```text
 .
 ├── api/
@@ -101,6 +109,7 @@ This repository demonstrates 22 classic design patterns in one service (`Pattern
 ---
 
 ## Konfigurasi Environment
+
 Contoh variabel utama:
 
 ```bash
@@ -131,6 +140,7 @@ SQLITE_DSN=file:data.db?_pragma=busy_timeout(5000)&_pragma=journal_mode(WAL)
 ## Menjalankan Project
 
 ### Local
+
 ```bash
 make generate
 go mod tidy
@@ -141,6 +151,7 @@ go run ./cmd/api
 ```
 
 ### Jalankan mode terpisah
+
 ```bash
 go run ./cmd/grpc
 go run ./cmd/gateway
@@ -148,6 +159,7 @@ go run ./cmd/worker
 ```
 
 ### Docker Compose (Postgres + Redis)
+
 ```bash
 docker compose -f deployments/docker-compose.yml up -d
 ```
@@ -155,20 +167,23 @@ docker compose -f deployments/docker-compose.yml up -d
 ---
 
 ## Endpoint
+
 - Health:
-  - `GET /healthz`
-  - `GET /readyz`
+    - `GET /healthz`
+    - `GET /readyz`
 - OpenAPI:
-  - `GET /openapi.json`
-  - `GET /openapi.yaml`
+    - `GET /openapi.json`
+    - `GET /openapi.yaml`
 - Pattern REST mirror:
-  - `POST /v1/patternlabservice/<method>`
-  - contoh: `POST /v1/patternlabservice/runbuilder`
+    - `POST /v1/patternlabservice/<method>`
+    - contoh: `POST /v1/patternlabservice/runbuilder`
 
 > gRPC service: `patternlab.v1.PatternLabService`.
 
 ## Operation Contract
+
 `RunPatternRequest.operation` menentukan behavior GL core:
+
 - `create_draft`
 - `validate_draft`
 - `post_journal`
@@ -182,6 +197,7 @@ docker compose -f deployments/docker-compose.yml up -d
 - `close_period`
 
 Default mapping (jika `operation` kosong):
+
 - Creational -> `create_draft`
 - Structural -> `validate_draft`
 - Behavioral (except visitor/iterator/template) -> `post_journal`
@@ -189,89 +205,112 @@ Default mapping (jika `operation` kosong):
 - `Iterator`/`TemplateMethod` -> `ledger_query`
 
 Contoh payload (post journal):
+
 ```json
 {
-  "context": {
-    "tenantId": "tenant-a",
-    "actorId": "user-1",
-    "currency": "IDR",
-    "correlationId": "req-123"
-  },
-  "operation": "post_journal",
-  "draft": {
-    "draftId": "DRAFT-000001",
-    "docRef": "INV-001",
-    "journalType": "general",
-    "period": "2026-02",
-    "lines": [
-      {"accountCode": "1000", "debit": 100000},
-      {"accountCode": "4000", "credit": 100000}
-    ]
-  },
-  "posting": {
-    "docRef": "INV-001",
-    "draftId": "DRAFT-000001",
-    "deferred": false,
-    "strategy": "immediate"
-  }
+    "context": {
+        "tenantId": "tenant-a",
+        "actorId": "user-1",
+        "currency": "IDR",
+        "correlationId": "req-123"
+    },
+    "operation": "post_journal",
+    "draft": {
+        "draftId": "DRAFT-000001",
+        "docRef": "INV-001",
+        "journalType": "general",
+        "period": "2026-02",
+        "lines": [
+            { "accountCode": "1000", "debit": 100000 },
+            { "accountCode": "4000", "credit": 100000 }
+        ]
+    },
+    "posting": {
+        "docRef": "INV-001",
+        "draftId": "DRAFT-000001",
+        "deferred": false,
+        "strategy": "immediate"
+    }
 }
 ```
 
 Contoh payload (AR/AP):
+
 ```json
 {
-  "context": {"tenantId": "tenant-a", "actorId": "user-1", "currency": "IDR"},
-  "operation": "create_invoice",
-  "invoice": {
-    "invoiceId": "INV-001",
-    "customerId": "CUST-1",
-    "docRef": "INV-001",
-    "period": "2026-02",
-    "lines": [{"item": "Subscription", "amount": 1500000}],
-    "taxAmount": 150000
-  }
+    "context": {
+        "tenantId": "tenant-a",
+        "actorId": "user-1",
+        "currency": "IDR"
+    },
+    "operation": "create_invoice",
+    "invoice": {
+        "invoiceId": "INV-001",
+        "customerId": "CUST-1",
+        "docRef": "INV-001",
+        "period": "2026-02",
+        "lines": [{ "item": "Subscription", "amount": 1500000 }],
+        "taxAmount": 150000
+    }
 }
 ```
 
 ```json
 {
-  "context": {"tenantId": "tenant-a", "actorId": "user-1", "currency": "IDR"},
-  "operation": "create_bill",
-  "bill": {
-    "billId": "BILL-001",
-    "vendorId": "VEND-1",
-    "docRef": "BILL-001",
-    "period": "2026-02",
-    "lines": [{"item": "Hosting", "amount": 750000}]
-  }
+    "context": {
+        "tenantId": "tenant-a",
+        "actorId": "user-1",
+        "currency": "IDR"
+    },
+    "operation": "create_bill",
+    "bill": {
+        "billId": "BILL-001",
+        "vendorId": "VEND-1",
+        "docRef": "BILL-001",
+        "period": "2026-02",
+        "lines": [{ "item": "Hosting", "amount": 750000 }]
+    }
 }
 ```
 
 ```json
 {
-  "context": {"tenantId": "tenant-a", "actorId": "user-1", "currency": "IDR"},
-  "operation": "apply_payment",
-  "payment": {
-    "paymentId": "PAY-001",
-    "docRef": "PAY-001",
-    "amount": 1500000,
-    "withholdingAmount": 50000,
-    "allocations": [{"referenceType": "invoice", "referenceId": "INV-001", "amount": 1500000}]
-  }
+    "context": {
+        "tenantId": "tenant-a",
+        "actorId": "user-1",
+        "currency": "IDR"
+    },
+    "operation": "apply_payment",
+    "payment": {
+        "paymentId": "PAY-001",
+        "docRef": "PAY-001",
+        "amount": 1500000,
+        "withholdingAmount": 50000,
+        "allocations": [
+            {
+                "referenceType": "invoice",
+                "referenceId": "INV-001",
+                "amount": 1500000
+            }
+        ]
+    }
 }
 ```
 
 Worker flow:
+
 - jika `posting.deferred=true` maka request akan di-enqueue ke worker topic `post_journal`.
 
 Reversal:
+
 - gunakan `operation=reverse_entry` dan isi `posting.docRef` yang ingin direverse.
 
 Period lock:
+
 - gunakan `operation=lock_period`/`close_period` dengan `period.period` dan `period.lockedBy`.
 
-
 ### cURL Examples
+
 ```bash
 # create invoice (AR)
 curl -s -X POST http://localhost:8080/v1/patternlabservice/runfacade \
@@ -302,6 +341,7 @@ curl -s -X POST http://localhost:8080/v1/patternlabservice/runcommand \
 ---
 
 ## Testing Guide
+
 ```bash
 # all tests
 go test ./...
@@ -314,34 +354,38 @@ go test ./internal/e2e -run Parity
 ```
 
 Integration optional env:
+
 - `TEST_POSTGRES_DSN` for postgres adapter tests
 - `TEST_REDIS_ADDR` for redis adapter tests
 
 ---
 
 ## Troubleshooting
+
 1. `make generate` gagal `go_package`:
-   - pastikan `api/proto/pattern_lab.proto` berisi `option go_package = "github.com/agambondan/design-pattern/pkg;pkg"`.
+    - pastikan `api/proto/pattern_lab.proto` berisi `option go_package = "github.com/agambondan/design-pattern/pkg;pkg"`.
 2. Mode runtime invalid:
-   - cek `APP_DB_MODE`, `APP_CACHE_MODE`, `APP_AUDIT_MODE`, `APP_QUEUE_MODE` sesuai enum valid.
+    - cek `APP_DB_MODE`, `APP_CACHE_MODE`, `APP_AUDIT_MODE`, `APP_QUEUE_MODE` sesuai enum valid.
 3. Redis down pada mode hybrid:
-   - otomatis fallback ke in-memory cache.
+    - otomatis fallback ke in-memory cache.
 
 ---
 
 ## Migration to v2-only
+
 - Legacy folder `internal/transport/*`, `internal/repository/*`, dan `internal/service/ports/*` tidak dipakai lagi.
 - Import standar:
-  - inbound: `internal/adapter/inbound/...`
-  - outbound grpc client: `internal/adapter/outbound/grpcclient`
-  - ports: `internal/port/pattern_lab_service`
+    - inbound: `internal/adapter/inbound/...`
+    - outbound grpc client: `internal/adapter/outbound/grpcclient`
+    - ports: `internal/port/pattern_lab_service`
 - Entrypoint yang dipakai hanya:
-  - `cmd/api` (grpc + gateway)
-  - `cmd/grpc`
-  - `cmd/gateway`
-  - `cmd/worker`
+    - `cmd/api` (grpc + gateway)
+    - `cmd/grpc`
+    - `cmd/gateway`
+    - `cmd/worker`
 
 ---
 
 ## Roadmap
+
 - Lihat detail roadmap accounting di `docs/accounting-roadmap.md`

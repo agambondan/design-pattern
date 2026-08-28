@@ -17,13 +17,13 @@ type BillLine struct {
 }
 
 type Bill struct {
-	BillID   string
-	TenantID string
-	VendorID string
-	DocRef   string
-	Period   string
-	Lines    []BillLine
-	Amount   float64
-	Status   BillStatus
+	BillID    string
+	TenantID  string
+	VendorID  string
+	DocRef    string
+	Period    string
+	Lines     []BillLine
+	Amount    float64
+	Status    BillStatus
 	CreatedAt time.Time
 }

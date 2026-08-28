@@ -21,6 +21,7 @@ func (m *memQueue) Enqueue(_ context.Context, _ string, payload []byte) error {
 	m.items = append(m.items, payload)
 	return nil
 }
+
 func (m *memQueue) Dequeue(_ context.Context, _ string) ([]byte, error) {
 	if len(m.items) == 0 {
 		return nil, nil

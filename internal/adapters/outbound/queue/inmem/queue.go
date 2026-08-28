@@ -6,8 +6,8 @@ import (
 )
 
 type Queue struct {
-	mu     sync.Mutex
-	items  [][]byte
+	mu    sync.Mutex
+	items [][]byte
 }
 
 func New() *Queue { return &Queue{} }

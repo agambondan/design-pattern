@@ -23,6 +23,7 @@ func (m *memAccountRepo) GetByCode(_ context.Context, tenantID, code string) (do
 	}
 	return a, nil
 }
+
 func (m *memAccountRepo) Upsert(_ context.Context, tenantID string, account domain.Account) error {
 	if m.accounts == nil {
 		m.accounts = map[string]domain.Account{}
@@ -43,6 +44,7 @@ func (m *memJournalRepo) SaveDraft(_ context.Context, draft domain.JournalDraft)
 	m.drafts[draft.TenantID+":"+draft.DraftID] = draft
 	return nil
 }
+
 func (m *memJournalRepo) GetDraft(_ context.Context, tenantID, draftID string) (domain.JournalDraft, error) {
 	if m.drafts == nil {
 		return domain.JournalDraft{}, errors.New("not found")
@@ -53,6 +55,7 @@ func (m *memJournalRepo) GetDraft(_ context.Context, tenantID, draftID string) (
 	}
 	return d, nil
 }
+
 func (m *memJournalRepo) SaveEntry(_ context.Context, entry domain.JournalEntry) error {
 	if m.entries == nil {
 		m.entries = map[string]domain.JournalEntry{}
@@ -60,6 +63,7 @@ func (m *memJournalRepo) SaveEntry(_ context.Context, entry domain.JournalEntry)
 	m.entries[entry.TenantID+":"+entry.DocRef] = entry
 	return nil
 }
+
 func (m *memJournalRepo) GetEntryByDocRef(_ context.Context, tenantID, docRef string) (domain.JournalEntry, bool, error) {
 	if m.entries == nil {
 		return domain.JournalEntry{}, false, nil
@@ -87,6 +91,7 @@ func (m *memLedgerRepo) ApplyEntry(_ context.Context, entry domain.JournalEntry)
 	}
 	return nil
 }
+
 func (m *memLedgerRepo) TrialBalance(_ context.Context, _ string, period string) ([]domain.LedgerBalance, error) {
 	out := []domain.LedgerBalance{}
 	for _, v := range m.balances {
@@ -96,6 +101,7 @@ func (m *memLedgerRepo) TrialBalance(_ context.Context, _ string, period string)
 	}
 	return out, nil
 }
+
 func (m *memLedgerRepo) Movements(_ context.Context, tenantID, period, accountCode string) ([]domain.JournalLine, error) {
 	return []domain.JournalLine{{AccountCode: accountCode, Debit: 1}}, nil
 }
@@ -107,10 +113,12 @@ func (l lockedPeriodRepo) IsLocked(context.Context, string, string) (bool, error
 }
 func (l lockedPeriodRepo) Lock(context.Context, string, string, string) error { return nil }
 
-var _ port.AccountRepository = (*memAccountRepo)(nil)
-var _ port.JournalRepository = (*memJournalRepo)(nil)
-var _ port.LedgerRepository = (*memLedgerRepo)(nil)
-var _ port.PeriodLockRepository = (*lockedPeriodRepo)(nil)
+var (
+	_ port.AccountRepository    = (*memAccountRepo)(nil)
+	_ port.JournalRepository    = (*memJournalRepo)(nil)
+	_ port.LedgerRepository     = (*memLedgerRepo)(nil)
+	_ port.PeriodLockRepository = (*lockedPeriodRepo)(nil)
+)
 
 func TestOrchestratorCreateInvoice(t *testing.T) {
 	o := NewOrchestrator(RepoDeps{})

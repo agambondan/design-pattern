@@ -19,6 +19,7 @@ type fakeCache struct {
 func (f *fakeCache) Get(context.Context, string) (string, bool, error) {
 	return f.value, f.found, f.getErr
 }
+
 func (f *fakeCache) Set(context.Context, string, string, time.Duration) error {
 	f.setCalls++
 	return nil
